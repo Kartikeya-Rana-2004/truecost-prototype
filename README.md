@@ -93,8 +93,12 @@ cd prototype
 .venv/bin/python smoke_test.py     # forecast, replay and stop-at-budget on a recorded task
 ```
 
-On the machine that built the models, `reproduce.py` gives byte-identical model files. On other systems it checks that
-the held-out metrics match. Continuous integration runs the tests and the end-to-end check on Windows, macOS and Linux
+On the machine that built the models (macOS, Apple silicon), `reproduce.py` gives byte-identical model files and the
+same held-out metrics. On other systems the data hashes, the MAE and the cap-risk AUC still match, but the budget
+factors (quantiles of out-of-fold training residuals) can shift slightly with floating-point differences between CPU
+types: on Linux x86-64 the retrained check gave a mean budget of 3,122.5 tokens (shipped 3,031.6) and group coverage of
+95.1% (shipped 94.2%). There the script requires coverage of at least 90% and a mean budget within 5% of the shipped
+value. The app always uses the shipped model files in `prototype/artifacts/`, so its forecasts are the same everywhere. Continuous integration runs the tests and the end-to-end check on Windows, macOS and Linux
 with Python 3.9 and 3.13, and runs `reproduce.py` on Linux.
 
 ## Repository layout

@@ -14,7 +14,10 @@ Set up the prototype environment once (see the [README](README.md)): `prototype/
 The figures also need matplotlib: `prototype/.venv/bin/python -m pip install matplotlib`.
 
 All scripts use fixed seeds (440). Most outputs are deterministic. Small floating-point differences across operating
-systems or library versions can move the last digit of a metric.
+systems, CPU types or library versions can move the last digit of a metric. The split-conformal budget factors are
+quantiles of out-of-fold residuals, so they are the most sensitive: retraining on Linux x86-64 moved the held-out mean
+budget from 3,031.6 to 3,122.5 tokens and group coverage from 94.2% to 95.1%, with the same MAE and AUC. The paper's
+numbers were produced on macOS (Apple silicon), where `reproduce.py` gives byte-identical model files.
 
 Several scripts **overwrite** the result files that are committed here. Run them on a clean checkout and use
 `git diff` to see whether anything changed.
@@ -44,7 +47,7 @@ Run each command from the folder named in the first column.
 | Loss choice (median loss, M1-abs) | `analysis_loss_v3/` | `../prototype/.venv/bin/python run_v3.py` | `results_v3.json`, `predictions_v3_heldout.csv` |
 | Feature-group selection | `analysis_featsel_v4/` | `../prototype/.venv/bin/python run_v4.py` (needs `analysis_text_v2/oof_v2.csv`) | `results_v4.json` |
 | Staged forecasts | `analysis_prefix_v3/` | `../prototype/.venv/bin/python run_v3.py` | `results_v3_cv.json`, `oof_v3.csv` |
-| Shipped prototype model and its held-out check | `prototype/` | `.venv/bin/python reproduce.py` | nothing (trains in a temporary folder and compares) |
+| Shipped prototype model and its held-out check | `prototype/` | `.venv/bin/python reproduce.py` | nothing (trains in a temporary folder and compares; see the note on budget factors above) |
 | Stop at budget (`dolly:8155`, 22,512 → 1,142) | `prototype/` | `.venv/bin/python smoke_test.py` | nothing |
 | Risk-banded budget (negative result) | `prototype/` | `.venv/bin/python ../analysis_bandconf_v1/bandconf.py --final` | `analysis_bandconf_v1/bandconf_cv.json`; calibration lines are printed |
 | Scheduling simulation | `analysis_sched_v1/` | `../prototype/.venv/bin/python run_sched.py` | `results_sched_v1.json`, and the app's `prototype/artifacts/schedule_*.json` |

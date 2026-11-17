@@ -36,7 +36,9 @@ def main():
         if not ok:
             fails.append(name)
 
-    with tempfile.TemporaryDirectory(prefix="truecost-smoke-") as tmp:
+    # mkdtemp + ignore_errors: on Windows the run database can still be open when cleanup runs
+    tmp = tempfile.mkdtemp(prefix="truecost-smoke-")
+    try:
         art = os.path.join(tmp, "artifacts")
         shutil.copytree(os.path.join(HERE, "artifacts"), art, ignore=lambda d, names: [n for n in names if n.startswith(PRIVATE)])
         cl = create_app(art, "http://127.0.0.1:9").test_client()  # port 9: no Ollama needed
@@ -52,6 +54,8 @@ def main():
                if e.get("type") == "report"][0]
         check("stop-at-budget total tokens", rep["total_tokens"], 1142)
         check("stop-at-budget termination", rep["termination"], "stopped_at_budget")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     print("\nALL PASSED" if not fails else f"\nFAILED: {', '.join(fails)}")
     sys.exit(1 if fails else 0)
 
