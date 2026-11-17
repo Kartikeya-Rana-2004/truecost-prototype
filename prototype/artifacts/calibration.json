@@ -1,0 +1,228 @@
+{
+  "global_factor": 1.5338114012907647,
+  "family_factor": {
+    "classification": 1.3047565158760577,
+    "coding": 2.2448510225472784,
+    "extraction": 1.094308297931473,
+    "grounded_qa": 1.1190491187654417,
+    "ideation": 2.3571229583258666,
+    "math": 1.6245214235689096,
+    "summarization": 1.0828319993180513,
+    "tabular": 2.6653488499415805
+  },
+  "stage_factor": {
+    "1": 1.6695,
+    "2": 2.249,
+    "3": 1.7539,
+    "4": 1.4388,
+    "5": 1.274
+  },
+  "scope": {
+    "classification": {
+      "initial_tokens": [
+        107,
+        233
+      ],
+      "context_chars": [
+        0,
+        0
+      ],
+      "size_bands": [
+        "<=512"
+      ],
+      "sources": [
+        "dolly"
+      ]
+    },
+    "coding": {
+      "initial_tokens": [
+        157,
+        470
+      ],
+      "context_chars": [
+        0,
+        0
+      ],
+      "size_bands": [
+        "<=512"
+      ],
+      "sources": [
+        "humaneval",
+        "mbpp"
+      ]
+    },
+    "extraction": {
+      "initial_tokens": [
+        108,
+        156
+      ],
+      "context_chars": [
+        32,
+        6025
+      ],
+      "size_bands": [
+        "513-2048",
+        "<=512"
+      ],
+      "sources": [
+        "dolly"
+      ]
+    },
+    "grounded_qa": {
+      "initial_tokens": [
+        108,
+        140
+      ],
+      "context_chars": [
+        41,
+        8966
+      ],
+      "size_bands": [
+        "2049-4096",
+        "513-2048",
+        "<=512"
+      ],
+      "sources": [
+        "dolly"
+      ]
+    },
+    "ideation": {
+      "initial_tokens": [
+        102,
+        123
+      ],
+      "context_chars": [
+        0,
+        0
+      ],
+      "size_bands": [
+        "<=512"
+      ],
+      "sources": [
+        "dolly"
+      ]
+    },
+    "math": {
+      "initial_tokens": [
+        124,
+        263
+      ],
+      "context_chars": [
+        0,
+        0
+      ],
+      "size_bands": [
+        "<=512"
+      ],
+      "sources": [
+        "gsm8k"
+      ]
+    },
+    "summarization": {
+      "initial_tokens": [
+        109,
+        129
+      ],
+      "context_chars": [
+        252,
+        45928
+      ],
+      "size_bands": [
+        "2049-4096",
+        "4097-8192",
+        "513-2048",
+        "<=512"
+      ],
+      "sources": [
+        "dolly",
+        "govreport"
+      ]
+    },
+    "tabular": {
+      "initial_tokens": [
+        140,
+        178
+      ],
+      "context_chars": [
+        168,
+        3436
+      ],
+      "size_bands": [
+        "513-2048",
+        "<=512"
+      ],
+      "sources": [
+        "tabfact"
+      ]
+    }
+  },
+  "features_pre": [
+    "family",
+    "source_id",
+    "model",
+    "size_band_ord",
+    "initial_input_tokens",
+    "instruction_chars",
+    "context_chars",
+    "instruction_words",
+    "context_words",
+    "context_lines",
+    "tests_chars",
+    "has_public_tests",
+    "digit_fraction",
+    "number_count",
+    "question_count",
+    "table_separators",
+    "code_markers",
+    "log_total_chars"
+  ],
+  "features_staged": [
+    "family",
+    "source_id",
+    "model",
+    "size_band_ord",
+    "initial_input_tokens",
+    "instruction_chars",
+    "context_chars",
+    "instruction_words",
+    "context_words",
+    "context_lines",
+    "tests_chars",
+    "has_public_tests",
+    "digit_fraction",
+    "number_count",
+    "question_count",
+    "table_separators",
+    "code_markers",
+    "log_total_chars",
+    "k",
+    "C",
+    "inp",
+    "out",
+    "maxout",
+    "growth",
+    "longout_share"
+  ],
+  "models": [
+    "qwen2.5-coder:14b",
+    "qwen2.5-coder:7b"
+  ],
+  "families": [
+    "classification",
+    "coding",
+    "extraction",
+    "grounded_qa",
+    "ideation",
+    "math",
+    "summarization",
+    "tabular"
+  ],
+  "sources": [
+    "dolly",
+    "govreport",
+    "gsm8k",
+    "humaneval",
+    "mbpp",
+    "tabfact"
+  ]
+}

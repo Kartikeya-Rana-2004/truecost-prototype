@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>TrueCost | Forecast</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f2f2f3;--surface:#fafafa;--card:#ffffff;--surface-2:#f0f0f1;--sunk:#f5f5f6;--hover:#e7e7ea;
+  --ink:#28282c;--ink-2:#5c5c63;--ink-3:#66666d;
+  --line:#e2e2e5;--line-2:#ebebed;
+  --brand:#28282c;--brand-hover:#3d3d43;--brand-ink:#fafafa;--brand-soft:#ececef;--brand-text:#28282c;
+  --user-bubble:#ececef;--skel:#e9e9eb;--skel-hi:#f6f6f7;--avatar:#17803f;--avatar-ink:#ffffff;
+  --ok:#16683a;--ok-bg:#e1f2e8;--err:#b0281f;--err-bg:#fbe7e5;--warn:#7d4a00;--warn-bg:#fbefd6;
+  --run:#1f5f9e;--run-bg:#e3edf7;--neu:#4d4d54;--neu-bg:#ececef;
+  --pred:#5c5c63;--act:#28282c;--budget:#b0281f;--lane:#e2e2e5;--bar:#8a8a92;
+  --focus:#28282c;--shadow:0 1px 2px rgba(0,0,0,.05);--shadow-card:0 1px 3px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.02);
+  --radius-lg:10px;--radius:8px;--radius-sm:6px;
+  --font:"Inter","Inter Variable",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e0e10;--surface:#141416;--card:#1b1b1e;--surface-2:#1f1f22;--sunk:#18181b;--hover:#25252a;
+  --ink:#ececef;--ink-2:#a6a6ae;--ink-3:#93939b;
+  --line:#2a2a2f;--line-2:#222226;
+  --brand:#ececef;--brand-hover:#ffffff;--brand-ink:#141416;--brand-soft:#232327;--brand-text:#ececef;
+  --user-bubble:#232327;--skel:#1f1f22;--skel-hi:#2c2c31;--avatar:#17803f;--avatar-ink:#ffffff;
+  --ok:#7fd3a0;--ok-bg:#132a1f;--err:#f59a90;--err-bg:#361a19;--warn:#eac27b;--warn-bg:#33270f;
+  --run:#8ccdfd;--run-bg:#14263a;--neu:#b9b9c1;--neu-bg:#232327;
+  --pred:#a6a6ae;--act:#ececef;--budget:#f59a90;--lane:#2c2c31;--bar:#7d7d86;--focus:#ececef;--shadow:none;--shadow-card:0 0 0 1px rgba(255,255,255,.02);
+}}
+:root[data-theme="dark"]{
+  --bg:#0e0e10;--surface:#141416;--card:#1b1b1e;--surface-2:#1f1f22;--sunk:#18181b;--hover:#25252a;
+  --ink:#ececef;--ink-2:#a6a6ae;--ink-3:#93939b;
+  --line:#2a2a2f;--line-2:#222226;
+  --brand:#ececef;--brand-hover:#ffffff;--brand-ink:#141416;--brand-soft:#232327;--brand-text:#ececef;
+  --user-bubble:#232327;--skel:#1f1f22;--skel-hi:#2c2c31;--avatar:#17803f;--avatar-ink:#ffffff;
+  --ok:#7fd3a0;--ok-bg:#132a1f;--err:#f59a90;--err-bg:#361a19;--warn:#eac27b;--warn-bg:#33270f;
+  --run:#8ccdfd;--run-bg:#14263a;--neu:#b9b9c1;--neu-bg:#232327;
+  --pred:#a6a6ae;--act:#ececef;--budget:#f59a90;--lane:#2c2c31;--bar:#7d7d86;--focus:#ececef;--shadow:none;--shadow-card:0 0 0 1px rgba(255,255,255,.02);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font);font-variant-numeric:tabular-nums}
+a{color:var(--brand-text)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dim{color:var(--ink-3)}
+[hidden]{display:none!important}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100dvh}
+.side{grid-row:1;grid-column:1;display:flex;flex-direction:column;padding:14px 10px 8px 14px;min-width:0;overflow:auto}
+.side-top{display:flex;align-items:center;gap:8px;padding:0 2px 18px 4px}
+.ws{display:flex;align-items:center;gap:8px;min-width:0;margin:0 auto 0 0;font-weight:600;font-size:14.5px;letter-spacing:-.01em;color:var(--ink)}
+.ws-av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--avatar);color:var(--avatar-ink);font-size:10px;font-weight:600;letter-spacing:.02em;flex:none}
+.icon-btn{appearance:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.icon-btn:hover:not(:disabled){background:var(--hover)}
+.icon-btn:disabled{opacity:.5;cursor:not-allowed}
+.icon-btn svg{width:15px;height:15px}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav-sec{margin-top:18px}
+.nav-sec>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--ink-2);padding:3px 8px;margin-bottom:4px;border-radius:var(--radius-sm)}
+.nav-sec>summary::-webkit-details-marker{display:none}
+.nav-sec>summary::after{content:"";border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;margin-top:2px;transition:transform .15s}
+.nav-sec:not([open])>summary::after{transform:rotate(-90deg)}
+.nav-sec>summary:hover{background:var(--hover);color:var(--ink)}
+.nav-items{display:flex;flex-direction:column;gap:1px}
+.nav a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:var(--radius-sm);color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a svg{width:16px;height:16px;flex:none;color:var(--ink-2)}
+.nav a:hover{background:var(--hover)}
+.nav a[aria-current="page"]{background:var(--hover);font-weight:500}
+.nav a[aria-current="page"] svg{color:var(--ink)}
+.nav-count{margin-left:auto;font-size:12px;color:var(--ink-2)}
+.nav-busy{margin-left:auto;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+.nav-new{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.foot-l{grid-row:2;grid-column:1;display:flex;align-items:center;padding:8px 14px 10px}
+.help{appearance:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink-2);font:600 13px var(--font);text-decoration:none}
+.help:hover{background:var(--hover);color:var(--ink)}
+.foot-r{grid-row:2;grid-column:2;display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:8px 22px 10px;font-size:13px;color:var(--ink-2)}
+.foot-r strong{color:var(--ink);font-weight:500}
+.conn{display:inline-flex;align-items:center;gap:7px}
+.conn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
+.conn.is-ok::before{background:#22a05a}
+.conn.is-bad{color:var(--err)}
+.conn.is-bad::before{background:#d2453b}
+
+.main{grid-row:1;grid-column:2;margin:8px 8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);min-width:0;min-height:0;overflow:hidden;position:relative;display:flex}
+.view{flex:1;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.view-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;border-bottom:1px solid var(--line-2);min-height:52px;flex:none}
+.view-head h1{font-size:14.5px;margin:0;font-weight:500}
+.view-head .meta{margin-left:auto}
+.view-body{padding:24px;max-width:1120px;width:100%;margin:0 auto}
+.meta{font-size:12.5px;color:var(--ink-2)}
+h2{font-size:15px;margin:0;font-weight:500}
+h3{font-size:13.5px;margin:0 0 8px;font-weight:500}
+.note{color:var(--ink-2);font-size:12.5px;margin:10px 0 0}
+.load-err{color:var(--err);font-size:13px}
+.block{margin-top:26px}
+.block:first-child{margin-top:0}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+
+/* progress bar */
+.progress{position:absolute;left:0;right:0;top:0;height:2px;overflow:hidden;z-index:3}
+.progress::before{content:"";position:absolute;top:0;bottom:0;width:35%;background:var(--brand);animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{0%{left:-35%}100%{left:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.skel-line{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--skel) 25%,var(--skel-hi) 50%,var(--skel) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid color-mix(in srgb,var(--brand) 25%,transparent);border-top-color:var(--brand);animation:spin .8s linear infinite;flex:none}
+
+/* ---------- chat ---------- */
+.view-chat{overflow:hidden}
+.chat-col{width:100%;max-width:840px;margin:0 auto;padding:0 24px}
+.chat-scroll{flex:1 1 auto;overflow:auto;min-height:0;padding:20px 0 8px}
+.chat-dock{flex:none;padding:0 0 18px;background:var(--surface);position:relative;z-index:1}
+.view-chat.is-empty .chat-scroll{flex:0 0 auto;margin-top:auto;overflow:visible;padding-bottom:28px}
+.view-chat.is-empty .chat-dock{margin-bottom:auto;padding-bottom:56px;background:transparent}
+.welcome{position:relative;text-align:center;padding-top:8px}
+.watermark{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-62%);color:var(--ink);opacity:.022;pointer-events:none;z-index:0}
+.welcome h2{position:relative;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.welcome p{position:relative;margin:8px auto 0;color:var(--ink-2);font-size:14px;max-width:52ch}
+.welcome .notice{position:relative;display:block;margin-top:6px;font-size:12.5px;color:var(--ink-2)}
+.notice-bar{display:flex;justify-content:center;padding:8px 24px;border-bottom:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2);flex:none}
+.notice-bar b,.notice b{color:var(--ink);font-weight:500}
+.view-chat.is-empty .notice-bar{display:none}
+.messages{display:flex;flex-direction:column;gap:24px}
+.turn{display:flex;flex-direction:column;gap:6px;min-width:0}
+.turn-u{align-items:flex-end}
+.turn-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);min-height:22px}
+.turn-head strong{color:var(--ink);font-weight:600;font-size:12.5px}
+.turn-head time{color:var(--ink-2)}
+.avatar{width:22px;height:22px;border-radius:var(--radius-sm);display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-text);font-size:12px;flex:none}
+.avatar.is-err{background:var(--err-bg);color:var(--err)}
+.msg-u{max-width:80%;padding:9px 14px;border-radius:var(--radius-lg);border-bottom-right-radius:2px;background:var(--user-bubble);line-height:1.55;word-break:break-word}
+.msg-u.is-pending{opacity:.8}
+.msg-body{white-space:pre-wrap;word-break:break-word}
+.turn-body{padding-left:30px;min-width:0}
+.msg-a .msg-body{font-size:14.5px;line-height:1.65;color:var(--ink)}
+.turn-foot{padding-left:30px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:baseline;gap:4px;font-size:11.5px;padding:2px 8px;border-radius:var(--radius-sm);background:var(--sunk);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.chip.is-err{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,var(--line))}
+.act{appearance:none;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;color:var(--ink-2);background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:3px 8px;cursor:pointer;transition:background-color .15s,color .15s}
+.act:hover{background:var(--hover);color:var(--ink)}
+.act svg{width:13px;height:13px;flex:none}
+.act.is-done{color:var(--ok)}
+.thinking{display:flex;align-items:center;gap:9px;color:var(--ink-2);font-size:13px}
+.thinking .t{margin-left:auto;font-size:12px;color:var(--ink-2)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:4px;height:4px;border-radius:50%;background:var(--ink-2);animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+.skel{display:flex;flex-direction:column;gap:9px;margin-top:10px;max-width:520px}
+.wait-note{margin:10px 0 0;font-size:12.5px;color:var(--ink-2)}
+.wait-note:empty{display:none}
+.msg-fail{background:var(--err-bg);border:1px solid color-mix(in srgb,var(--err) 35%,transparent);border-radius:var(--radius);padding:10px 14px}
+.msg-fail .fail-note{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+.fail-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.jump{position:sticky;bottom:8px;margin:10px auto 0;display:flex;align-items:center;gap:6px;appearance:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:6px 12px;box-shadow:0 4px 12px rgba(10,13,20,.1);cursor:pointer}
+.jump svg{width:13px;height:13px}
+.jump:hover{background:var(--hover)}
+
+.composer{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--card);box-shadow:var(--shadow-card);transition:border-color .15s,box-shadow .15s}
+.composer:focus-within{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}
+.composer textarea{display:block;width:100%;min-height:62px;max-height:240px;resize:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;padding:16px 20px 4px;outline:none}
+.composer textarea::placeholder{color:var(--ink-3)}
+.composer-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 12px 14px}
+.composer-opts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.composer-acts{display:flex;align-items:center;gap:10px;margin-left:auto}
+.counter{font-size:12px;color:var(--ink-2)}
+.counter.is-near{color:var(--warn);font-weight:600}
+.send{appearance:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.send:hover:not(:disabled){background:var(--hover)}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.send svg{width:15px;height:15px}
+.send .spinner{width:13px;height:13px;border-color:var(--line);border-top-color:var(--ink)}
+.chip-ctl{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 4px 0 9px;border-radius:var(--radius-sm);font-size:13.5px;color:var(--ink);cursor:pointer;position:relative}
+.chip-ctl:hover{background:var(--hover)}
+.chip-ctl>svg{width:15px;height:15px;color:var(--ink-2);flex:none}
+.chip-ctl select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;padding:0 18px 0 0;cursor:pointer;height:100%;field-sizing:content;max-width:180px}
+.chip-ctl select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.chip-ctl select:disabled{color:var(--ink-3);cursor:not-allowed}
+.chip-ctl::after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;margin-top:-4px;border-right:1.5px solid var(--ink-2);border-bottom:1.5px solid var(--ink-2);transform:rotate(45deg);pointer-events:none}
+.chip-ctl.check-ctl{padding:0 9px}
+.chip-ctl.check-ctl::after{content:none}
+.hint{font-size:12px;color:var(--ink-2);margin:8px 4px 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.view-chat.is-empty .hint{display:none}
+.hint kbd{font:11px var(--font);padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:var(--card);color:var(--ink)}
+.feedback:empty{display:none}
+
+.examples{margin-top:22px}
+.examples-head{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink-2);margin:0 4px 12px 20px}
+.examples-head button{appearance:none;border:0;background:transparent;color:var(--ink-2);cursor:pointer;padding:5px;border-radius:var(--radius-sm);display:grid}
+.examples-head button:hover{background:var(--hover);color:var(--ink)}
+.examples-head svg{width:15px;height:15px}
+.ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ex{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 20px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:170px}
+.ex:hover{background:var(--card)}
+.ex svg{width:16px;height:16px;color:var(--ink);margin-bottom:auto}
+.ex b{font-weight:500;font-size:15px;margin-top:24px;letter-spacing:-.005em}
+.ex span{font-size:14px;color:var(--ink-2);line-height:1.5;max-width:24ch}
+
+/* controls */
+.field{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.select{position:relative;display:inline-flex}
+.select select{appearance:none;-webkit-appearance:none;font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:5px 28px 5px 9px;min-height:30px;cursor:pointer;max-width:100%}
+.select::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.6px solid var(--ink-2);border-bottom:1.6px solid var(--ink-2);transform:rotate(45deg);pointer-events:none}
+.select select:hover{border-color:var(--ink-3)}
+.select select:disabled{opacity:.55;cursor:not-allowed}
+.select.wide{flex:1 1 280px;min-width:0}.select.wide select{width:100%;font-size:13px;min-height:34px}
+.check{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);cursor:pointer;user-select:none}
+.check input{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid var(--ink-3);border-radius:4px;background:var(--surface);display:grid;place-content:center;cursor:pointer;flex:none}
+.check input::after{content:"";width:8px;height:4px;border-left:2px solid var(--brand-ink);border-bottom:2px solid var(--brand-ink);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{opacity:1}
+.check small{color:var(--ink-2);font-size:12px}
+.btn{appearance:none;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:650;border:1px solid transparent;border-radius:var(--radius-sm);padding:7px 14px;min-height:34px;cursor:pointer;background:var(--brand);color:var(--brand-ink);white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--brand-hover)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-quiet{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-quiet:hover:not(:disabled){background:var(--hover)}
+.btn .spinner{border-color:color-mix(in srgb,var(--brand-ink) 35%,transparent);border-top-color:var(--brand-ink);width:12px;height:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius);padding:2px;background:var(--surface-2)}
+.seg button{appearance:none;font:inherit;font-size:12.5px;border:0;background:transparent;color:var(--ink-2);padding:4px 10px;border-radius:var(--radius-sm);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;line-height:1;padding:4px 8px 4px 6px;border-radius:var(--radius-sm);white-space:nowrap}
+.badge svg{width:11px;height:11px;flex:none}
+.b-ok{color:var(--ok);background:var(--ok-bg)}
+.b-err{color:var(--err);background:var(--err-bg)}
+.b-warn{color:var(--warn);background:var(--warn-bg)}
+.b-run{color:var(--run);background:var(--run-bg)}
+.b-neu{color:var(--neu);background:var(--neu-bg)}
+.tag{display:inline-block;font-size:10.5px;font-weight:650;padding:1px 6px;border-radius:4px;color:var(--brand-text);border:1px solid color-mix(in srgb,var(--brand-text) 45%,transparent);margin-left:5px;vertical-align:1px}
+.tag.is-err{color:var(--err);border-color:color-mix(in srgb,var(--err) 45%,transparent)}
+
+/* collection bin */
+.bin-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius)}
+.rec{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line-2)}
+.rec:last-child{border-bottom:0}
+.rec-main{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);min-width:0}
+.rec-main b{color:var(--ink);font-weight:600}
+.rec-end{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--ink-2)}
+.fam{font-weight:600;font-size:13px;color:var(--ink);min-width:110px}
+.copy{appearance:none;font:11.5px var(--mono);color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:2px 7px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--ink-3)}
+.copy.is-done{color:var(--ok);border-color:var(--ok)}
+.err-detail{grid-column:2/-1;font-size:12px}
+.err-detail summary{cursor:pointer;color:var(--err);font-weight:600}
+.err-detail pre{margin:6px 0 0;padding:8px 10px;white-space:pre-wrap;word-break:break-word;font:12px/1.45 var(--mono);color:var(--ink);background:var(--err-bg);border-radius:var(--radius-sm)}
+.skel-rows{border:1px solid var(--line);border-radius:var(--radius);padding:4px 16px}
+.skel-row{display:grid;grid-template-columns:90px 1fr 80px;gap:16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.skel-row:last-child{border-bottom:0}
+.empty{padding:26px 20px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);font-size:13px;text-align:center}
+.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
+/* stats + charts */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:var(--surface);padding:12px 16px}
+.stat-v{font-size:24px;font-weight:500;letter-spacing:-.025em;color:var(--ink)}
+.stat-v small{font-size:12px;font-weight:500;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.stat-k{font-size:12px;color:var(--ink-2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+.hbars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 12px;align-items:center;font-size:12.5px}
+.hbars .l{color:var(--ink)}.hbars .v{color:var(--ink-2);text-align:right}
+.hbar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--bar);border-radius:4px}
+.cols svg{display:block;width:100%;height:130px;overflow:visible}
+.cols-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2);margin-top:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:14px;height:14px}
+.lanes{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+.lane-l{font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lane-v{font-size:11.5px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.lane svg{display:block;width:100%;height:22px;overflow:visible}
+.axis{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2);margin-top:2px}
+
+/* agent */
+.agent-controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.launch{display:flex;flex-direction:column;gap:8px}
+.launch-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.launch .note{margin:0}
+.job{border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;background:var(--sunk);font-size:12.5px;color:var(--ink-2)}
+.job-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.job-head strong{color:var(--ink);font-size:13.5px}
+.job dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0}
+.job dt{color:var(--ink-2)}.job dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.inline-err{color:var(--err);font-size:12.5px;margin:0}
+.inline-err:empty{display:none}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--ink-2);background:var(--sunk);white-space:nowrap;font-size:12px}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+.task{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.task-sub{color:var(--ink-2);font-size:12px}
+
+/* about */
+.about{columns:2 320px;column-gap:36px;color:var(--ink-2);font-size:13.5px}
+.about section{break-inside:avoid;padding:0 0 18px}
+.about h3{color:var(--ink);font-size:13.5px;margin-bottom:4px}
+.about p{margin:0 0 6px;max-width:68ch}
+
+/* pointer feedback */
+.btn,.send,.icon-btn,.ex,.copy,.seg button{transition:background-color .15s,border-color .15s,transform .12s,box-shadow .15s}
+.btn:active:not(:disabled),.send:active:not(:disabled),.icon-btn:active:not(:disabled),.copy:active{transform:translateY(1px)}
+.ex:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.ex:active{transform:translateY(0)}
+.nav a{transition:background-color .12s}
+
+@media (pointer:coarse){.send,.icon-btn{width:44px;height:44px}.act,.copy,.examples-head button,.seg button{min-height:44px;min-width:44px}.nav a{min-height:44px}}
+@media (max-width:1000px){.agent-controls,.two{grid-template-columns:1fr}.ex-grid{grid-template-columns:1fr}.ex{min-height:0;padding:14px 16px}.ex b{margin-top:10px}.ex span{max-width:none}}
+@media (max-width:800px){
+  .app{display:block;height:auto}
+  .side{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px 0;border-bottom:1px solid var(--line);overflow:visible}
+  .side-top{padding:0 0 8px}
+  .nav{flex-direction:row;overflow-x:auto;gap:2px;padding-bottom:8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .nav-sec{margin:0;display:contents}
+  .nav-sec>summary{display:none}
+  .nav-items{flex-direction:row;gap:2px}
+  .nav a{padding:6px 10px}
+  .nav a svg,.nav-x,.nav-count{display:none}
+  .foot-l,.foot-r{display:none}
+  body{background:var(--surface)}
+  .main{margin:0;border:0;border-radius:0;box-shadow:none;display:block;overflow:visible}
+  .view{overflow:visible}
+  .view-head{padding:10px 16px}
+  .view-body{padding:16px}
+  .chat-col{padding:0 16px}
+  .view-chat{min-height:calc(100dvh - 96px)}
+  .chat-scroll{overflow:visible}
+  .chat-dock{position:sticky;bottom:0;padding-top:8px}
+  .view-chat.is-empty .chat-dock{position:static}
+  .watermark{width:240px;height:240px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec{grid-template-columns:1fr auto;padding:11px 12px}
+  .rec>.badge{justify-self:start}
+  .rec-main{grid-column:1/-1;order:3}
+  .rec-end{grid-row:1;grid-column:2}
+  .err-detail{grid-column:1/-1;order:4}
+  .mobile-conn{display:inline-flex!important;font-size:12px;color:var(--ink-2)}
+}
+@media (max-width:700px){
+  .scroll{border:0;overflow:visible}
+  .agent-table thead{display:none}
+  .agent-table,.agent-table tbody,.agent-table tr,.agent-table td{display:block;width:100%}
+  .agent-table tr{border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;margin-bottom:10px;background:var(--surface)}
+  .agent-table td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;text-align:right}
+  .agent-table td::before{content:attr(data-label);color:var(--ink-2);text-align:left;flex:none}
+  .agent-table td.cell-task{display:block;text-align:left;padding-bottom:6px;border-bottom:1px solid var(--line-2);margin-bottom:4px}
+  .agent-table td.cell-task::before{content:none}
+  .lanes{grid-template-columns:minmax(70px,110px) minmax(0,1fr)}
+  .lane-v{display:none}
+  .hint kbd,.hint .keys{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- forecast ---------- */
+:root{--skip:#f0f0f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--skip:#18181b}}
+:root[data-theme="dark"]{--skip:#18181b}
+.view-fc{overflow:auto}
+.fc-col{width:100%;max-width:920px;margin:0 auto;padding:28px 24px 48px}
+.view-fc.is-empty .fc-col{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:72px}
+.view-fc.is-empty #fc-results,.view-fc.is-empty .fc-sub{display:none}
+.view-fc:not(.is-empty) #fc-welcome,.view-fc:not(.is-empty) #fc-examples{display:none}
+#fc-welcome{margin-bottom:26px}
+.welcome-h{position:relative;font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.25;margin:0;color:var(--ink)}
+.fc-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 14px}
+.fc-title h1{font-size:15px;font-weight:500;margin:0}
+.fc-composer{position:relative;z-index:1}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px 0}
+.composer .seg{background:var(--surface-2)}
+.seg.sm button{font-size:12.5px;padding:3px 10px}
+.fc-pick{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:10px 8px 0}
+.chip-ctl.wide{flex:1 1 320px;min-width:0}
+.chip-ctl.wide select{width:100%;max-width:none;field-sizing:fixed;text-overflow:ellipsis}
+.preview{margin:6px 20px 4px;padding:6px 0 4px;font-size:15px;line-height:1.55;color:var(--ink);max-height:168px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.preview .chips{margin:0 0 8px;white-space:normal}
+.fc-custom textarea#cIns{display:block;width:100%;min-height:62px;max-height:260px;resize:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;padding:14px 20px 4px;outline:none}
+.fc-custom textarea#cIns::placeholder{color:var(--ink-3)}
+.fc-more{margin:2px 20px 6px;font-size:13px}
+.fc-more>summary,details.more>summary{cursor:pointer;color:var(--ink-2);padding:4px 0;list-style:none;display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-sm)}
+.fc-more>summary::-webkit-details-marker,details.more>summary::-webkit-details-marker{display:none}
+.fc-more>summary:hover,details.more>summary:hover{color:var(--ink)}
+.fc-more>summary svg,details.more>summary svg{width:12px;height:12px;transition:transform .15s}
+.fc-more[open]>summary svg,details.more[open]>summary svg{transform:rotate(90deg)}
+.fc-fields{display:grid;gap:14px;padding:10px 0 8px}
+.fld>label,.fld>.label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.fld textarea,.fld input[type=text]{display:block;width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:9px 12px;resize:none}
+.fld textarea{min-height:96px}
+.fld textarea:focus,.fld input[type=text]:focus{outline:none;border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
+.fld .check{margin-top:8px}
+.help-t{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+textarea.mono{font-family:var(--mono)!important;font-size:13px!important}
+.fc-bar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 12px 12px 14px;border-top:1px solid var(--line-2);margin-top:8px}
+.fc-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.btn.sm{min-height:30px;padding:5px 12px;font-size:13px}
+.busy-t{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.err{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 14px;border-radius:var(--radius);background:var(--err-bg);color:var(--err);font-size:13px;border:1px solid color-mix(in srgb,var(--err) 30%,transparent)}
+.err svg{width:14px;height:14px;flex:none;margin-top:2px}
+.err span{color:var(--ink)}
+.fc-sub{margin:10px 2px 0;font-size:12.5px;color:var(--ink-2)}
+#fc-results>section,.run{margin-top:32px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{font-size:15px}
+.scope-card{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 16px;background:var(--card)}
+.scope-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.scope-head h3{margin:0}
+.scope-card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;font-size:13px}
+.scope-card dt{color:var(--ink-2)}.scope-card dd{margin:0;color:var(--ink)}
+.scope-list{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--ink)}
+.scope-card p{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+.stat .skel-line{height:16px;margin:6px 0 10px;width:55%}.stat .skel-line+.skel-line{height:9px;width:80%;margin:0 0 4px}
+details.more{margin-top:10px;font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:8px;border:1px solid var(--line);border-radius:var(--radius);padding:4px 14px;background:var(--card)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;min-width:0}
+.kv code{font-family:var(--mono);color:var(--ink-2);font-size:12px;overflow-wrap:anywhere}.kv span{color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.run-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.run-head h2{font-size:15px}
+.chart-card{border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 16px 8px;background:var(--card);margin-top:10px;overflow:hidden}
+.chart-card svg{display:block;max-width:100%;height:auto}
+.chart-card text{font-size:11px;fill:var(--ink-2);font-family:var(--font)}
+.chart-card text.lbl{fill:var(--ink);font-weight:500}
+.run .scroll{margin-top:12px}
+.run table code,.result code{font-family:var(--mono);font-size:12px}
+tr.is-running td{background:var(--sunk)}
+.busy-row{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2)}
+.result{margin-top:24px}
+.stat-v.text{font-size:14px;font-weight:500;letter-spacing:0;line-height:1.4;padding:6px 0}
+.answer-card{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 16px;background:var(--card)}
+.answer-card .label{font-size:12.5px;color:var(--ink-2);margin-bottom:4px}
+.answer-card p{margin:0 0 10px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.hbar i.low{background:var(--err)}
+.low-t{color:var(--err)}
+.foot-r span{white-space:nowrap}
+.foot-r{flex-wrap:wrap;row-gap:4px}
+@media (max-width:800px){
+  .fc-col{padding:18px 16px 40px}
+  .view-fc.is-empty .fc-col{min-height:calc(100dvh - 96px)}
+  .kv{grid-template-columns:1fr}
+  .fc-acts{width:100%}
+  .fc-acts .btn{flex:1 1 auto;justify-content:center}
+}
+
+.btn-quiet .spinner{border-color:var(--line);border-top-color:var(--ink)}
+.btn .spinner{width:12px;height:12px}
+#fc-welcome p{max-width:60ch}
+.view-fc .ex svg{margin-bottom:0}
+.view-fc .ex b{margin-top:26px}
+
+/* ---------- chat forecast ---------- */
+.fc-bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;border-bottom:1px solid var(--line-2);flex:none}
+.view-chat.is-empty .fc-bar-top{border-bottom-color:transparent}
+.switch input{width:28px;height:16px;border-radius:99px;border:0;background:var(--line);position:relative;display:inline-block;transition:background-color .15s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--card);border:0;transform:none;opacity:1;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked{background:var(--brand)}
+.switch input:checked::after{left:14px;background:var(--brand-ink)}
+.fc-custom textarea#cIns{padding:14px 20px 6px}
+.fc-attach{display:grid;gap:12px;padding:0 20px}
+.fc-attach .fld:not([hidden]){padding-top:6px}
+.fld-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fld-h label{font-size:13px;color:var(--ink-2)}
+.x{appearance:none;border:0;background:transparent;color:var(--ink-2);font-size:16px;line-height:1;width:24px;height:24px;border-radius:var(--radius-sm);cursor:pointer}
+.x:hover{background:var(--hover);color:var(--ink)}
+.fld textarea{min-height:72px}
+.fc-adds{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 16px 2px 20px}
+.fc-adds .meta{margin-right:6px}
+.add{appearance:none;font:inherit;font-size:12.5px;color:var(--ink-2);background:transparent;border:1px dashed var(--line);border-radius:var(--radius-sm);padding:3px 9px;cursor:pointer}
+.add:hover{color:var(--ink);border-color:var(--ink-3);background:var(--hover)}
+.fam-hint{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.fam-hint b{color:var(--ink);font-weight:600}
+.send.is-busy svg{display:none}
+.send.is-busy::after{content:"";width:13px;height:13px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+.u-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;font-size:12px;color:var(--ink-2)}
+.fc-say p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink)}
+.fc-say b,.fc-outcome b{font-weight:600}
+.fc-progress{margin-top:10px;font-size:13px;color:var(--ink-2)}
+.fc-progress code{font-family:var(--mono);font-size:12px}
+.meter{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:10px;max-width:420px}
+.meter i{display:block;height:100%;background:var(--ink-2);border-radius:3px;transition:width .3s}
+.meter-k{display:flex;justify-content:space-between;max-width:420px;font-size:12px;color:var(--ink-2);margin-top:4px}
+.warn-t{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--warn);font-size:13px}
+.warn-t svg{width:12px;height:12px}
+.fc-answer{margin-top:12px;padding:12px 16px;border-radius:var(--radius);background:var(--sunk);border:1px solid var(--line-2);font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.fc-outcome{margin:10px 0 0;font-size:13.5px;color:var(--ink-2)}
+.fc-outcome .over{color:var(--err);font-weight:600}
+.fc-turn .turn-foot{align-items:center}
+.fc-chips:empty{display:none}
+.fc-details{margin:10px 0 0 30px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
+.fc-details .scope-card{background:var(--card)}
+.fc-d-run:not(:empty){margin-top:18px}
+.fc-d-run .run-head h3{margin:0}
+.view-fc .chat-col{max-width:880px}
+.view-fc .examples{margin-top:18px}
+.view-chat:not(.is-empty) .hint{display:flex}
+.job-line{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--ink)}
+.retrain .launch-row{margin-top:12px}
+.retrain .block-head a.act{text-decoration:none}
+@media (max-width:800px){
+  .fc-bar-top{padding:8px 16px}
+  .fc-details{margin-left:0;padding:12px}
+  .fc-attach{padding:0 16px}.fc-adds{padding:8px 12px 2px 16px}
+}
+
+/* operations views */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink-2);min-width:0}
+.field input,.field select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:6px 9px;min-height:34px;min-width:0}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.field input[type=range]{padding:0;border:0;background:none;min-height:24px;accent-color:var(--bar)}
+.field output{color:var(--ink);font-weight:600;margin-left:4px}
+.field .btn{align-self:flex-start}
+.agent-table tr.row-hi td{background:color-mix(in srgb,var(--bar) 9%,transparent)}
+.meter-note{display:flex;gap:6px;align-items:flex-start}.meter-note svg{width:12px;height:12px;flex:none;margin-top:3px;color:var(--err)}
+.fc-bar-top .chip-ctl select{max-width:190px}
+
+.code-out{margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;white-space:normal}
+.code-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;font-size:12px;color:var(--ink-2);background:var(--surface-2);border-bottom:1px solid var(--line)}
+.code-h button{appearance:none;font:inherit;font-size:12px;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+.code-h button:hover{color:var(--ink)}
+.code-out pre{margin:0;padding:10px 12px;overflow-x:auto;white-space:pre;font:12.5px/1.5 var(--mono);color:var(--ink);max-height:360px}
+.fc-outcome .stop-note{margin:0 0 6px;align-items:flex-start}
+.fc-outcome .stop-note svg{flex:none;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" aria-label="Sidebar">
+  <div class="side-top">
+    <p class="ws"><span class="ws-av" aria-hidden="true">TC</span>TrueCost</p>
+    <span class="mobile-conn conn" id="conn-m" hidden></span>
+    <button class="icon-btn" id="new-fc" type="button" title="New conversation" aria-label="New conversation"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13.5h8a1.5 1.5 0 0 0 1.5-1.5V8.5"/><path d="M11.8 1.9a1.3 1.3 0 0 1 1.9 1.9L8.2 9.3 6 9.9l.6-2.2z"/></svg></button>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <div class="nav-items">
+      <a href="#forecast" data-nav="forecast"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-6L4.5 13.5V11h-2z"/></svg>Chat<span class="nav-busy" id="nav-busy" title="Working" hidden></span></a>
+      <a href="#history" data-nav="history"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9.5l1.6-5.2a1 1 0 0 1 1-.8h5.8a1 1 0 0 1 1 .8l1.6 5.2V12a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/></svg>Run history<span class="nav-count" id="nav-count"></span></a>
+    </div>
+    <details class="nav-sec" open><summary>Insights</summary><div class="nav-items">
+      <a href="#loop" data-nav="loop"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M13 2.5v3h-3"/></svg>Training loop<span class="nav-busy" id="nav-train" title="Retraining" hidden></span></a>
+      <a href="#model" data-nav="model"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5V8.5M8 13.5V3M13 13.5V6"/></svg>Model card</a>
+    </div></details>
+    <details class="nav-sec" open><summary>Operations</summary><div class="nav-items">
+      <a href="#capacity" data-nav="capacity"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="11" height="4" rx="1"/><rect x="2.5" y="9" width="11" height="4" rx="1"/><path d="M5 5h.1M5 11h.1"/></svg>GPU capacity</a>
+      <a href="#routing" data-nav="routing"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.5" cy="8" r="1.5"/><circle cx="12.5" cy="4" r="1.5"/><circle cx="12.5" cy="12" r="1.5"/><path d="M5 8h2.5L11 4.3M7.5 8L11 11.7"/></svg>7B / 14B routing</a>
+      <a href="#planner" data-nav="planner"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2" width="10" height="12" rx="1.2"/><path d="M5.5 4.8h5M5.5 8h.1M8 8h.1M10.5 8h.1M5.5 10.8h.1M8 10.8h.1M10.5 10.8h.1"/></svg>Break-even planner</a>
+      <a href="#usage" data-nav="usage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5.5" r="2.2"/><path d="M2 13c.4-2.3 2-3.6 4-3.6s3.6 1.3 4 3.6"/><path d="M10.5 3.6a2 2 0 0 1 0 3.8M12 9.6c1.1.4 1.8 1.6 2 3.4"/></svg>Team usage</a>
+    </div></details>
+    <details class="nav-sec" open><summary>Reference</summary><div class="nav-items">
+      <a href="#about" data-nav="about"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 7.3v3.6M8 5.1v.1"/></svg><span>About<span class="nav-x"> the forecasts</span></span></a>
+    </div></details>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="progress" id="progress" hidden></div>
+  <p class="sr" id="live" role="status" aria-atomic="true"></p>
+
+  <section class="view view-chat view-fc is-empty" data-view="forecast" aria-label="Chat">
+    <div class="fc-bar-top" id="fc-top-bar">
+      <span class="meta">Budgets are fixed before the first model request</span>
+      <label class="chip-ctl" title="Team key sent as the X-TrueCost-Key header; runs are metered to that team"><span class="sr">Team key</span><select id="teamSel"><option value="">No team key</option></select></label>
+      <label class="check switch" title="Show forecast metrics, charts and step tables under every reply"><input type="checkbox" id="mToggle"> Show metrics</label>
+      <label class="check switch" title="Sends the X-TrueCost-Stop-At-Budget header: a run stops before its next model request once an updated estimate is above the budget"><input type="checkbox" id="sToggle"> Stop at budget</label>
+    </div>
+    <div class="chat-scroll" id="chat-scroll">
+      <div class="chat-col">
+        <div class="welcome" id="welcome">
+          <svg class="watermark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L96 50 50 96 4 50z" fill="currentColor"/><path d="M50 26L74 50 50 74 26 50z" fill="var(--surface)"/></svg>
+          <h1 class="welcome-h">What should the agent do?</h1>
+          <p>TrueCost predicts the token budget before the first model request, then runs the agent and checks the forecast.</p>
+        </div>
+        <div class="messages" id="thread" aria-label="Conversation"></div>
+        <button type="button" class="jump" id="jump" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"/></svg><span>Jump to latest</span></button>
+      </div>
+    </div>
+    <div class="chat-dock">
+      <div class="chat-col">
+        <div class="composer fc-composer" role="group" aria-label="New task">
+          <div class="fc-top">
+            <div class="seg sm" role="group" aria-label="Task source" id="src-seg"><button type="button" data-src="custom" aria-pressed="true">Write a task</button><button type="button" data-src="lib" aria-pressed="false">Held-out task</button></div>
+            <span class="meta" id="src-note"></span>
+          </div>
+
+          <div id="pick-custom" class="fc-custom">
+            <label for="cIns" class="sr">Task for the agent</label>
+            <textarea id="cIns" rows="2" placeholder="Ask anything or describe a task…"></textarea>
+            <div class="fc-attach" id="attach">
+              <div class="fld" id="ctxWrap" hidden><div class="fld-h"><label for="cCtx">Context</label><button type="button" class="x" data-drop="ctxWrap" aria-label="Remove context">×</button></div>
+                <textarea id="cCtx" rows="3" placeholder="Paste a passage, table or document the agent should read"></textarea></div>
+              <div class="fld" id="refWrap" hidden><div class="fld-h"><label for="cRef">Reference answer</label><button type="button" class="x" data-drop="refWrap" aria-label="Remove reference answer">×</button></div>
+                <input type="text" id="cRef" placeholder="Used only to check the answer afterwards"></div>
+              <div class="fld" id="cTestWrap" hidden><div class="fld-h"><label for="cTests">Tests</label><button type="button" class="x" data-drop="cTestWrap" aria-label="Remove tests">×</button></div>
+                <textarea id="cTests" class="mono" rows="4" placeholder="from solution import f&#10;assert f(2) == 4"></textarea>
+                <label class="check"><input type="checkbox" id="cPub"> Show the tests to the model</label></div>
+            </div>
+            <div class="fc-adds" id="adds"><span class="meta">Optional</span>
+              <button type="button" class="add" data-add="ctxWrap">+ Context</button><button type="button" class="add" data-add="refWrap">+ Reference answer</button><button type="button" class="add" data-add="cTestWrap">+ Tests</button></div>
+          </div>
+
+          <div id="pick-lib" hidden>
+            <div class="fc-pick">
+              <label class="chip-ctl" title="Filter by task family"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg><span class="sr">Family filter</span><select id="fam"><option value="">All families</option></select></label>
+              <label class="chip-ctl wide" title="Held-out task"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4z"/><path d="M6 8h4M6 10.5h4"/></svg><span class="sr">Held-out task</span><select id="task"><option>Loading tasks…</option></select></label>
+            </div>
+            <div class="preview" id="preview" aria-label="Task text">Loading…</div>
+          </div>
+
+          <div class="fc-bar">
+            <div class="composer-opts">
+              <label class="chip-ctl" id="cFamWrap" title="Task family decides which tools the agent may use"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5.5 3.1v6.2L8 14.2 2.5 11.1V4.9z"/><path d="M2.7 5L8 8l5.3-3M8 8v6"/></svg><span class="sr">Family</span><select id="cFam"><option value="auto">Auto family</option></select></label>
+              <span class="fam-hint" id="famHint" aria-live="polite"></span>
+              <label class="chip-ctl" title="Model"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 1.5v1.5M10 1.5v1.5M6 13v1.5M10 13v1.5M1.5 6h1.5M1.5 10h1.5M13 6h1.5M13 10h1.5"/></svg><span class="sr">Model</span><select id="model"><option value="qwen2.5-coder:7b">qwen2.5-coder 7B</option><option value="qwen2.5-coder:14b">qwen2.5-coder 14B</option></select></label>
+              <label class="chip-ctl" title="Controller"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg><span class="sr">Controller</span><select id="ctrl"><option value="v1">V1 controller</option><option value="fixed">Fixed schema (uncalibrated)</option></select></label>
+              <div class="seg sm" role="group" aria-label="Execution" id="mode-seg"><button type="button" data-mode="live" aria-pressed="true">Live</button><button type="button" data-mode="replay" aria-pressed="false">Replay ROAR</button></div>
+              <label class="check chip-ctl check-ctl" title="Sends one 1-token request per count to get exact token counts"><input type="checkbox" id="probe"> Exact counts</label>
+            </div>
+            <div class="fc-acts">
+              <span class="busy-t" id="busy-t" hidden></span>
+              <button class="btn btn-quiet sm" id="bBoth" type="button">Compare controllers</button>
+              <button class="btn btn-quiet sm" id="bPred" type="button">Estimate only</button>
+              <button class="send" id="bRun" type="button" aria-label="Predict and run" title="Predict and run"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="hint"><span class="keys"><kbd>⌘</kbd> + <kbd>Enter</kbd> predicts and runs</span><span id="convo-meta"></span></p>
+        <div class="examples" id="examples">
+          <div class="examples-head"><span>Get started with some examples</span><button type="button" id="ex-close" aria-label="Hide examples" title="Hide examples"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+          <div class="ex-grid">
+            <button type="button" class="ex" data-ex="ask"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-6L4.5 13.5V11h-2z"/></svg><b>Ask a quick question</b><span>No context or reference needed; the family is detected for you</span></button>
+            <button type="button" class="ex" data-ex="replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M13 2.5v3h-3"/></svg><b>Replay a math task</b><span>A recorded ROAR run that loops to the cap, against its budget</span></button>
+            <button type="button" class="ex" data-ex="both"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h6.5M3 11.5h4"/><path d="M8 2.5l2 2-2 2M6 9.5l2 2-2 2"/></svg><b>Compare the controllers</b><span>V1 loops on math; the fixed schema finishes in a few requests</span></button>
+          </div>
+        </div>
+        <div class="err" id="err" role="alert" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" data-view="history" aria-labelledby="h-hist" hidden>
+    <header class="view-head"><h1 id="h-hist">Run history</h1><span class="meta" id="hist-meta">Runs saved on this machine</span></header>
+    <div class="view-body"><div class="block" id="hist-stats"></div><div class="block" id="hist-chart"></div><div class="block" id="hist-table"></div>
+      <p class="note">Saved to artifacts/runs.sqlite on this machine, including task text. Signed error is actual minus forecast.</p></div>
+  </section>
+
+  <section class="view" data-view="loop" aria-labelledby="h-loop" hidden>
+    <header class="view-head"><h1 id="h-loop">Training loop</h1><span class="meta">Every run is saved. Live V1 runs on new tasks become training data.</span></header>
+    <div class="view-body">
+      <div class="block" id="loop-stats"></div>
+      <div class="block card retrain" id="loop-corr"></div>
+      <div class="block card retrain" id="loop-retrain"></div>
+      <div class="block" id="loop-versions"></div>
+      <div class="block" id="loop-runs"></div>
+    </div>
+  </section>
+
+  <section class="view" data-view="model" aria-labelledby="h-model" hidden>
+    <header class="view-head"><h1 id="h-model">Model card</h1><span class="meta" id="card-meta"></span></header>
+    <div class="view-body"><div id="card"></div></div>
+  </section>
+
+  <section class="view" data-view="capacity" aria-labelledby="h-cap" hidden>
+    <header class="view-head"><h1 id="h-cap">GPU capacity</h1><span class="meta">Forecast-aware admission on a shared GPU pool, simulated on 900 recorded runs</span></header>
+    <div class="view-body"><div id="cap-body"></div></div>
+  </section>
+
+  <section class="view" data-view="routing" aria-labelledby="h-route" hidden>
+    <header class="view-head"><h1 id="h-route">7B / 14B routing</h1><span class="meta">Which model to send a task to, scored on held-out tasks with a pass check</span></header>
+    <div class="view-body"><div id="route-body"></div></div>
+  </section>
+
+  <section class="view" data-view="planner" aria-labelledby="h-plan" hidden>
+    <header class="view-head"><h1 id="h-plan">Break-even planner</h1><span class="meta">Self-hosted GPUs against a per-token API, from measured throughput</span></header>
+    <div class="view-body"><div id="plan-body"></div></div>
+  </section>
+
+  <section class="view" data-view="usage" aria-labelledby="h-use" hidden>
+    <header class="view-head"><h1 id="h-use">Team usage</h1><span class="meta" id="use-meta">Metered runs this month</span></header>
+    <div class="view-body"><div id="use-body"></div></div>
+  </section>
+
+  <section class="view" data-view="about" aria-labelledby="h-about" hidden>
+    <header class="view-head"><h1 id="h-about">About the forecasts</h1><span class="meta">What the numbers mean and where they stop applying</span></header>
+    <div class="view-body about">
+      <section><h3>What is forecast</h3><p>Total tokens of one bounded agent attempt: reported input plus output tokens over up to six model requests. Later requests resend the conversation, so totals grow faster than the prompt.</p><p>Tokens measure usage, not cost or energy.</p></section>
+      <section><h3>Point forecast and budget</h3><p>The point forecast comes from a gradient-boosted model on 18 features known before the first request. The budget multiplies it by a factor calibrated on 450 held-out task groups for 90% coverage. The factor is the larger of the global one and the task family's.</p></section>
+      <section><h3>Chance of hitting the request cap</h3><p>A second model, using the same pre-run features, estimates the probability that the run loops until the six-request cap. Runs that hit the cap cause most large forecast errors, so a high value means the total can land far above the point forecast.</p></section>
+      <section><h3>Optional fields and automatic family</h3><p>Context, a reference answer and tests are all optional. Without context the agent has no read_context tool. Without a reference the quality check is skipped. A coding task without tests lets the agent finish after writing the solution, which campaign runs never did, so its budget is not validated. When the family is left on Auto, a text classifier picks it (92% accuracy on the 450 held-out tasks) and the forecast says so.</p></section>
+      <section><h3>Training loop</h3><p>Every run is saved with its task, the exact model inputs used for the forecast, the per-request token counts and the outcome. Live V1 runs on tasks outside the calibration set become training data. A retrained model replaces the active one only if it passes the promotion gate on the same 450 held-out task groups; earlier versions stay available for rollback.</p></section>
+      <section><h3>Validated scope</h3><p>qwen2.5-coder 7B and 14B (the ROAR weights), the V1 controller and the eight task families. Each forecast lists any check it failed. Estimated token counts, automatic family detection and the fixed controller are never marked validated.</p></section>
+      <section><h3>Updates during a run</h3><p>After each request, a second model forecasts the remaining tokens from what has been used so far, with its own upper bound and a probability that the run hits the six-request cap. "May exceed" means that updated upper bound is above the pre-run budget.</p></section>
+      <section><h3>Replay versus live</h3><p>Replay feeds the recorded ROAR responses through the same controller and reproduces the campaign totals exactly. Live runs use Ollama on this machine. Identical weights on different hardware can still give slightly different text and counts.</p></section>
+    </div>
+  </section>
+</main>
+<div class="foot-l"><a class="help" href="#about" aria-label="About the forecasts" title="About the forecasts">?</a></div>
+<div class="foot-r"><span id="mver">Model –</span><span id="weights">Checking model weights…</span><span id="tok">Tokenizer: –</span><span id="conn" class="conn" role="status" aria-live="polite">Connecting</span></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||Number.isNaN(Number(n))?'—':Number(n).toLocaleString('en-US');
+const sgn=n=>n==null?'—':(n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('en-US');
+const pct=x=>x==null?'—':Math.round(x*100)+'%';
+const shortModel=m=>String(m||'').replace('qwen2.5-coder:','').toUpperCase();
+const ICON={
+  ok:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  err:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  warn:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v4.2M6 9v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  run:'<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg>',
+  neu:'<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>'
+};
+const badge=(kind,text,title)=>`<span class="badge b-${kind}"${title?` title="${esc(title)}"`:''}>${ICON[kind]}${esc(text)}</span>`;
+const CHEV='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
+const AV='<span class="avatar" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 1.5l6.5 6.5L8 14.5 1.5 8z" opacity=".35"/><path d="M8 4.5L11.5 8 8 11.5 4.5 8z"/></svg></span>';
+const stat=(v,k,t)=>`<div class="stat"${t?` title="${esc(t)}"`:''}><div class="stat-v">${v}</div><div class="stat-k">${k}</div></div>`;
+const clock=t=>{const d=new Date(t);return `<time datetime="${d.toISOString()}" title="${esc(d.toLocaleString())}">${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</time>`};
+let src='custom',mode='live',busy=false,status=null,lib=[];
+async function j(u,o){const r=await fetch(u,Object.assign({cache:'no-store'},o));let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d}
+const announce=t=>{const l=$('live');l.textContent='';setTimeout(()=>l.textContent=t,30)};
+
+/* navigation */
+let loopTimer=null;
+function show(v){if(!document.querySelector(`.view[data-view="${v}"]`))v='forecast';
+ document.querySelectorAll('.view').forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='history')hist();if(v==='model')card();if(v==='loop')loopView();if(v==='capacity')capView();if(v==='routing')routeView();if(v==='planner')planView();if(v==='usage')useView()}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'forecast'));
+function seg(id,attr,cb){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cb(b.dataset[attr])})}
+seg('src-seg','src',v=>{src=v;$('pick-lib').hidden=v!=='lib';$('pick-custom').hidden=v!=='custom';$('cFamWrap').hidden=v!=='custom';$('famHint').hidden=v!=='custom';
+ $('src-note').textContent=v==='lib'?'450 calibration tasks, none used to fit the model':'';
+ if(v==='custom'){if(mode==='replay')$('mode-seg').querySelector('[data-mode=live]').click();grow();$('cIns').focus()}});
+seg('mode-seg','mode',v=>{mode=v;$('bBoth').hidden=v==='replay'});
+function growOne(t){if(t.offsetParent===null)return;t.style.height='auto';t.style.height=Math.min(Math.max(t.scrollHeight+2,parseFloat(getComputedStyle(t).minHeight)||0),t.id==='cIns'?220:260)+'px'}
+function grow(){document.querySelectorAll('textarea').forEach(growOne)}
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>growOne(t)));
+
+/* optional fields: added on demand, removed (and cleared) with × */
+function syncAdds(){document.querySelectorAll('[data-add]').forEach(b=>b.hidden=!$(b.dataset.add).hidden)}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const w=$(b.dataset.add);w.hidden=false;syncAdds();grow();const f=w.querySelector('textarea,input[type=text]');if(f)f.focus()});
+document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const w=$(b.dataset.drop);w.querySelectorAll('textarea,input[type=text]').forEach(x=>x.value='');w.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);w.hidden=true;syncAdds();famGuess()});
+$('cFam').onchange=()=>{if($('cFam').value==='coding'&&$('cTestWrap').hidden)$('famHint').textContent='Tests are optional for coding tasks.';else famGuess()};
+
+/* automatic family: shown while typing */
+let famT=null,famSeq=0;
+function famGuess(){clearTimeout(famT);const h=$('famHint');if($('cFam').value!=='auto'){h.textContent='';return}
+ const ins=$('cIns').value.trim();if(!ins){h.textContent='';return}
+ famT=setTimeout(async()=>{const n=++famSeq;try{const g=await j('/api/family',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({instruction:ins,context:$('cCtx').value})});
+  if(n===famSeq&&g.family)h.innerHTML=g.confidence<.7?`Not sure: maybe <b>${esc(g.family)}</b> <span class="dim">${pct(g.confidence)}</span>`:`Looks like <b>${esc(g.family)}</b> <span class="dim">${pct(g.confidence)}</span>`}catch(e){h.textContent=''}},350)}
+$('cIns').addEventListener('input',famGuess);$('cCtx').addEventListener('input',famGuess);
+
+/* status (polled) and library */
+function setConn(ok,text){for(const c of [$('conn'),$('conn-m')]){c.className=c.className.replace(/\bis-(ok|bad)\b/g,'').trim()+' '+(ok?'is-ok':'is-bad');c.textContent=text}}
+function renderStatus(){const w=status.weights_match||{},m=Object.entries(w);
+ const on=m.filter(([,v])=>v===true).map(([k])=>shortModel(k)),missing=m.filter(([,v])=>v==null).map(([k])=>shortModel(k)),diff=m.filter(([,v])=>v===false).map(([k])=>shortModel(k));
+ const extra=[missing.length?missing.join(' and ')+' weights not loaded':'',diff.length?diff.join(' and ')+' weights differ from ROAR':''].filter(Boolean).join('; ');
+ $('weights').innerHTML=(on.length?`<strong>${esc(on.join(' and '))}</strong> runs on ROAR weights`:'No ROAR weights loaded')+(extra?` (${esc(extra)})`:'');
+ $('tok').innerHTML=`Tokenizer: <strong>${status.tokenizer?'exact':'campaign (estimate)'}</strong>`;
+ $('mver').innerHTML=`Model <strong>${esc(status.card.version||'base')}</strong>`;
+ setConn(status.ollama_up,status.ollama_up?'Ollama connected':'Ollama offline, replay only')}
+async function loadStatus(first){try{status=await j('/api/status');renderStatus();
+ if(first){$('fam').innerHTML+=status.families.map(f=>`<option>${esc(f)}</option>`).join('');$('cFam').innerHTML+=status.families.map(f=>`<option>${esc(f)}</option>`).join('');
+  if(!status.ollama_up){$('src-seg').querySelector('[data-src=lib]').click();$('mode-seg').querySelector('[data-mode=replay]').click()}}}
+ catch(e){setConn(false,'Connection lost')}}
+setInterval(()=>{if(!document.hidden)loadStatus(false)},15000);
+async function loadLib(){try{lib=await j('/api/library'+($('fam').value?'?family='+encodeURIComponent($('fam').value):''));
+ $('task').innerHTML=lib.map(t=>`<option value="${esc(t.task_id)}">${esc(t.task_id)} (${esc(t.family)}): ROAR 7B ${fmt(t.campaign['qwen2.5-coder:7b']?.total_tokens)}, 14B ${fmt(t.campaign['qwen2.5-coder:14b']?.total_tokens)} tokens</option>`).join('');await preview()}
+ catch(e){$('preview').textContent='Could not load tasks: '+e.message}}
+let libTask=null;
+async function preview(){const id=$('task').value;if(!id)return;try{const t=await j('/api/task/'+encodeURIComponent(id));libTask=t;
+ $('preview').innerHTML=`<div class="chips"><span class="chip">${esc(t.family)}</span><span class="chip">${esc(t.source_id)}</span>${t.context?`<span class="chip">Context <b>${fmt(t.context.length)}</b> chars</span>`:''}${t.reference?`<span class="chip">Reference <b>${esc(String(t.reference).slice(0,40))}</b></span>`:''}</div>${esc(t.instruction)}`}
+ catch(e){$('preview').textContent='Could not load this task: '+e.message}}
+$('fam').onchange=loadLib;$('task').onchange=preview;
+
+/* request body: same keys and order as before; family may be "auto" */
+function body(ctrl){const b={model:$('model').value,controller:ctrl||$('ctrl').value,mode,probe:$('probe').checked};
+ if(src==='lib'){if(!$('task').value)throw new Error('Select a held-out task');b.task_id=$('task').value}
+ else{if(!$('cIns').value.trim())throw new Error('Type a task for the agent first.');
+  b.task={family:$('cFam').value,instruction:$('cIns').value,context:$('cCtx').value,tests:$('cTests').value,public_tests:$('cPub').checked,reference:$('cRef').value}}
+ return b}
+
+/* ---------- conversation ---------- */
+const view=()=>document.querySelector('.view-fc');
+let showMetrics=false;try{showMetrics=localStorage.getItem('tc-metrics')==='1'}catch(e){}
+$('mToggle').checked=showMetrics;
+$('mToggle').onchange=()=>{showMetrics=$('mToggle').checked;try{localStorage.setItem('tc-metrics',showMetrics?'1':'0')}catch(e){}
+ document.querySelectorAll('.fc-turn').forEach(t=>setDetails(t,showMetrics))};
+const nearBottom=()=>{const sc=$('chat-scroll');return sc.scrollHeight-sc.scrollTop-sc.clientHeight<90};
+function scrollEnd(){const sc=$('chat-scroll');sc.scrollTop=sc.scrollHeight;$('jump').hidden=true;if(window.matchMedia('(max-width:800px)').matches){const l=$('thread').lastElementChild;if(l)l.scrollIntoView({block:'end'})}}
+function stick(fn){const s=nearBottom();fn();if(s)scrollEnd();else $('jump').hidden=false}
+$('jump').onclick=scrollEnd;$('chat-scroll').addEventListener('scroll',()=>{if(nearBottom())$('jump').hidden=true},{passive:true});
+function activate(){view().classList.remove('is-empty');$('welcome').hidden=true;$('examples').hidden=true}
+function resetChat(){if(busy)return;$('thread').innerHTML='';view().classList.add('is-empty');$('welcome').hidden=false;$('examples').hidden=exHidden;showErr('');$('convo-meta').textContent='';
+ if(location.hash&&location.hash!=='#forecast')location.hash='#forecast';announce('New conversation')}
+$('new-fc').onclick=resetChat;
+let exHidden=false;try{exHidden=localStorage.getItem('tc-fc-hide-examples')==='1'}catch(e){}
+if(exHidden)$('examples').hidden=true;
+$('ex-close').onclick=()=>{exHidden=true;$('examples').hidden=true;try{localStorage.setItem('tc-fc-hide-examples','1')}catch(e){}};
+
+function userTurn(b){const el=document.createElement('div');el.className='turn turn-u';
+ let text;const chips=[];
+ if(b.task_id){text=libTask&&libTask.task_id===b.task_id?libTask.instruction:b.task_id;chips.push(`<span class="chip">${esc(b.task_id)}</span>`)}
+ else{text=b.task.instruction;if(b.task.family!=='auto')chips.push(`<span class="chip">${esc(b.task.family)}</span>`);
+  if(b.task.context)chips.push(`<span class="chip">Context <b>${fmt(b.task.context.length)}</b> chars</span>`);if(b.task.reference)chips.push('<span class="chip">Reference answer</span>');if(b.task.tests)chips.push('<span class="chip">Tests</span>')}
+ chips.push(`<span class="chip">${esc(shortModel(b.model))}, ${b.mode==='replay'?'replay':'live'}</span>`);
+ el.innerHTML=`<div class="msg-u"><div class="msg-body">${esc(text)}</div></div><div class="u-meta">${chips.join('')}${clock(Date.now())}</div>`;
+ stick(()=>$('thread').appendChild(el))}
+
+function botTurn(title){const el=document.createElement('article');el.className='turn msg-a fc-turn';el.setAttribute('aria-label','TrueCost reply');
+ el.innerHTML=`<div class="turn-head">${AV}<strong>${esc(title)}</strong>${clock(Date.now())}</div>
+ <div class="turn-body"><div class="fc-say"><span class="thinking"><span class="spinner" aria-hidden="true"></span><span>Estimating the budget</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
+ <div class="fc-progress" hidden></div><div class="msg-body fc-answer" hidden></div><p class="fc-outcome" hidden></p></div>
+ <div class="turn-foot"><span class="fc-chips chips"></span><button type="button" class="act fc-dt" aria-expanded="false" hidden>${CHEV}<span>Show details</span></button></div>
+ <div class="fc-details" hidden><div class="fc-d-pred"></div><div class="fc-d-run"></div></div>`;
+ el.querySelector('.fc-dt').onclick=()=>setDetails(el,el.querySelector('.fc-details').hidden);
+ stick(()=>$('thread').appendChild(el));return el}
+function setDetails(el,open){const d=el.querySelector('.fc-details'),b=el.querySelector('.fc-dt');if(!d||b.hidden)return;d.hidden=!open;b.setAttribute('aria-expanded',String(open));b.querySelector('span').textContent=open?'Hide details':'Show details';
+ if(open&&el._run)renderRunDetails(el,...el._run)}
+
+function capLine(p){if(p.cap_risk==null)return '';const r=p.cap_risk;
+ if(r>=.5)return ` It will probably loop until the six-request cap (${pct(r)} chance), so the total can land well above the forecast.`;
+ if(r>=.15)return ` There is a ${pct(r)} chance it loops until the six-request cap.`;return ''}
+function sayPrediction(el,p){const s=p.scope,lc=p.local_correction;let t=`I expect about <b>${fmt(p.point)}</b> tokens, with a budget of <b>${fmt(p.budget)}</b>.`+capLine(p);
+ if(lc&&lc.factor!==1)t+=` That includes a correction for this machine (×${lc.factor}, learned from ${fmt(lc.runs)} of your runs); the campaign model alone said ${fmt(p.campaign_point)}.`;
+ const an=f=>/^[aeiou]/i.test(f)?'an':'a';
+ if(p.family_source==='auto')t+=p.family_confidence<.7?` I am not sure what kind of task this is; I guessed ${an(p.family)} <b>${esc(p.family)}</b> task (${pct(p.family_confidence)}). If that is wrong, pick the family and ask again.`:` I treated it as ${an(p.family)} <b>${esc(p.family)}</b> task (${pct(p.family_confidence)} confident).`;
+ if(!s.in_scope)t+=' This request is outside the validated scope, so treat the budget as a rough guide.';
+ else if(!s.validated)t+=` ${s.notes.length===1?'One scope check':'Some scope checks'} did not pass; see the details.`;
+ el.querySelector('.fc-say').innerHTML=`<p>${t}</p>`+meterNote(p.meter);
+ el.querySelector('.fc-dt').hidden=false;
+ el.querySelector('.fc-d-pred').innerHTML=predDetails(p);if(showMetrics)setDetails(el,true)}
+function predDetails(p){const s=p.scope,c=p.counts,f=p.features;
+ const b=s.validated?badge('ok','Validated scope'):s.in_scope?badge('warn','Use with caution'):badge('err','Out of scope');
+ const how={campaign:'Campaign record (exact)',tokenizer:'Tokenizer (exact)',probe:'Ollama probe (exact)',estimate:'Estimated from text length'}[c.method]||c.method;
+ return `<div class="stats">${stat(fmt(p.point),'Point forecast, total tokens')}${stat(fmt(p.budget),'Upper budget, 90% calibrated')}${stat(pct(p.cap_risk),'Chance of hitting the request cap')}${stat(fmt(c.initial),'Initial prompt tokens')}</div>
+ <div class="scope-card"><div class="scope-head"><h3>Scope</h3>${b}</div><dl><dt>Family</dt><dd>${esc(p.family)}${p.family_source==='auto'?` <span class="dim">(detected, ${pct(p.family_confidence)})</span>`:''}</dd>
+ <dt>Token counts</dt><dd>${esc(how)}${c.probe_tokens?`, probe used ${fmt(c.probe_tokens)} tokens`:''}</dd><dt>Prompt plus context</dt><dd>${fmt(c.source_bearing)} tokens, ${esc(c.size_band)} band</dd>
+ <dt>Budget factor</dt><dd>×${esc(p.factor)} <span class="dim">(global ×${esc(p.global_factor)}, family ×${esc(p.family_factor)})</span></dd>
+ <dt>Local correction</dt><dd>${p.local_correction?`×${esc(p.local_correction.factor)} from ${fmt(p.local_correction.runs)} local runs (${fmt(p.local_correction.family_runs)} of this family). Campaign forecast ${fmt(p.campaign_point)}, campaign budget ${fmt(p.campaign_budget)}.`:'<span class="dim">Off</span>'}</dd><dt>Model version</dt><dd>${esc(p.model_version||'base')}</dd></dl>
+ ${s.notes.length?`<ul class="scope-list">${s.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'<p>All checks passed: ROAR model, V1 controller, exact token counts, inside the training range.</p>'}</div>
+ <details class="more"><summary>${CHEV}All ${Object.keys(f).length} model inputs, known before the first request</summary><div class="kv">${Object.entries(f).map(([k,v])=>`<div><code>${esc(k)}</code><span>${typeof v==='number'?(Number.isInteger(v)?fmt(v):v.toFixed(4)):esc(v)}</span></div>`).join('')}</div></details>`}
+
+/* run chart: bars = used so far, hollow circle = projected total, tick = updated upper, dashed = budget */
+function niceMax(v){const raw=v/4,p=Math.pow(10,Math.floor(Math.log10(raw||1))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;return{step,max:step*4}}
+function chart(budget,reqs,finished,W){W=Math.max(300,Math.round(W||700));const H=190,L=56,R=W<480?70:86,T=14,B=26,n=6;
+ const hi=Math.max(budget,...reqs.map(r=>Math.max(r.cumulative_tokens,r.update?.projected_upper||0)))*1.04,{step,max}=niceMax(hi);
+ const cw=(W-L-R)/n,x=i=>L+(i-.5)*cw,y=v=>T+(H-T-B)*(1-v/max),bw=Math.min(40,cw*.42);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Tokens used after each request, against a budget of ${fmt(budget)}">`;
+ if(finished&&finished<n){const x0=L+finished*cw;s+=`<rect x="${x0}" y="${T}" width="${W-R-x0}" height="${H-T-B}" fill="var(--skip)" rx="6"/><text x="${(x0+W-R)/2}" y="${y(0)-10}" text-anchor="middle">not needed (finished at step ${finished})</text>`}
+ for(let v=0;v<=max+1e-9;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line-2)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`;
+ for(let i=1;i<=n;i++)s+=`<text x="${x(i)}" y="${H-7}" text-anchor="middle">${i}</text>`;
+ reqs.forEach(r=>{const h=Math.max(1.5,y(0)-y(r.cumulative_tokens));s+=`<rect x="${x(r.index)-bw/2}" y="${y(0)-h}" width="${bw}" height="${h}" rx="3" fill="var(--bar)"><title>After step ${r.index}: ${fmt(r.cumulative_tokens)} tokens used</title></rect>`;
+  if(r.update)s+=`<line x1="${x(r.index)-bw/2-6}" x2="${x(r.index)+bw/2+6}" y1="${y(r.update.projected_upper)}" y2="${y(r.update.projected_upper)}" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><title>Updated upper estimate ${fmt(r.update.projected_upper)}</title></line>
+   <circle cx="${x(r.index)}" cy="${y(r.update.projected_total)}" r="4.5" fill="var(--card)" stroke="var(--ink-2)" stroke-width="1.8"><title>Projected total ${fmt(r.update.projected_total)}</title></circle>`});
+ s+=`<line x1="${L}" x2="${W-R}" y1="${y(budget)}" y2="${y(budget)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text class="lbl" x="${W-R+6}" y="${y(budget)+4}">Budget ${fmt(budget)}</text></svg>`;
+ return s}
+const LEGEND=`<div class="legend" aria-hidden="true"><span><svg viewBox="0 0 16 12"><rect x="3" y="1" width="10" height="10" rx="2" fill="var(--bar)"/></svg>Used so far</span><span><svg viewBox="0 0 16 12"><circle cx="8" cy="6" r="4" fill="none" stroke="var(--ink-2)" stroke-width="1.8"/></svg>Projected total</span><span><svg viewBox="0 0 16 12"><path d="M2 6h12" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/></svg>Updated upper</span><span><svg viewBox="0 0 16 12"><path d="M1 6h14" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Pre-run budget</span></div>`;
+const QUAL={numeric_exact:'Exact number match',supplied_checks:'Supplied tests',canonical_label:'Label match',reference_token_f1_diagnostic:'Reference F1'};
+function qualityChip(rep){if(rep.quality_metric==='none'||!rep.quality_metric)return '';const name=QUAL[rep.quality_metric]||'Quality check',q=rep.quality_check_passed;
+ const val=q===true?'pass':q===false?'fail':rep.quality_metric==='reference_token_f1_diagnostic'&&typeof rep.quality_score==='number'&&rep.answer?rep.quality_score.toFixed(2):'n/a';
+ const len=rep.quality_metric==='numeric_exact'&&q===false&&rep.answer&&typeof rep.lenient_last_number_passed==='boolean'?`<span class="chip" title="The campaign rule needs the answer to be only a number. This check reads the last number in the answer.">Last number <b>${rep.lenient_last_number_passed?'correct':'wrong'}</b></span>`:'';
+ return `<span class="chip" title="${q===false&&rep.quality_metric==='numeric_exact'?'Campaign rule: the whole answer must be the number':''}">${esc(name)} <b>${esc(val)}</b></span>${len}`}
+function renderRunDetails(el,p,reqs,rep,live){const box=el.querySelector('.fc-d-run');if(el.querySelector('.fc-details').hidden)return;
+ const finished=rep?rep.requests:(reqs.find(r=>r.terminated)||{}).index;
+ const rows=reqs.map(r=>`<tr><td class="num">${r.index}</td><td><code>${esc(r.action??'—')}</code></td><td class="num">${fmt(r.input_tokens)}</td><td class="num">${fmt(r.output_tokens)}</td><td class="num"><b>${fmt(r.cumulative_tokens)}</b></td>
+  <td class="num">${r.update?fmt(r.update.projected_total):'—'}</td><td class="num">${r.update?fmt(r.update.projected_upper):'—'}</td><td class="num">${r.update?pct(r.update.cap_risk):'—'}</td>
+  <td>${r.terminated?badge('ok','Finished'):rep&&rep.termination==='stopped_at_budget'&&r.index===rep.requests?badge('warn','Stopped at budget'):r.update?.alert?badge('warn','May exceed'):r.index===6?badge('warn','Hit request cap'):'<span class="dim">Continued</span>'}</td></tr>`).join('')
+  +(live&&reqs.length<6?`<tr class="is-running"><td class="num">${reqs.length+1}</td><td colspan="8"><span class="busy-row"><span class="spinner" aria-hidden="true"></span>Running step ${reqs.length+1}</span></td></tr>`:'');
+ let res='';if(rep){const e=rep.total_tokens-rep.predicted,pc=Math.round(100*e/rep.total_tokens);
+  res=`<div class="stats" style="margin-top:12px">${stat(`${fmt(rep.total_tokens)}<small>${rep.requests} request${rep.requests===1?'':'s'}</small>`,'Actual total tokens')}
+  ${stat(`${rep.within_budget?'Within':'Over'}<small>budget ${fmt(rep.budget)}</small>`,rep.within_budget?`${fmt(rep.budget-rep.total_tokens)} tokens to spare`:`${fmt(rep.total_tokens-rep.budget)} tokens over`)}
+  ${stat(`${sgn(e)}<small>${sgn(pc)}%</small>`,'Actual minus forecast')}
+  ${rep.campaign?stat(`${fmt(rep.campaign.total_tokens)}<small>${rep.campaign.termination==='completed'?'finished':'request cap'}</small>`,'ROAR campaign, same task and model'):'<div class="stat"><div class="stat-v text">No campaign record</div><div class="stat-k">ROAR campaign comparison</div></div>'}</div>`}
+ const W=(box.clientWidth||el.clientWidth||700)-34;
+ box.innerHTML=`<div class="run-head"><h3>Requests</h3></div>${LEGEND}<div class="chart-card">${chart(p.budget,reqs,finished,W)}</div>
+ <div class="scroll"><table><thead><tr><th class="num">Step</th><th>Action</th><th class="num">In</th><th class="num">Out</th><th class="num">Used so far</th><th class="num">Projected total</th><th class="num">Projected upper</th><th class="num">Cap risk</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="9" class="dim">Waiting for the first model response…</td></tr>'}</tbody></table></div>${res}`}
+function sayProgress(el,p,reqs){const pr=el.querySelector('.fc-progress');pr.hidden=false;const last=reqs[reqs.length-1],used=last?last.cumulative_tokens:0,w=Math.min(100,used/p.budget*100);
+ pr.innerHTML=`<div class="busy-row"><span class="spinner" aria-hidden="true"></span>${last?`Step ${last.index} done (<code>${esc(last.action??'unknown')}</code>), running step ${reqs.length+1} of up to 6`:'Waiting for the first model response'}</div>
+ <div class="meter" role="img" aria-label="${fmt(used)} of ${fmt(p.budget)} budget tokens used"><i style="width:${w.toFixed(1)}%"></i></div><div class="meter-k"><span>${fmt(used)} used</span><span>budget ${fmt(p.budget)}</span></div>
+ ${last&&last.update&&last.update.alert?`<p class="warn-t">${ICON.warn}The updated estimate (${fmt(last.update.projected_upper)}) may exceed the budget.</p>`:''}`}
+function stopNote(rep){return `Stopped after request ${rep.stopped_at_request}: the updated estimate (${fmt(rep.stop_estimate)}) exceeded the budget (${fmt(rep.budget)}). No more model requests were sent.`+(rep.full_run_tokens!=null?` The recorded run used ${fmt(rep.full_run_tokens)} tokens.`:'')}
+function sayResult(el,rep){el.querySelector('.fc-progress').hidden=true;const a=el.querySelector('.fc-answer');a.hidden=false;
+ const stopped=rep.termination==='stopped_at_budget';
+ const none=stopped?'No final answer: the run was stopped at the budget.':`No final answer: the run ${rep.termination==='completed'?'finished without one':'hit the six-request cap before the agent called finish'}.`;
+ a.innerHTML=(rep.answer?esc(rep.answer):rep.last_output?`<span class="dim">${esc(none)} Its last output:</span>\n${esc(rep.last_output)}`:`<span class="dim">${esc(none)}</span>`)
+  +(rep.solution?`<div class="code-out"><div class="code-h"><span>solution.py${rep.quality_metric==='none'?', not tested (no tests supplied)':''}</span><button type="button" class="copy-code">Copy</button></div><pre><code>${esc(rep.solution)}</code></pre></div>`:'');
+ const cb=a.querySelector('.copy-code');if(cb)cb.onclick=()=>{try{navigator.clipboard.writeText(rep.solution);cb.textContent='Copied'}catch(e){}};
+ const o=el.querySelector('.fc-outcome');o.hidden=false;
+ o.innerHTML=(stopped?`<span class="warn-t stop-note">${ICON.warn}<span>${esc(stopNote(rep))}</span></span>`:'')+`Used <b>${fmt(rep.total_tokens)}</b> tokens in ${rep.requests} request${rep.requests===1?'':'s'}, ${rep.within_budget?`within the ${fmt(rep.budget)}-token budget`:`<span class="over">${fmt(rep.total_tokens-rep.budget)} tokens over</span> the ${fmt(rep.budget)}-token budget`}. The forecast was ${fmt(rep.predicted)}.`;
+ el.querySelector('.fc-chips').innerHTML=(rep.within_budget?badge('ok','Within budget'):badge('err','Over budget'))+qualityChip(rep)+
+  (stopped?badge('warn','Stopped at budget'):'')+`<span class="chip" title="${esc(rep.training_reason||'')}">${rep.captured===false?'Not saved':rep.training_eligible?'Saved for training':'Saved, not for training'}</span>`}
+function sayError(el,msg){const q=/quota/i.test(msg)&&/^Team '/.test(msg);el.querySelector('.fc-say').innerHTML=`<div class="msg-fail"><div class="fail-head">${q?badge('warn','Refused before the run: team quota'):badge('err','Request failed')}</div><div class="msg-body">${esc(msg)}</div><p class="fail-note">${q?'No model request was sent. Pick another team key or a smaller task.':'Your task is still in the box.'}</p></div>`;
+ el.querySelector('.fc-progress').hidden=true}
+
+/* actions */
+let tick=null;
+function setBusy(on,btn,label){busy=on;['bRun','bPred','bBoth','new-fc'].forEach(id=>{const x=$(id);x.disabled=on;const s=x.querySelector('.spinner');if(s)s.remove()});
+ if(on&&btn&&btn.id!=='bRun')btn.insertAdjacentHTML('afterbegin','<span class="spinner" aria-hidden="true"></span>');
+ $('bRun').classList.toggle('is-busy',!!(on&&btn&&btn.id==='bRun'));
+ $('progress').hidden=!on;$('nav-busy').hidden=!on;clearInterval(tick);const bt=$('busy-t');
+ if(on){const t0=Date.now();bt.hidden=false;const upd=()=>bt.textContent=`${label} ${Math.floor((Date.now()-t0)/1000)} s`;upd();tick=setInterval(upd,1000)}else bt.hidden=true}
+function showErr(msg){const e=$('err');e.hidden=!msg;e.innerHTML=msg?`${ICON.err}<span>${esc(msg)}</span>`:''}
+async function predict(b){const el=botTurn('TrueCost');try{const p=await j('/api/predict',{method:'POST',headers:hdrs(),body:JSON.stringify(b)});
+ stick(()=>sayPrediction(el,p));announce('Estimate ready: about '+fmt(p.point)+' tokens, budget '+fmt(p.budget))}catch(e){sayError(el,e.message);throw e}}
+async function run(b,title){const el=botTurn(title);
+ try{const r=await fetch('/api/run',{method:'POST',headers:hdrs(),body:JSON.stringify(b)});
+  if(!r.ok){let d={};try{d=await r.json()}catch(e){}throw new Error(d.error||('HTTP '+r.status))}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',p=null,reqs=[],rep=null;
+  while(true){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+   while((i=buf.indexOf('\n\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+2);if(!line.startsWith('data: '))continue;const ev=JSON.parse(line.slice(6));
+    if(ev.type==='prediction'){p=ev;stick(()=>{sayPrediction(el,ev);sayProgress(el,p,reqs)});announce('Budget set: '+fmt(ev.budget)+' tokens. Running the agent.')}
+    else if(ev.type==='request'){reqs.push(ev);stick(()=>sayProgress(el,p,reqs));announce(`Step ${ev.index} finished`)}
+    else if(ev.type==='report'){rep=ev;stick(()=>sayResult(el,rep));announce(ev.termination==='stopped_at_budget'?`Run stopped after request ${ev.stopped_at_request}: the updated estimate exceeded the budget`:`Run complete, ${ev.within_budget?'within':'over'} budget`)}
+    else if(ev.type==='error')throw new Error(ev.error);
+    if(p){el._run=[p,reqs,rep,!rep];renderRunDetails(el,p,reqs,rep,!rep)}}}
+  countRuns();return rep}
+ catch(e){sayError(el,e.message);throw e}}
+function clearComposer(){if(src!=='custom')return;['cIns','cCtx','cRef','cTests'].forEach(id=>$(id).value='');$('cPub').checked=false;['ctxWrap','refWrap','cTestWrap'].forEach(id=>$(id).hidden=true);syncAdds();$('famHint').textContent='';grow()}
+async function go(btn,label,fn){if(busy)return;showErr('');let b;try{b=body()}catch(e){showErr(e.message);return}
+ activate();userTurn(b);setBusy(true,btn,label);
+ try{await fn(b);clearComposer();const n=$('thread').querySelectorAll('.turn-u').length;$('convo-meta').textContent=`${n} task${n===1?'':'s'} in this conversation`}
+ catch(e){announce('Error: '+e.message)}finally{setBusy(false)}}
+$('bPred').onclick=e=>go(e.currentTarget,'Estimating…',b=>predict(b));
+$('bRun').onclick=e=>go(e.currentTarget,'Running…',b=>run(b,'TrueCost'));
+$('bBoth').onclick=e=>go(e.currentTarget,'Comparing…',async b=>{if(mode!=='live'){const m='Comparing controllers needs Live mode.';sayError(botTurn('TrueCost'),m);throw new Error(m)}
+ await run(Object.assign({},b,{controller:'v1'}),'V1 controller');await run(Object.assign({},b,{controller:'fixed'}),'Fixed controller')});
+$('cIns').addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.metaKey||e.ctrlKey))return;if(e.isComposing||e.keyCode===229)return;e.preventDefault();$('bRun').click()});
+
+/* examples */
+const EX={ask:{src:'custom',text:'Which planet in our solar system has the most moons, and roughly how many does it have?',mode:'live',focus:'bRun'},
+ replay:{src:'lib',fam:'math',task:'gsm8k:100',mode:'replay',focus:'bRun'},both:{src:'lib',fam:'math',task:'gsm8k:100',mode:'live',focus:'bBoth'}};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=async()=>{if(busy)return;const e=EX[b.dataset.ex];
+ $('src-seg').querySelector(`[data-src=${e.src}]`).click();
+ if(e.src==='lib'){$('fam').value=e.fam;await loadLib();if([...$('task').options].some(o=>o.value===e.task)){$('task').value=e.task;await preview()}}
+ else{$('cIns').value=e.text;$('cFam').value='auto';grow();famGuess()}
+ $('model').value='qwen2.5-coder:7b';$('ctrl').value='v1';$('mode-seg').querySelector(`[data-mode=${e.mode}]`).click();
+ $(e.focus).focus();announce('Example loaded. Press '+($(e.focus).getAttribute('aria-label')||$(e.focus).textContent)+' to start.')});
+
+/* history */
+async function countRuns(){try{const h=await j('/api/history');$('nav-count').textContent=h.length||'';return h}catch(e){return null}}
+const skelStats=()=>`<div class="stats" aria-busy="true">${'<div class="stat"><span class="skel-line" style="height:16px;width:50%;margin:6px 0 10px"></span><span class="skel-line" style="height:9px;width:75%"></span></div>'.repeat(4)}</div>`;
+function lanesHTML(rows){if(!rows.length)return '';const mx=Math.max(...rows.flatMap(r=>[r.actual,r.budget,r.predicted].filter(v=>v!=null).map(Number)))*1.06||1,X=v=>(Number(v)/mx*100).toFixed(2)+'%';
+ const lane=r=>{let s=`<line x1="0" x2="100%" y1="11" y2="11" stroke="var(--lane)"/>`;
+  if(r.actual!=null)s+=`<line x1="${X(r.predicted)}" x2="${X(r.actual)}" y1="11" y2="11" stroke="var(--ink-3)" stroke-width="2"/>`;
+  s+=`<line x1="${X(r.budget)}" x2="${X(r.budget)}" y1="2" y2="20" stroke="var(--budget)" stroke-width="2"/>`;
+  if(r.actual!=null)s+=`<circle cx="${X(r.actual)}" cy="11" r="5" fill="var(--act)"/>`;
+  s+=`<circle cx="${X(r.predicted)}" cy="11" r="5" fill="var(--card)" stroke="var(--pred)" stroke-width="2.2"/>`;
+  return `<div class="lane-l" title="${esc(r.task_id)}">${esc(r.task_id)} <span class="dim">${esc(r.controller)}, ${esc(shortModel(r.model))}</span></div><div class="lane"><svg role="img" aria-label="${esc(`${r.task_id}: forecast ${fmt(r.predicted)}, actual ${r.actual==null?'missing':fmt(r.actual)}, budget ${fmt(r.budget)}`)}">${s}</svg></div><div class="lane-v">${r.actual==null?'no total':sgn(r.actual-r.predicted)}</div>`};
+ return `<div class="card"><div class="block-head"><h3>Forecast, actual and budget, tokens</h3><div class="legend"><span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--card)" stroke="var(--pred)" stroke-width="2"/></svg>Forecast</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--act)"/></svg>Actual</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><line x1="7" x2="7" y1="1" y2="13" stroke="var(--budget)" stroke-width="2"/></svg>Upper budget</span></div></div>
+ <div class="lanes">${rows.map(lane).join('')}<div class="axis"><span>0</span><span>${fmt(Math.round(mx/2))}</span><span>${fmt(Math.round(mx))}</span></div></div></div>`}
+async function hist(){$('hist-stats').innerHTML=skelStats();
+ const h=await countRuns();
+ if(h===null){$('hist-stats').innerHTML='<p class="load-err">Unable to load run history. Check that the server is running.</p>';$('hist-chart').innerHTML=$('hist-table').innerHTML='';return}
+ $('hist-meta').textContent=h.length?`${h.length} most recent runs saved on this machine`:'Runs saved on this machine';
+ if(!h.length){$('hist-stats').innerHTML='<div class="empty"><strong>No runs yet</strong>Runs from the chat appear here.</div>';$('hist-chart').innerHTML=$('hist-table').innerHTML='';return}
+ const done=h.filter(r=>r.actual!=null),inb=done.filter(r=>r.within_budget),abs=done.map(r=>Math.abs(r.actual-r.predicted)).sort((a,b)=>a-b),med=abs.length?abs[Math.floor(abs.length/2)]:null;
+ $('hist-stats').innerHTML=`<div class="stats">${stat(h.length,'Runs')}${stat(`${done.length}<small>of ${h.length}</small>`,'Completed with a measured total')}${stat(`${inb.length}<small>of ${done.length}</small>`,'Within the upper budget')}${stat(fmt(med),'Median absolute error, tokens')}</div>`;
+ $('hist-chart').innerHTML=lanesHTML(h.slice(0,12));
+ $('hist-table').innerHTML=`<div class="scroll"><table class="agent-table"><thead><tr><th>Task, model, controller</th><th class="num">Forecast</th><th class="num">Actual</th><th class="num">Upper budget</th><th class="num">Signed error</th><th>Within budget</th><th>Scope</th><th class="num">When</th></tr></thead><tbody>
+ ${h.map(r=>{const e=r.actual==null?null:r.actual-r.predicted;return `<tr><td class="cell-task" data-label="Task"><div class="task">${esc(r.task_id)}</div><div class="task-sub">${esc(r.model)}, ${esc(r.controller)}, ${esc(r.mode)}${r.termination==='stopped_at_budget'?', stopped at budget':''}</div></td>
+ <td class="num" data-label="Forecast">${fmt(r.predicted)}</td><td class="num" data-label="Actual">${r.actual==null?'<span class="dim">failed</span>':fmt(r.actual)}</td><td class="num" data-label="Upper budget">${fmt(r.budget)}</td>
+ <td class="num" data-label="Signed error">${e==null?'—':`${sgn(e)} (${sgn(Math.round(100*e/r.actual))}%)`}</td>
+ <td data-label="Within budget">${r.within_budget==null?'—':r.within_budget?badge('ok','Within'):badge('err','Over')}${r.termination==='stopped_at_budget'?' '+badge('warn','Stopped at budget'):''}</td>
+ <td data-label="Scope">${r.validated?badge('ok','Validated'):badge('warn',r.controller==='fixed'?'Uncalibrated':'Caution')}</td>
+ <td class="num" data-label="When">${clock(r.created*1000)}</td></tr>`}).join('')}</tbody></table></div>`}
+
+/* training loop */
+async function loopView(){if(!$('loop-stats').innerHTML)$('loop-stats').innerHTML=skelStats();
+ let d;try{d=await j('/api/loop')}catch(e){$('loop-stats').innerHTML=`<p class="load-err">Unable to load the training loop: ${esc(e.message)}</p>`;return}
+ const st=d.status,a=d.active_card,job=st.job,running=!!(job&&job.state==='running');
+ $('nav-train').hidden=!running;
+ $('loop-stats').innerHTML=`<div class="stats">${stat(fmt(st.captured),'Runs saved')}${stat(`${fmt(st.new_eligible)}<small>of ${fmt(st.eligible)}</small>`,'New training runs since the last model')}${stat(esc(a.version),'Active model')}${stat(fmt(a.mae),'Held-out MAE, active model, tokens')}</div>`;
+ const need=Math.max(0,st.min_new-st.new_eligible);
+ let js='';if(job){const secs=Math.round(((job.finished||Date.now()/1000)-job.started));
+  const r=job.result,sum=r&&r.heldout_mae!=null?`${esc(r.version)}: held-out MAE ${fmt(r.heldout_mae)} vs ${fmt(r.incumbent_mae)}, run coverage ${(r.run_cov*100).toFixed(1)}%`:'';
+  js=`<p class="job-line">${job.state==='running'?`<span class="spinner" aria-hidden="true"></span>${esc(job.step)}`:job.state==='done'?(r&&r.decision==='promoted'?badge('ok','Promoted'):badge('warn','Rejected by the gate'))+' '+sum:badge('err','Failed')+' '+esc(job.step)} <span class="dim">${secs} s</span></p>
+  ${job.result&&job.result.reasons&&job.result.reasons.length?`<ul class="scope-list">${job.result.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}`}
+ const c=d.correction,cl=d.ledger.filter(e=>e.kind==='correction');
+ $('loop-corr').innerHTML=`<div class="block-head"><h3>Local correction</h3>${c?(c.active?badge('ok','On'):c.reasons&&c.reasons.length?badge('warn','Off: did not pass'):badge('neu','Off')):badge('neu','Not fitted')}</div>
+ <p class="note" style="margin-top:0">Keeps the campaign model as it is and learns, per task family, how your runs on this machine differ from its forecast. It switches on only if it beats the uncorrected forecast on runs it did not see (leave one task out). It can raise a budget but never lowers it below the validated campaign budget.</p>
+ ${c?`<div class="stats" style="margin-top:12px">${stat(fmt(c.runs)+`<small>${fmt(c.tasks)} tasks</small>`,'Local runs used')}${stat(fmt(c.loo_mae_corrected)+`<small>vs ${fmt(c.loo_mae_base)}</small>`,'MAE on unseen local runs, corrected vs not')}${stat('×'+c.global_factor,'Overall local factor')}${stat(esc(c.base_version),'Campaign model it adjusts')}</div>
+ <div class="hbars" style="margin-top:12px">${Object.entries(c.families).map(([f,v])=>`<span class="l">${esc(f)}</span><span class="dim" style="font-size:12px">${v.runs} run${v.runs===1?'':'s'}</span><span class="v">×${v.factor}</span>`).join('')}</div>
+ ${c.reasons&&c.reasons.length?`<ul class="scope-list">${c.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}`:''}
+ <div class="launch-row"><button class="btn sm" id="bCorr" type="button">Update correction</button>${c&&!(c.reasons&&c.reasons.length)?`<button class="btn btn-quiet sm" id="bCorrToggle" type="button">${c.active?'Turn off':'Turn on'}</button>`:''}<span class="meta">Uses all ${fmt(st.eligible)} eligible local runs; takes a second.</span></div>
+ ${cl.length?`<p class="note">History: ${cl.slice(0,5).map(e=>`${esc(e.version)} ${e.decision==='promoted'?'on':'off'} (${fmt(e.loo_mae_corrected)} vs ${fmt(e.loo_mae_base)})`).join('; ')}</p>`:''}
+ <p class="inline-err" id="corr-err" role="alert"></p>`;
+ $('bCorr').onclick=async()=>{$('bCorr').disabled=true;try{const r=await j('/api/loop/correct',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});announce(r.active?'Local correction is on':'Local correction did not pass its check');await loadStatus(false);loopView()}catch(e){$('corr-err').textContent=e.message;$('bCorr').disabled=false}};
+ if($('bCorrToggle'))$('bCorrToggle').onclick=async()=>{try{await j('/api/loop/correction',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!c.active})});loopView()}catch(e){$('corr-err').textContent=e.message}};
+ $('loop-retrain').innerHTML=`<div class="block-head"><h3>Retrain the campaign model</h3><a class="act" href="/api/loop/export" download>Download saved runs (JSONL)</a></div>
+ <p class="note" style="margin-top:0">Trains on ${fmt(a.rows.training-(a.rows.local_training||0))} campaign runs plus every eligible local run, then scores the candidate on the same ${fmt(a.rows.calibration_groups)} held-out task groups. It replaces the active model only if its held-out MAE is no worse, run and group coverage stay at or above 90%, and cap-risk AUC does not drop. From ${fmt(st.gates.local_min_runs)} local runs on, one in five local task groups is also kept out of training, and the candidate must beat the active model on those runs.</p>
+ <div class="launch-row"><button class="btn sm" id="bRetrain" type="button" ${running||need>0?'disabled':''}>${running?'<span class="spinner" aria-hidden="true"></span>Retraining…':'Retrain now'}</button>
+ <span class="meta">${running?'This takes about a minute.':need>0?`Needs ${need} more live V1 run${need===1?'':'s'} on new tasks.`:`${fmt(st.new_eligible)} new runs ready.`}</span></div>${js}<p class="inline-err" id="loop-err" role="alert"></p>`;
+ $('bRetrain').onclick=async()=>{try{await j('/api/loop/retrain',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});announce('Retraining started');loopView()}catch(e){$('loop-err').textContent=e.message}};
+ const L=d.ledger.filter(e=>e.kind!=='correction');
+ $('loop-versions').innerHTML=`<div class="block-head"><h3>Model versions</h3><span class="meta">Every retrain attempt, newest first</span></div><div class="scroll"><table class="agent-table"><thead><tr><th>Version</th><th class="num">Local runs</th><th class="num">Held-out MAE</th><th class="num">Run coverage</th><th class="num">Group coverage</th><th class="num">Cap-risk AUC</th><th class="num">Local check</th><th>Decision</th><th><span class="sr">Action</span></th></tr></thead><tbody>
+ ${L.map(e=>`<tr><td class="cell-task" data-label="Version"><div class="task">${esc(e.version)}</div><div class="task-sub">${e.created?clock(e.created*1000):''}${e.parent?`, from ${esc(e.parent)}`:''}</div></td>
+  <td class="num" data-label="Local runs">${fmt(e.local_runs)}</td><td class="num" data-label="Held-out MAE">${fmt(e.heldout_mae)}${e.incumbent_mae!=null?` <span class="dim">vs ${fmt(e.incumbent_mae)}</span>`:''}</td>
+  <td class="num" data-label="Run coverage">${e.run_cov!=null?(e.run_cov*100).toFixed(1)+'%':'—'}</td><td class="num" data-label="Group coverage">${e.group_cov!=null?(e.group_cov*100).toFixed(1)+'%':'—'}</td><td class="num" data-label="Cap-risk AUC">${e.precap_auc??'—'}</td>
+  <td class="num" data-label="Local check">${e.local_check&&e.local_check.n?`${fmt(e.local_check.candidate_mae)} <span class="dim">vs ${fmt(e.local_check.incumbent_mae)}, ${e.local_check.n} runs</span>`:'<span class="dim">skipped</span>'}</td>
+  <td data-label="Decision">${e.decision==='promoted'?badge('ok','Promoted'):e.decision==='rejected'?badge('warn','Rejected',(e.reasons||[]).join('; ')):badge('err','Failed',(e.reasons||[]).join('; '))}</td>
+  <td data-label="Action">${e.version===a.version?badge('neu','Active'):e.decision==='promoted'?`<button class="btn btn-quiet sm" data-activate="${esc(e.version)}" type="button">Use this version</button>`:''}</td></tr>`).join('')}
+  <tr><td class="cell-task" data-label="Version"><div class="task">base</div><div class="task-sub">Campaign data only</div></td><td class="num" data-label="Local runs">0</td><td class="num" data-label="Held-out MAE" colspan="5"><span class="dim">Original model from setup</span></td><td data-label="Decision">${badge('ok','Shipped')}</td>
+  <td data-label="Action">${a.version==='base'?badge('neu','Active'):'<button class="btn btn-quiet sm" data-activate="base" type="button">Use this version</button>'}</td></tr></tbody></table></div>`;
+ document.querySelectorAll('[data-activate]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await j('/api/loop/activate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:b.dataset.activate})});await loadStatus(false);announce('Active model: '+b.dataset.activate);loopView()}catch(e){$('loop-err').textContent=e.message;b.disabled=false}});
+ $('loop-runs').innerHTML=`<div class="block-head"><h3>Saved runs</h3><span class="meta">Latest ${d.runs.length}</span></div>${d.runs.length?`<div class="scroll"><table class="agent-table"><thead><tr><th>Task</th><th>Family</th><th>Run</th><th class="num">Forecast</th><th class="num">Actual</th><th>Training</th><th class="num">When</th></tr></thead><tbody>
+ ${d.runs.map(r=>`<tr><td class="cell-task" data-label="Task"><div class="task">${esc(r.preview||r.task_id||'custom')}</div><div class="task-sub">${esc(r.task_id||'custom')}</div></td>
+  <td data-label="Family">${esc(r.family)}${r.family_source==='auto'?'<span class="tag">auto</span>':''}</td><td data-label="Run">${esc(shortModel(r.model))}, ${esc(r.controller)}, ${esc(r.mode)}</td>
+  <td class="num" data-label="Forecast">${fmt(r.predicted)}</td><td class="num" data-label="Actual">${fmt(r.total_tokens)}</td>
+  <td data-label="Training">${r.used_in==='holdout'?badge('run','Local check'):r.used_in?badge('ok','In '+r.used_in):r.eligible?badge('run','Ready'):badge('neu','Not used')}${!r.eligible&&r.reason?`<div class="task-sub">${esc(r.reason)}</div>`:''}</td>
+  <td class="num" data-label="When">${clock(r.created*1000)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><strong>No saved runs yet</strong>Every run from the chat is saved here.</div>'}`;
+ clearTimeout(loopTimer);if(running)loopTimer=setTimeout(loopView,3000)}
+
+/* model card */
+async function card(){if(!status){$('card').innerHTML=skelStats();await loadStatus(true)}
+ if(!status){$('card').innerHTML='<p class="load-err">Unable to load the model card. Check that the server is running.</p>';return}
+ const c=status.card,b=c.budget,sh=c.shipped,fc=c.family_classifier;
+ $('card-meta').textContent=`Version ${c.version||'base'}: ${fmt(c.rows.training)} training runs${c.rows.local_training?` (${fmt(c.rows.local_training)} local)`:''}, ${fmt(c.rows.calibration)} held-out runs, scikit-learn ${c.sklearn}`;
+ const fams=Object.keys(b.by_family).sort((x,y)=>b.by_family[x]-b.by_family[y]),ff=sh.family_factor,mxf=Math.max(...Object.values(ff),sh.global_factor);
+ const cov=(label,v)=>`<span class="l">${esc(label)}</span><span class="hbar"><i class="${v<.9?'low':''}" style="width:${(v*100).toFixed(1)}%"></i></span><span class="v${v<.9?' low-t':''}">${(v*100).toFixed(1)}%${v<.9?' (below target)':''}</span>`;
+ $('card').innerHTML=`<div class="stats">${stat(fmt(Math.round(c.heldout.mae)),'Held-out mean absolute error, tokens')}${stat(`${(b.run_cov*100).toFixed(1)}<small>%</small>`,'Runs within budget')}${stat(c.precap?c.precap.auc.toFixed(3):'—','Cap-risk AUC, held out',c.precap?`Brier ${c.precap.brier} against ${c.precap.base_brier} for the base rate`:'')}${stat(fc?`${(fc.heldout_accuracy*100).toFixed(1)}<small>%</small>`:'—','Family detection accuracy, held out')}</div>
+ <div class="two"><div class="card"><div class="block-head"><h3>Runs within budget by family</h3><span class="meta">Target 90%</span></div>
+ <div class="hbars">${fams.map(f=>cov(f,b.by_family[f])).join('')}${cov('Request-cap runs',b.cap_cov)}</div></div>
+ <div class="card"><div class="block-head"><h3>Budget multiplier by family</h3><span class="meta">Global ×${sh.global_factor.toFixed(2)}</span></div>
+ <div class="hbars">${Object.entries(ff).sort((a,b)=>b[1]-a[1]).map(([f,v])=>`<span class="l">${esc(f)}</span><span class="hbar"><i style="width:${(Math.max(v,sh.global_factor)/mxf*100).toFixed(1)}%"></i></span><span class="v">×${Math.max(v,sh.global_factor).toFixed(2)}</span>`).join('')}</div>
+ <p class="note">The multiplier used is the larger of the global and the family factor. Families with looping runs (tabular, ideation, coding) get wider budgets.</p></div></div>
+ <p class="note">Coverage measured on 450 held-out task groups, with factors computed from training data only. Mean absolute error by model: 14B ${fmt(Math.round(c.heldout.by_model['qwen2.5-coder:14b']))}, 7B ${fmt(Math.round(c.heldout.by_model['qwen2.5-coder:7b']))}. Point forecasts underestimate about half of all runs, so treat the budget as the ceiling.</p>`}
+
+/* team keys */
+let teamKey=(()=>{try{return localStorage.getItem('tc_team_key')||''}catch(e){return ''}})();
+let stopAtBudget=(()=>{try{return localStorage.getItem('tc_stop_at_budget')==='1'}catch(e){return false}})();
+$('sToggle').checked=stopAtBudget;
+$('sToggle').onchange=e=>{stopAtBudget=e.target.checked;try{localStorage.setItem('tc_stop_at_budget',stopAtBudget?'1':'0')}catch(_){}announce(stopAtBudget?'Runs stop once an updated estimate is above the budget':'Runs continue past the budget')};
+const hdrs=()=>Object.assign({'Content-Type':'application/json'},teamKey?{'X-TrueCost-Key':teamKey}:{},stopAtBudget?{'X-TrueCost-Stop-At-Budget':'1'}:{});
+async function loadKeys(){try{const u=await j('/api/usage'),s=$('teamSel');
+ s.innerHTML='<option value="">No team key</option>'+u.keys.map(k=>`<option value="${esc(k.key)}">${esc(k.team)} / ${esc(k.app)}</option>`).join('');
+ s.value=u.keys.some(k=>k.key===teamKey)?teamKey:'';teamKey=s.value}catch(e){}}
+$('teamSel').onchange=e=>{teamKey=e.target.value;try{localStorage.setItem('tc_team_key',teamKey)}catch(_){}announce(teamKey?'Runs are metered to '+e.target.selectedOptions[0].textContent:'No team key')};
+function meterNote(m){if(!m||m.team==='unassigned')return '';
+ const t=m.admitted?(m.quota==null?`Metered to ${m.team} / ${m.app}. No quota set.`:`Metered to ${m.team} / ${m.app}: ${fmt(m.used)} of ${fmt(m.quota)} tokens used this month; this budget leaves ${fmt(m.quota-m.used-m.budget)}.`):m.reason;
+ return `<p class="note meter-note">${m.admitted?'':ICON.warn}${esc(t)}</p>`}
+
+/* shared helpers for the operations views */
+const POL=['fifo','priority','forecast','forecast_aged','oracle'];
+const POLN={fifo:'First come, first served',priority:'Priority tags only',forecast:'Priority + TrueCost forecast',forecast_aged:'Forecast with 60 s aging',oracle:'True run time (bound)'};
+const sec=v=>v==null?'—':(Math.round(v*10)/10).toLocaleString('en-US')+' s';
+const pp=x=>x==null?'—':(x>0?'+':x<0?'−':'')+Math.abs(Math.round(x*1000)/10)+' pts';
+const pc=x=>x==null?'—':(x>0?'+':x<0?'−':'')+Math.abs(Math.round(x*1000)/10)+'%';
+const loadErr=(id,e)=>$(id).innerHTML=`<p class="load-err">${esc(e.message)}</p>`;
+const joint=(ml,p)=>Math.min(ml['critical_p95<=10s'][p],ml['batch_p95<=60s'][p]);
+let schedCache=null;async function sched(){return schedCache||(schedCache=await j('/api/schedule'))}
+
+/* GPU capacity */
+function polTable(res,caption){return `<div class="scroll"><table class="agent-table"><caption class="sr">${esc(caption)}</caption><thead><tr><th>Policy</th><th class="num">Critical p95 wait</th><th class="num">Batch mean wait</th><th class="num">Batch p95 wait</th><th class="num">Batch p99 wait</th><th class="num">Utilisation</th></tr></thead><tbody>
+ ${POL.map(p=>{const r=res[p];return `<tr${p==='forecast'?' class="row-hi"':''}><td data-label="Policy">${esc(POLN[p])}</td><td class="num" data-label="Critical p95">${sec(r.critical_p95)}</td><td class="num" data-label="Batch mean">${sec(r.batch_mean)}</td><td class="num" data-label="Batch p95">${sec(r.batch_p95)}</td><td class="num" data-label="Batch p99">${sec(r.batch_p99)}</td><td class="num" data-label="Utilisation">${pct(r.utilisation)}</td></tr>`}).join('')}</tbody></table></div>`}
+async function capView(){if(!$('cap-body').innerHTML)$('cap-body').innerHTML=skelStats();let r;try{r=await sched()}catch(e){return loadErr('cap-body',e)}
+ const ml=r.max_load,f=joint(ml,'fifo'),fc=joint(ml,'forecast'),pr=joint(ml,'priority');
+ $('cap-body').innerHTML=`<div class="stats">${stat(pct(f),'Highest load, first come first served','Critical p95 wait at most 10 s and batch p95 at most 60 s')}${stat(pct(fc),'Highest load, priority + forecast','Same two targets')}${stat(`${Math.round((1-f/fc)*100)}<small>%</small>`,'Fewer GPUs for the same traffic','1 − load(FIFO) / load(forecast); GPUs needed scale with 1 / load')}${stat(r.pool.forecast_seconds_spearman.toFixed(2),'Rank correlation, forecast vs actual GPU time')}</div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Highest load that meets the wait targets</h3><span class="meta">4 GPUs, 20% critical requests, mean of 3 seeds</span></div>
+ <div class="scroll"><table class="agent-table"><thead><tr><th>Policy</th><th class="num">Critical p95 ≤ 10 s</th><th class="num">Batch p95 ≤ 60 s</th><th class="num">Both</th></tr></thead><tbody>
+ ${POL.map(p=>`<tr${p==='forecast'?' class="row-hi"':''}><td data-label="Policy">${esc(POLN[p])}</td><td class="num" data-label="Critical">${pct(ml['critical_p95<=10s'][p])}</td><td class="num" data-label="Batch">${pct(ml['batch_p95<=60s'][p])}</td><td class="num" data-label="Both">${pct(joint(ml,p))}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Priority tags alone protect critical requests (${pct(pr)} with both targets) but push batch jobs back. Adding the forecast lets short batch jobs go first, which lowers the batch p95. The load grid stops at 98%.</p></div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Waits at 90% load</h3><span class="meta">Saved study: 5 seeds, 4,000 jobs each</span></div>${polTable(r.by_load['0.9'],'Waits at 90% load')}
+ <p class="note">Shortest-forecast-first has a cost: the longest batch jobs wait more (p99). Aging after 60 s did not fix this here; it raised the batch p95. All policies keep the GPUs equally busy; they change who waits.</p></div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Try another pool</h3><span class="meta">Live: 3 seeds, 2,000 jobs, a few seconds</span></div>
+ <div class="form-grid"><label class="field">GPUs<input id="sG" type="number" min="1" max="32" value="4"></label>
+ <label class="field">Load <output id="sLo">85%</output><input id="sL" type="range" min="0.5" max="0.98" step="0.02" value="0.86"></label>
+ <label class="field">Critical share <output id="sCo">20%</output><input id="sC" type="range" min="0" max="0.6" step="0.05" value="0.2"></label>
+ <div class="field"><button class="btn sm" id="bSim" type="button">Run simulation</button></div></div>
+ <div id="sim-out" style="margin-top:12px"></div><p class="inline-err" id="sim-err" role="alert"></p></div>
+ <p class="note">Each job is one recorded calibration attempt with its measured GPU seconds on ROAR and its pre-run forecast (model ${esc(r.model_version)}), converted to seconds with a per-model fit. Arrivals are Poisson; one attempt per GPU at a time, no preemption.</p>`;
+ const syncO=()=>{$('sLo').textContent=pct(+$('sL').value);$('sCo').textContent=pct(+$('sC').value)};syncO();$('sL').oninput=$('sC').oninput=syncO;
+ $('bSim').onclick=async()=>{const b=$('bSim');b.disabled=true;$('sim-err').textContent='';$('sim-out').innerHTML='<p class="job-line"><span class="spinner" aria-hidden="true"></span>Simulating…</p>';
+  try{const o=await j('/api/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gpus:+$('sG').value,load:+$('sL').value,critical_share:+$('sC').value})});
+   $('sim-out').innerHTML=polTable(o.results,'Live simulation');announce('Simulation done')}catch(e){$('sim-out').innerHTML='';$('sim-err').textContent=e.message}b.disabled=false}}
+
+/* routing */
+async function routeView(){if(!$('route-body').innerHTML)$('route-body').innerHTML=skelStats();let r;try{r=await j('/api/routing')}catch(e){return loadErr('route-body',e)}
+ const H=r.heldout,v=r.vs_always_14b,PN={always_14b:'Always 14B',always_7b:'Always 7B',router:'Pass-probability router',cost_router:'Router + TrueCost time forecast',oracle:'Oracle (7B when it passes)'};
+ const row=(k,x)=>`<tr${k==='cost_router'?' class="row-hi"':''}><td data-label="Policy">${esc(PN[k])}</td><td class="num" data-label="Pass rate">${pct(x.pass_rate)}</td><td class="num" data-label="GPU time">${fmt(Math.round(x.gpu_seconds))} s</td><td class="num" data-label="Tokens">${fmt(x.tokens)}</td><td class="num" data-label="Sent to 7B">${pct(x.share_7b)}</td></tr>`;
+ const ci=a=>a?`<span class="dim">[${pc(a[0])}, ${pc(a[1])}]</span>`:'';const cip=a=>a?`<span class="dim">[${pp(a[0])}, ${pp(a[1])}]</span>`:'';
+ const fams=Object.keys(r.heldout_by_family),o=r.descriptive_other_families,of=[...new Set(Object.keys(o).map(k=>k.split('|')[0]))];
+ $('route-body').innerHTML=`<div class="stats">${stat(pct(H.always_14b.pass_rate),'Pass rate, always 14B')}${stat(pct(H.always_7b.pass_rate),'Pass rate, always 7B')}${stat(`${fmt(Math.round(H.always_7b.gpu_seconds))}<small>vs ${fmt(Math.round(H.always_14b.gpu_seconds))} s</small>`,'GPU time, 7B vs 14B')}${stat(fmt(H.always_14b.n),'Held-out tasks (coding, math, tabular)')}</div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Held-out result</h3><span class="meta">Rules fixed on training data before scoring</span></div>
+ <div class="scroll"><table class="agent-table"><thead><tr><th>Policy</th><th class="num">Pass rate</th><th class="num">GPU time</th><th class="num">Tokens</th><th class="num">Sent to 7B</th></tr></thead><tbody>${Object.entries(H).map(([k,x])=>row(k,x)).join('')}</tbody></table></div>
+ <p class="note">Against always 14B: the pass-probability router changed pass rate by ${pp(v.router.pass_diff)} ${cip(v.router.pass_diff_ci)} and GPU time by ${pc(v.router.gpu_seconds_change)} ${ci(v.router.gpu_seconds_change_ci)}. With the TrueCost time forecast it sends almost nothing to 7B (${pct(H.cost_router.share_7b)}), so it matches 14B: ${pp(v.cost_router.pass_diff)} pass, ${pc(v.cost_router.gpu_seconds_change)} GPU time. 95% intervals resample task groups.</p></div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Why routing to 7B does not pay here</h3></div>
+ <p class="note" style="margin-top:0">On these checkable families the 7B model loops more often, so it uses more tokens and more GPU time than 14B and passes less. A smaller model is only cheaper when it finishes in fewer requests. The forecast makes that visible before the run, which is why the time-aware router stays on 14B.</p>
+ <div class="scroll" style="margin-top:10px"><table class="agent-table"><thead><tr><th>Family</th><th class="num">14B pass, GPU s</th><th class="num">7B pass, GPU s</th><th class="num">Router pass, GPU s</th></tr></thead><tbody>
+ ${fams.map(f=>{const x=r.heldout_by_family[f],c=k=>`${pct(x[k].pass_rate)}, ${fmt(Math.round(x[k].gpu_seconds))}`;return `<tr><td data-label="Family">${esc(f)}</td><td class="num" data-label="14B">${c('always_14b')}</td><td class="num" data-label="7B">${c('always_7b')}</td><td class="num" data-label="Router">${c('router')}</td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Families without a pass check</h3><span class="meta">Descriptive only, held-out runs</span></div>
+ <div class="scroll"><table class="agent-table"><thead><tr><th>Family</th><th class="num">Runs per model</th><th class="num">14B GPU s</th><th class="num">7B GPU s</th><th class="num">7B vs 14B</th></tr></thead><tbody>
+ ${of.map(f=>{const a=o[f+'|qwen2.5-coder:14b'],b=o[f+'|qwen2.5-coder:7b'];return `<tr><td data-label="Family">${esc(f)}</td><td class="num" data-label="Runs">${fmt(a.runs)}</td><td class="num" data-label="14B">${fmt(Math.round(a.gpu_seconds))}</td><td class="num" data-label="7B">${fmt(Math.round(b.gpu_seconds))}</td><td class="num" data-label="7B vs 14B">${pc(b.gpu_seconds/a.gpu_seconds-1)}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="note">7B uses less GPU time on most of these families, but there is no binary pass check to show the answers are as good, so no routing rule is claimed for them.</p></div>`}
+
+/* break-even planner */
+async function planView(){if(!$('plan-body').innerHTML)$('plan-body').innerHTML=skelStats();let p,r;try{[p,r]=await Promise.all([j('/api/planner'),sched()])}catch(e){return loadErr('plan-body',e)}
+ const ml=r.max_load,L={fifo:joint(ml,'fifo'),forecast:joint(ml,'forecast')},M=p.models;
+ const keep=k=>{try{return localStorage.getItem('tc_plan_'+k)}catch(e){return null}};
+ $('plan-body').innerHTML=`<div class="card"><div class="block-head"><h3>Inputs</h3><span class="meta">Prices are examples; enter your own</span></div>
+ <div class="form-grid"><label class="field">Model<select id="pM">${Object.keys(M).map(m=>`<option value="${esc(m)}">${esc(shortModel(m))}, ${fmt(M[m].tokens_per_second)} tokens/s measured</option>`).join('')}</select></label>
+ <label class="field">GPU price, $ per hour (example)<input id="pG" type="number" min="0" step="0.05" value="${esc(keep('gpu')||'2.00')}"></label>
+ <label class="field">API price, $ per 1M tokens (example)<input id="pA" type="number" min="0" step="0.05" value="${esc(keep('api')||'0.60')}"></label>
+ <label class="field">Tokens per month, millions<input id="pV" type="number" min="1" step="10" value="${esc(keep('vol')||'400')}"></label></div></div>
+ <div id="plan-out" style="margin-top:16px"></div>
+ <p class="note">Throughput is single-stream, one attempt per GPU, as measured on ROAR (${esc(p.source)}). Batched serving would raise it, so these costs are an upper bound for self-hosting. Usable load comes from the GPU capacity study: the highest load that keeps critical p95 wait at most 10 s and batch p95 at most 60 s (first come, first served ${pct(L.fifo)}; with the TrueCost forecast ${pct(L.forecast)}). A month is 730 hours.</p>`;
+ const calc=()=>{const m=M[$('pM').value],g=+$('pG').value,a=+$('pA').value,vol=+$('pV').value*1e6;
+  ['gpu','api','vol'].forEach((k,i)=>{try{localStorage.setItem('tc_plan_'+k,[$('pG'),$('pA'),$('pV')][i].value)}catch(e){}});
+  const api=vol*a/1e6,rows=Object.entries(L).map(([k,ld])=>{const cap=m.tokens_per_second*3600*730*ld,n=Math.max(1,Math.ceil(vol/cap)),cost=n*g*730,per=g/(m.tokens_per_second*3600*ld)*1e6,be=a>0?g*730/(a/1e6):null;return {k,ld,cap,n,cost,per,be}});
+  const money=x=>'$'+Math.round(x).toLocaleString('en-US'),money2=x=>'$'+x.toFixed(2);
+  const f=rows[0],t=rows[1];
+  $('plan-out').innerHTML=`<div class="stats">${stat(money(api),'API cost per month')}${stat(`${money(t.cost)}<small>${t.n} GPU${t.n===1?'':'s'}</small>`,'Self-hosted, with TrueCost admission')}${stat(`${money(f.cost)}<small>${f.n} GPU${f.n===1?'':'s'}</small>`,'Self-hosted, first come first served')}${stat(t.be?fmt(Math.round(t.be/1e6))+'<small>M tokens</small>':'—','Break-even volume per GPU-month','Volume at which one GPU-month costs the same as the API')}</div>
+  <div class="card" style="margin-top:16px"><div class="scroll"><table class="agent-table"><thead><tr><th>Admission</th><th class="num">Usable load</th><th class="num">Tokens per GPU-month</th><th class="num">GPUs needed</th><th class="num">Monthly cost</th><th class="num">$ per 1M tokens</th></tr></thead><tbody>
+  ${rows.map(x=>`<tr${x.k==='forecast'?' class="row-hi"':''}><td data-label="Admission">${x.k==='fifo'?'First come, first served':'Priority + TrueCost forecast'}</td><td class="num" data-label="Load">${pct(x.ld)}</td><td class="num" data-label="Tokens/GPU-month">${fmt(Math.round(x.cap/1e6))}M</td><td class="num" data-label="GPUs">${x.n}</td><td class="num" data-label="Monthly">${money(x.cost)}</td><td class="num" data-label="$/1M">${money2(x.per)}</td></tr>`).join('')}
+  <tr><td data-label="Admission">Per-token API</td><td class="num" data-label="Load">—</td><td class="num" data-label="Tokens/GPU-month">—</td><td class="num" data-label="GPUs">0</td><td class="num" data-label="Monthly">${money(api)}</td><td class="num" data-label="$/1M">${money2(a)}</td></tr></tbody></table></div>
+  <p class="note">${api<t.cost?`At this volume the API is cheaper by ${money(t.cost-api)} a month.`:`At this volume self-hosting with forecast admission is cheaper by ${money(api-t.cost)} a month.`} GPUs come in whole units, so the saving from a higher usable load shows up in steps. Self-hosted cost counts GPU rent only, not staff, power or idle hours outside the busy period.</p></div>`};
+ ['pM','pG','pA','pV'].forEach(id=>$(id).oninput=calc);calc()}
+
+/* team usage */
+async function useView(){if(!$('use-body').innerHTML)$('use-body').innerHTML=skelStats();let u;try{u=await j('/api/usage')}catch(e){return loadErr('use-body',e)}
+ const d=new Date(u.since*1000);$('use-meta').textContent=`Metered runs since ${d.toLocaleDateString([], {month:'long',day:'numeric',timeZone:'UTC'})} (UTC)`;
+ const T=u.teams,tot=T.reduce((a,t)=>a+t.tokens,0),runs=T.reduce((a,t)=>a+t.runs,0);
+ const qbar=t=>t.quota==null?'<span class="dim">No quota</span>':`<span class="hbar" style="display:block;min-width:120px"><i class="${t.tokens>t.quota*.9?'low':''}" style="width:${Math.min(100,t.tokens/t.quota*100).toFixed(1)}%"></i></span><span class="task-sub">${fmt(t.tokens)} of ${fmt(t.quota)}</span>`;
+ $('use-body').innerHTML=`<div class="stats">${stat(fmt(runs),'Runs this month')}${stat(fmt(tot),'Tokens metered')}${stat(fmt(T.filter(t=>t.runs).length)+`<small>of ${T.length}</small>`,'Teams with runs')}${stat(fmt(u.keys.length),'Team keys')}</div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Teams</h3><span class="meta">Quotas are checked against each run's budget before it starts</span></div>
+ <div class="scroll"><table class="agent-table"><thead><tr><th>Team</th><th class="num">Runs</th><th class="num">Tokens</th><th class="num">Budgeted</th><th class="num">GPU time</th><th>Monthly quota</th></tr></thead><tbody>
+ ${T.map(t=>`<tr><td data-label="Team">${esc(t.team)}</td><td class="num" data-label="Runs">${fmt(t.runs)}</td><td class="num" data-label="Tokens">${fmt(t.tokens)}</td><td class="num" data-label="Budgeted">${fmt(t.budgeted)}</td><td class="num" data-label="GPU time">${sec(t.seconds)}</td><td data-label="Quota">${qbar(t)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>By app and model</h3></div>${u.rows.length?`<div class="scroll"><table class="agent-table"><thead><tr><th>Team / app</th><th>Model, mode</th><th class="num">Runs</th><th class="num">Tokens</th><th class="num">Forecast total</th><th class="num">Within budget</th></tr></thead><tbody>
+ ${u.rows.map(r=>`<tr><td data-label="Team / app">${esc(r.team)} / ${esc(r.app)}</td><td data-label="Model">${esc(shortModel(r.model))}, ${esc(r.mode)}</td><td class="num" data-label="Runs">${fmt(r.runs)}</td><td class="num" data-label="Tokens">${fmt(r.tokens)}</td><td class="num" data-label="Forecast">${fmt(r.predicted)}</td><td class="num" data-label="Within budget">${pct(r.within_budget_rate)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><strong>No runs this month</strong>Pick a team key in the chat and run a task.</div>'}</div>
+ <div class="card" style="margin-top:16px"><div class="block-head"><h3>Team keys</h3><span class="meta">artifacts/teams.json</span></div>
+ <div class="scroll"><table class="agent-table"><thead><tr><th>Key</th><th>Team</th><th>App</th><th>Priority</th></tr></thead><tbody>${u.keys.map(k=>`<tr><td data-label="Key"><code>${esc(k.key)}</code></td><td data-label="Team">${esc(k.team)}</td><td data-label="App">${esc(k.app)}</td><td data-label="Priority">${esc(k.priority)}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Send the key as the <code>X-TrueCost-Key</code> header on <code>/api/predict</code> and <code>/api/run</code>. Without it, runs are metered as "unassigned". These are local demo labels, not credentials.</p></div>`}
+
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.fc-turn').forEach(el=>el._run&&renderRunDetails(el,...el._run)),150)});
+if(window.matchMedia('(max-width:800px)').matches)document.querySelectorAll('.nav-sec').forEach(d=>d.open=true);
+syncAdds();show(location.hash.slice(1)||'forecast');loadStatus(true).then(loadLib);countRuns();grow();loadKeys();
+</script>
+</body>
+</html>

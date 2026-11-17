@@ -1,0 +1,175 @@
+{
+  "full": {
+    "groups": [
+      "MODEL",
+      "TASK",
+      "SIZE",
+      "LEN",
+      "STRUCT"
+    ],
+    "n_features": 18,
+    "mae": 395.60726191288677,
+    "bias": -100.20378429082845,
+    "tail_mae": 1836.0283756169708,
+    "group_cov": 0.9004761904761904,
+    "run_cov": 0.9461648404001906,
+    "mean_budget": 2665.3785255332277
+  },
+  "leave_one_out": {
+    "MODEL": {
+      "groups": [
+        "TASK",
+        "SIZE",
+        "LEN",
+        "STRUCT"
+      ],
+      "n_features": 17,
+      "mae": 642.226985671735,
+      "bias": -251.0023717173608,
+      "tail_mae": 2564.1471781860264,
+      "group_cov": 0.900952380952381,
+      "run_cov": 0.9504525964745116,
+      "mean_budget": 4002.7366476700654
+    },
+    "TASK": {
+      "groups": [
+        "MODEL",
+        "SIZE",
+        "LEN",
+        "STRUCT"
+      ],
+      "n_features": 16,
+      "mae": 427.7079319039756,
+      "bias": -128.45642468071813,
+      "tail_mae": 1879.5929181189856,
+      "group_cov": 0.900952380952381,
+      "run_cov": 0.9437827536922344,
+      "mean_budget": 2874.616472617141
+    },
+    "SIZE": {
+      "groups": [
+        "MODEL",
+        "TASK",
+        "LEN",
+        "STRUCT"
+      ],
+      "n_features": 16,
+      "mae": 402.4011242194382,
+      "bias": -101.48210646323757,
+      "tail_mae": 1861.7747380171807,
+      "group_cov": 0.8995238095238095,
+      "run_cov": 0.9447355883754168,
+      "mean_budget": 2696.959657405351
+    },
+    "LEN": {
+      "groups": [
+        "MODEL",
+        "TASK",
+        "SIZE",
+        "STRUCT"
+      ],
+      "n_features": 10,
+      "mae": 439.20703215633205,
+      "bias": -108.95446505773128,
+      "tail_mae": 2002.9858086367349,
+      "group_cov": 0.9038095238095238,
+      "run_cov": 0.9468794664125774,
+      "mean_budget": 2748.648149493778
+    },
+    "STRUCT": {
+      "groups": [
+        "MODEL",
+        "TASK",
+        "SIZE",
+        "LEN"
+      ],
+      "n_features": 13,
+      "mae": 404.93137087744003,
+      "bias": -110.46479437848171,
+      "tail_mae": 1857.836388539797,
+      "group_cov": 0.9,
+      "run_cov": 0.945926631729395,
+      "mean_budget": 2720.8996036993503
+    }
+  },
+  "forward": [
+    {
+      "groups": [
+        "LEN"
+      ],
+      "n_features": 8,
+      "mae": 679.5902601736486,
+      "bias": -280.3744074215922,
+      "tail_mae": 2606.7417591109042,
+      "group_cov": 0.9004761904761904,
+      "run_cov": 0.9487851357789423,
+      "mean_budget": 4383.284555574438
+    },
+    {
+      "groups": [
+        "LEN",
+        "MODEL"
+      ],
+      "n_features": 9,
+      "mae": 490.25331453118974,
+      "bias": -157.2393622201509,
+      "tail_mae": 2008.0232528698843,
+      "group_cov": 0.9,
+      "run_cov": 0.9397332062887089,
+      "mean_budget": 3074.7918548196185
+    },
+    {
+      "groups": [
+        "LEN",
+        "MODEL",
+        "TASK"
+      ],
+      "n_features": 11,
+      "mae": 417.4363752908955,
+      "bias": -109.92111120594494,
+      "tail_mae": 1904.558359618725,
+      "group_cov": 0.8995238095238095,
+      "run_cov": 0.9449737970462124,
+      "mean_budget": 2689.05930237595
+    },
+    {
+      "groups": [
+        "LEN",
+        "MODEL",
+        "TASK",
+        "STRUCT"
+      ],
+      "n_features": 16,
+      "mae": 402.4011242194382,
+      "bias": -101.48210646323757,
+      "tail_mae": 1861.7747380171807,
+      "group_cov": 0.8995238095238095,
+      "run_cov": 0.9447355883754168,
+      "mean_budget": 2696.959657405351
+    },
+    {
+      "groups": [
+        "LEN",
+        "MODEL",
+        "TASK",
+        "STRUCT",
+        "SIZE"
+      ],
+      "n_features": 18,
+      "mae": 395.66847374519654,
+      "bias": -100.22645531369312,
+      "tail_mae": 1836.0570650234215,
+      "group_cov": 0.9004761904761904,
+      "run_cov": 0.9461648404001906,
+      "mean_budget": 2665.5822053181096
+    }
+  ],
+  "forward_selected": [
+    "LEN",
+    "MODEL",
+    "TASK",
+    "STRUCT",
+    "SIZE"
+  ],
+  "plan_sha256": "c85008a72df8f51019219ca577f015b0dc7fb55e25af3c33b1d25ac7f461005a"
+}

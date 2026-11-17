@@ -1,0 +1,211 @@
+{
+  "created_unix": 1794193450,
+  "python": "3.9.6",
+  "sklearn": "1.6.1",
+  "alpha": 0.1,
+  "hyperparameters": {
+    "max_iter": 400,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "random_state": 440,
+    "categorical_features": "from_dtype"
+  },
+  "data_sha256": {
+    "audited_visible_runs.csv": "1af589092f4f4a4c83e6948e80f89c83352bb57e3e4c6677d4ec46d4da90e291",
+    "tasks.json": "6368d8d4cef469f4b8b7fb3b3aaa02d18c9d209b1d3da68d2e0ee08a949b50e6",
+    "requests.csv": "b9569d258276606b9b667567e213fb9a057c2283f456670165833588b00e000c"
+  },
+  "rows": {
+    "training": 8396,
+    "calibration": 1800,
+    "training_groups": 2100,
+    "calibration_groups": 450,
+    "local_training": 0
+  },
+  "version": "base",
+  "pre_cv_training": {
+    "point": {
+      "mae": 397.0,
+      "rmse": 1738.7,
+      "bias": -98.7,
+      "by_model": {
+        "qwen2.5-coder:14b": 231.1,
+        "qwen2.5-coder:7b": 563.1
+      }
+    },
+    "budget_global": {
+      "runs": 8396,
+      "run_cov": 0.945,
+      "group_cov": 0.9,
+      "mean_budget": 2654.2,
+      "worst_family": [
+        "tabular",
+        0.857
+      ],
+      "by_family": {
+        "classification": 0.973,
+        "coding": 0.904,
+        "extraction": 0.995,
+        "grounded_qa": 0.993,
+        "ideation": 0.893,
+        "math": 0.907,
+        "summarization": 0.989,
+        "tabular": 0.857
+      },
+      "cap_cov": 0.803
+    },
+    "budget_max": {
+      "runs": 8396,
+      "run_cov": 0.9712,
+      "group_cov": 0.9452,
+      "mean_budget": 3022.9,
+      "worst_family": [
+        "math",
+        0.947
+      ],
+      "by_family": {
+        "classification": 0.973,
+        "coding": 0.95,
+        "extraction": 0.995,
+        "grounded_qa": 0.993,
+        "ideation": 0.95,
+        "math": 0.947,
+        "summarization": 0.989,
+        "tabular": 0.952
+      },
+      "cap_cov": 0.871
+    }
+  },
+  "pre_heldout_calibration": {
+    "point": {
+      "mae": 370.5,
+      "rmse": 1231.2,
+      "bias": -105.0,
+      "by_model": {
+        "qwen2.5-coder:14b": 176.1,
+        "qwen2.5-coder:7b": 564.9
+      }
+    },
+    "budget_global_trainfactor": {
+      "runs": 1800,
+      "run_cov": 0.9467,
+      "group_cov": 0.9044,
+      "mean_budget": 2719.3,
+      "worst_family": [
+        "tabular",
+        0.833
+      ],
+      "by_family": {
+        "classification": 0.975,
+        "coding": 0.883,
+        "extraction": 1.0,
+        "grounded_qa": 1.0,
+        "ideation": 0.85,
+        "math": 0.94,
+        "summarization": 1.0,
+        "tabular": 0.833
+      },
+      "cap_cov": 0.794
+    },
+    "budget_max_trainfactor": {
+      "runs": 1800,
+      "run_cov": 0.9756,
+      "group_cov": 0.9511,
+      "mean_budget": 3073.7,
+      "worst_family": [
+        "tabular",
+        0.933
+      ],
+      "by_family": {
+        "classification": 0.975,
+        "coding": 0.967,
+        "extraction": 1.0,
+        "grounded_qa": 1.0,
+        "ideation": 0.95,
+        "math": 0.96,
+        "summarization": 1.0,
+        "tabular": 0.933
+      },
+      "cap_cov": 0.835
+    }
+  },
+  "shipped_budget": {
+    "rule": "max(global, family)",
+    "global_factor": 1.5338,
+    "family_factor": {
+      "classification": 1.3048,
+      "coding": 2.2449,
+      "extraction": 1.0943,
+      "grounded_qa": 1.119,
+      "ideation": 2.3571,
+      "math": 1.6245,
+      "summarization": 1.0828,
+      "tabular": 2.6653
+    },
+    "calibration_groups": 450
+  },
+  "staged_heldout_calibration": {
+    "1": {
+      "runs": 1448,
+      "groups": 364,
+      "static_mae": 447.4,
+      "staged_mae": 342.3,
+      "run_cov_trainfactor": 0.945,
+      "group_cov_trainfactor": 0.898
+    },
+    "2": {
+      "runs": 502,
+      "groups": 161,
+      "static_mae": 973.8,
+      "staged_mae": 455.7,
+      "run_cov_trainfactor": 0.92,
+      "group_cov_trainfactor": 0.876
+    },
+    "3": {
+      "runs": 204,
+      "groups": 98,
+      "static_mae": 1635.0,
+      "staged_mae": 472.5,
+      "run_cov_trainfactor": 0.892,
+      "group_cov_trainfactor": 0.888
+    },
+    "4": {
+      "runs": 198,
+      "groups": 98,
+      "static_mae": 1445.0,
+      "staged_mae": 269.9,
+      "run_cov_trainfactor": 0.899,
+      "group_cov_trainfactor": 0.898
+    },
+    "5": {
+      "runs": 194,
+      "groups": 96,
+      "static_mae": 1069.9,
+      "staged_mae": 123.2,
+      "run_cov_trainfactor": 0.907,
+      "group_cov_trainfactor": 0.906
+    }
+  },
+  "shipped_stage_factor": {
+    "1": 1.6695,
+    "2": 2.249,
+    "3": 1.7539,
+    "4": 1.4388,
+    "5": 1.274
+  },
+  "precap_heldout_calibration": {
+    "auc": 0.9775,
+    "brier": 0.0279,
+    "base_brier": 0.0962,
+    "cap_rate": 0.1078
+  },
+  "models_sha256": "6f4384d90fc0775dfdf0676419d6f7e2577de4511408b696577a02ab160b73ce",
+  "train_seconds": 31.3,
+  "family_classifier": {
+    "heldout_accuracy": 0.9222,
+    "training_tasks": 2100,
+    "calibration_tasks": 450,
+    "sklearn": "1.6.1"
+  }
+}

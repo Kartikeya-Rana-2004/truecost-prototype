@@ -1,0 +1,53 @@
+{
+  "plan_sha256": "e14c5f93bad7502e3bec3a94aa321529a26355cc50812826373d33098cf258cd",
+  "training_text_identical": true,
+  "factor": 1.5669829076050934,
+  "mae": 377.2025111162031,
+  "mae_ci": [
+    303.043,
+    465.653
+  ],
+  "rmse": 1231.3415171959123,
+  "bias": -99.26700295756187,
+  "share_under": 0.46,
+  "tail_n": 180,
+  "tail_mae": 1619.6634257998735,
+  "tail_bias": -1136.2974415256574,
+  "run_cov": 0.9455555555555556,
+  "run_cov_ci": [
+    0.93,
+    0.96
+  ],
+  "group_cov": 0.9022222222222223,
+  "group_cov_ci": [
+    0.882,
+    0.923
+  ],
+  "mean_budget": 2756.4965167272308,
+  "tail_cov": 0.8666666666666667,
+  "cap_cov": 0.7938144329896907,
+  "mae_by_model": {
+    "qwen2.5-coder:14b": 177.3,
+    "qwen2.5-coder:7b": 577.1
+  },
+  "mae_by_family": {
+    "classification": 79.9,
+    "coding": 818.3,
+    "extraction": 43.3,
+    "grounded_qa": 33.9,
+    "ideation": 457.7,
+    "math": 591.5,
+    "summarization": 316.2,
+    "tabular": 969.9
+  },
+  "cov_by_family": {
+    "classification": 0.975,
+    "coding": 0.917,
+    "extraction": 1.0,
+    "grounded_qa": 1.0,
+    "ideation": 0.85,
+    "math": 0.933,
+    "summarization": 1.0,
+    "tabular": 0.817
+  }
+}

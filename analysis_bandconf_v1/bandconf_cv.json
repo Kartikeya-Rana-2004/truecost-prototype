@@ -1,0 +1,55 @@
+{
+ "cv": {
+  "current: max(global, family)": {
+   "run_cov": 0.9712,
+   "group_cov": 0.9462,
+   "mean_budget": 2971.7,
+   "cap_cov": 0.868,
+   "worst_family": [
+    "math",
+    0.944
+   ]
+  },
+  "scaled, 2 bands [0.1,0.5]": {
+   "run_cov": 0.9447,
+   "group_cov": 0.8995,
+   "mean_budget": 2636.9,
+   "cap_cov": 0.807,
+   "worst_family": [
+    "ideation",
+    0.861
+   ]
+  },
+  "scaled, 2 bands [0.1,0.5] x family": {
+   "run_cov": 0.9362,
+   "group_cov": 0.8943,
+   "mean_budget": 2368.6,
+   "cap_cov": 0.798,
+   "worst_family": [
+    "math",
+    0.907
+   ]
+  },
+  "scaled, 4 bands [0.05,0.2,0.6]": {
+   "run_cov": 0.945,
+   "group_cov": 0.9,
+   "mean_budget": 2613.4,
+   "cap_cov": 0.811,
+   "worst_family": [
+    "ideation",
+    0.861
+   ]
+  },
+  "scaled, 4 bands [0.05,0.2,0.6] x family": {
+   "run_cov": 0.9359,
+   "group_cov": 0.8943,
+   "mean_budget": 2328.9,
+   "cap_cov": 0.798,
+   "worst_family": [
+    "math",
+    0.907
+   ]
+  }
+ },
+ "choice": "scaled, 4 bands [0.05,0.2,0.6]"
+}

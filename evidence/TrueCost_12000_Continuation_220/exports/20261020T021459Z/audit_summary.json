@@ -1,0 +1,14 @@
+{
+  "planned": 12000,
+  "dispositions": {
+    "complete": 11996,
+    "integration_failure": 4
+  },
+  "unstarted": 0,
+  "visible_complete": 10196,
+  "confirmation_complete": 1800,
+  "confirmation_outcomes_exported": false,
+  "missing_token_totals_imputed": false,
+  "research_manifest_sha256": "ee380785a4222add8b4177f267a758a26265851138c1ca8c89ab35cf3977a828",
+  "exported_utc": "2026-10-20T02:15:00.566876+00:00"
+}

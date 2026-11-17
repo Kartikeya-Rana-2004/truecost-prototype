@@ -1,0 +1,244 @@
+{
+  "plan_sha256": "946c3df9c390e8459e8f7dd017536328054934e39627be57958f836194ae4300",
+  "tail_threshold": 5241.0,
+  "text_features": [
+    "instruction_chars",
+    "context_chars",
+    "instruction_words",
+    "context_words",
+    "context_lines",
+    "tests_chars",
+    "has_public_tests",
+    "digit_fraction",
+    "number_count",
+    "question_count",
+    "table_separators",
+    "code_markers",
+    "log_total_chars"
+  ],
+  "all": {
+    "F1": {
+      "m1": {
+        "n": 8396,
+        "mae": 471.6609312027791,
+        "rmse": 1827.7589302298525,
+        "bias": -126.07709975534051
+      },
+      "m2": {
+        "n": 8396,
+        "mae": 820.3910699312488,
+        "rmse": 2170.7088636330645,
+        "bias": 538.4183975231183
+      },
+      "m1_tail": {
+        "n": 842,
+        "mae": 2065.986971067571,
+        "rmse": 5497.024150571274,
+        "bias": -1608.6399916160124
+      },
+      "budget": {
+        "run_cov": 0.945926631729395,
+        "group_cov": 0.9004761904761904,
+        "mean_budget": 2774.32660926667
+      },
+      "budget_tail": {
+        "run_cov": 0.8812351543942993,
+        "group_cov": 0.8207885304659498,
+        "mean_budget": 9773.335849231336
+      },
+      "budget_cap": {
+        "run_cov": 0.8135964912280702,
+        "group_cov": 0.8102678571428571,
+        "mean_budget": 6807.720049138979
+      },
+      "m1_family_mae": {
+        "classification": 53.3,
+        "coding": 816.5,
+        "extraction": 77.8,
+        "grounded_qa": 68.7,
+        "ideation": 395.1,
+        "math": 636.5,
+        "summarization": 1107.4,
+        "tabular": 813.5
+      },
+      "budget_family_cov": {
+        "classification": 0.979,
+        "coding": 0.893,
+        "extraction": 0.986,
+        "grounded_qa": 0.989,
+        "ideation": 0.904,
+        "math": 0.924,
+        "summarization": 0.989,
+        "tabular": 0.852
+      }
+    },
+    "F2": {
+      "m1": {
+        "n": 8396,
+        "mae": 395.5988068276929,
+        "rmse": 1734.1187631656503,
+        "bias": -100.19121570673686
+      },
+      "m2": {
+        "n": 8396,
+        "mae": 688.0247405602304,
+        "rmse": 2025.1934362310185,
+        "bias": 406.36288336296
+      },
+      "m1_tail": {
+        "n": 842,
+        "mae": 1835.9206735515538,
+        "rmse": 5271.721102999386,
+        "bias": -1217.9587896882383
+      },
+      "budget": {
+        "run_cov": 0.9461648404001906,
+        "group_cov": 0.9004761904761904,
+        "mean_budget": 2665.398344411019
+      },
+      "budget_tail": {
+        "run_cov": 0.8764845605700713,
+        "group_cov": 0.8136200716845878,
+        "mean_budget": 9851.463884321827
+      },
+      "budget_cap": {
+        "run_cov": 0.8114035087719298,
+        "group_cov": 0.8080357142857143,
+        "mean_budget": 6541.259793104663
+      },
+      "m1_family_mae": {
+        "classification": 54.1,
+        "coding": 748.3,
+        "extraction": 39.9,
+        "grounded_qa": 34.2,
+        "ideation": 414.9,
+        "math": 636.9,
+        "summarization": 734.1,
+        "tabular": 719.6
+      },
+      "budget_family_cov": {
+        "classification": 0.977,
+        "coding": 0.886,
+        "extraction": 0.995,
+        "grounded_qa": 0.993,
+        "ideation": 0.889,
+        "math": 0.916,
+        "summarization": 0.989,
+        "tabular": 0.862
+      }
+    }
+  },
+  "excl_7b_math": {
+    "F1": {
+      "m1": {
+        "n": 7696,
+        "mae": 421.9566721505785,
+        "rmse": 1859.7525439815465,
+        "bias": -125.84350566252476
+      },
+      "m2": {
+        "n": 7696,
+        "mae": 746.4423959811548,
+        "rmse": 2185.021318375447,
+        "bias": 469.26125643288935
+      },
+      "m1_tail": {
+        "n": 640,
+        "mae": 2184.7704594729976,
+        "rmse": 6185.097149864273,
+        "bias": -1634.1760932578513
+      },
+      "budget": {
+        "run_cov": 0.9446465696465697,
+        "group_cov": 0.9047619047619048,
+        "mean_budget": 2326.9729391249402
+      },
+      "budget_tail": {
+        "run_cov": 0.8875,
+        "group_cov": 0.797752808988764,
+        "mean_budget": 10271.628536815919
+      },
+      "budget_cap": {
+        "run_cov": 0.330188679245283,
+        "group_cov": 0.330188679245283,
+        "mean_budget": 3885.7462873459162
+      },
+      "m1_family_mae": {
+        "classification": 53.3,
+        "coding": 816.5,
+        "extraction": 77.8,
+        "grounded_qa": 68.7,
+        "ideation": 395.1,
+        "math": 254.8,
+        "summarization": 1107.4,
+        "tabular": 813.5
+      },
+      "budget_family_cov": {
+        "classification": 0.979,
+        "coding": 0.893,
+        "extraction": 0.986,
+        "grounded_qa": 0.989,
+        "ideation": 0.904,
+        "math": 0.889,
+        "summarization": 0.989,
+        "tabular": 0.852
+      }
+    },
+    "F2": {
+      "m1": {
+        "n": 7696,
+        "mae": 339.56699382317356,
+        "rmse": 1759.282081400039,
+        "bias": -100.16267572920734
+      },
+      "m2": {
+        "n": 7696,
+        "mae": 619.2098806909248,
+        "rmse": 2044.0311768331883,
+        "bias": 350.2102329789581
+      },
+      "m1_tail": {
+        "n": 640,
+        "mae": 1903.6981546274171,
+        "rmse": 5924.865806417234,
+        "bias": -1162.6750090921244
+      },
+      "budget": {
+        "run_cov": 0.9456860706860707,
+        "group_cov": 0.9057142857142857,
+        "mean_budget": 2241.8741501928753
+      },
+      "budget_tail": {
+        "run_cov": 0.890625,
+        "group_cov": 0.8033707865168539,
+        "mean_budget": 10448.88234736202
+      },
+      "budget_cap": {
+        "run_cov": 0.3490566037735849,
+        "group_cov": 0.3490566037735849,
+        "mean_budget": 3964.188167551438
+      },
+      "m1_family_mae": {
+        "classification": 54.1,
+        "coding": 748.3,
+        "extraction": 39.9,
+        "grounded_qa": 34.2,
+        "ideation": 414.9,
+        "math": 262.3,
+        "summarization": 734.1,
+        "tabular": 719.6
+      },
+      "budget_family_cov": {
+        "classification": 0.977,
+        "coding": 0.886,
+        "extraction": 0.995,
+        "grounded_qa": 0.993,
+        "ideation": 0.889,
+        "math": 0.88,
+        "summarization": 0.989,
+        "tabular": 0.862
+      }
+    }
+  },
+  "b0_mae": 656.5178656503097
+}

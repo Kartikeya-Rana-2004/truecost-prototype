@@ -1,0 +1,239 @@
+{
+ "families": [
+  "coding",
+  "math",
+  "tabular"
+ ],
+ "delta": -0.1,
+ "delta_cost_router": 0.5,
+ "heldout": {
+  "always_14b": {
+   "n": 165,
+   "pass_rate": 0.6,
+   "gpu_seconds": 1631.1291220122948,
+   "tokens": 201594,
+   "share_7b": 0.0
+  },
+  "always_7b": {
+   "n": 165,
+   "pass_rate": 0.42424242424242425,
+   "gpu_seconds": 3188.230120394379,
+   "tokens": 625909,
+   "share_7b": 1.0
+  },
+  "router": {
+   "n": 165,
+   "pass_rate": 0.5878787878787879,
+   "gpu_seconds": 1790.364803776145,
+   "tokens": 251372,
+   "share_7b": 0.13333333333333333
+  },
+  "cost_router": {
+   "n": 165,
+   "pass_rate": 0.6060606060606061,
+   "gpu_seconds": 1632.701408312656,
+   "tokens": 203339,
+   "share_7b": 0.012121212121212121
+  },
+  "oracle": {
+   "n": 165,
+   "pass_rate": 0.6727272727272727,
+   "gpu_seconds": 1928.7988199098036,
+   "tokens": 282659,
+   "share_7b": 0.42424242424242425
+  }
+ },
+ "heldout_by_family": {
+  "coding": {
+   "always_14b": {
+    "n": 30,
+    "pass_rate": 0.9333333333333333,
+    "gpu_seconds": 345.6635748455301,
+    "tokens": 41581,
+    "share_7b": 0.0
+   },
+   "always_7b": {
+    "n": 30,
+    "pass_rate": 0.7,
+    "gpu_seconds": 564.9265427868813,
+    "tokens": 93427,
+    "share_7b": 1.0
+   },
+   "router": {
+    "n": 30,
+    "pass_rate": 0.9333333333333333,
+    "gpu_seconds": 366.71734093129635,
+    "tokens": 44792,
+    "share_7b": 0.1
+   },
+   "cost_router": {
+    "n": 30,
+    "pass_rate": 0.9333333333333333,
+    "gpu_seconds": 345.6635748455301,
+    "tokens": 41581,
+    "share_7b": 0.0
+   },
+   "oracle": {
+    "n": 30,
+    "pass_rate": 0.9666666666666667,
+    "gpu_seconds": 410.31312959175557,
+    "tokens": 55541,
+    "share_7b": 0.7
+   }
+  },
+  "math": {
+   "always_14b": {
+    "n": 75,
+    "pass_rate": 0.44,
+    "gpu_seconds": 661.7557796183974,
+    "tokens": 58445,
+    "share_7b": 0.0
+   },
+   "always_7b": {
+    "n": 75,
+    "pass_rate": 0.17333333333333334,
+    "gpu_seconds": 1890.5137827694416,
+    "tokens": 366280,
+    "share_7b": 1.0
+   },
+   "router": {
+    "n": 75,
+    "pass_rate": 0.4266666666666667,
+    "gpu_seconds": 825.2497338429093,
+    "tokens": 99934,
+    "share_7b": 0.14666666666666667
+   },
+   "cost_router": {
+    "n": 75,
+    "pass_rate": 0.44,
+    "gpu_seconds": 661.7557796183974,
+    "tokens": 58445,
+    "share_7b": 0.0
+   },
+   "oracle": {
+    "n": 75,
+    "pass_rate": 0.49333333333333335,
+    "gpu_seconds": 869.6720638042316,
+    "tokens": 108524,
+    "share_7b": 0.17333333333333334
+   }
+  },
+  "tabular": {
+   "always_14b": {
+    "n": 60,
+    "pass_rate": 0.6333333333333333,
+    "gpu_seconds": 623.7097675483674,
+    "tokens": 101568,
+    "share_7b": 0.0
+   },
+   "always_7b": {
+    "n": 60,
+    "pass_rate": 0.6,
+    "gpu_seconds": 732.789794838056,
+    "tokens": 166202,
+    "share_7b": 1.0
+   },
+   "router": {
+    "n": 60,
+    "pass_rate": 0.6166666666666667,
+    "gpu_seconds": 598.3977290019393,
+    "tokens": 106646,
+    "share_7b": 0.13333333333333333
+   },
+   "cost_router": {
+    "n": 60,
+    "pass_rate": 0.65,
+    "gpu_seconds": 625.2820538487285,
+    "tokens": 103313,
+    "share_7b": 0.03333333333333333
+   },
+   "oracle": {
+    "n": 60,
+    "pass_rate": 0.75,
+    "gpu_seconds": 648.8136265138164,
+    "tokens": 118594,
+    "share_7b": 0.6
+   }
+  }
+ },
+ "vs_always_14b": {
+  "router": {
+   "pass_diff": -0.012121212121212088,
+   "pass_diff_ci": [
+    -0.0485,
+    0.0242
+   ],
+   "gpu_seconds_change": 0.09762297761406158,
+   "gpu_seconds_change_ci": [
+    0.0236,
+    0.1837
+   ],
+   "token_change": 0.24692203140966495
+  },
+  "cost_router": {
+   "pass_diff": 0.0060606060606061,
+   "pass_diff_ci": [
+    0.0,
+    0.0182
+   ],
+   "gpu_seconds_change": 0.0009639250989654791,
+   "gpu_seconds_change_ci": [
+    0.0,
+    0.0025
+   ],
+   "token_change": 0.008656011587646395
+  }
+ },
+ "descriptive_other_families": {
+  "classification|qwen2.5-coder:14b": {
+   "gpu_seconds": 228.781,
+   "tokens": 12770,
+   "runs": 60
+  },
+  "classification|qwen2.5-coder:7b": {
+   "gpu_seconds": 215.663,
+   "tokens": 19378,
+   "runs": 60
+  },
+  "extraction|qwen2.5-coder:14b": {
+   "gpu_seconds": 331.31,
+   "tokens": 32352,
+   "runs": 60
+  },
+  "extraction|qwen2.5-coder:7b": {
+   "gpu_seconds": 272.987,
+   "tokens": 32339,
+   "runs": 60
+  },
+  "grounded_qa|qwen2.5-coder:14b": {
+   "gpu_seconds": 412.301,
+   "tokens": 38931,
+   "runs": 75
+  },
+  "grounded_qa|qwen2.5-coder:7b": {
+   "gpu_seconds": 344.565,
+   "tokens": 38972,
+   "runs": 75
+  },
+  "ideation|qwen2.5-coder:14b": {
+   "gpu_seconds": 193.353,
+   "tokens": 9056,
+   "runs": 30
+  },
+  "ideation|qwen2.5-coder:7b": {
+   "gpu_seconds": 201.246,
+   "tokens": 28615,
+   "runs": 30
+  },
+  "summarization|qwen2.5-coder:14b": {
+   "gpu_seconds": 798.132,
+   "tokens": 317342,
+   "runs": 60
+  },
+  "summarization|qwen2.5-coder:7b": {
+   "gpu_seconds": 537.528,
+   "tokens": 315282,
+   "runs": 60
+  }
+ }
+}

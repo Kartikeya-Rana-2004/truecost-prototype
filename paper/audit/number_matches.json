@@ -1,0 +1,3912 @@
+[
+ {
+  "line": 7,
+  "value": "440",
+  "n_sources": 24,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.critical_p95"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "3,000",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.descriptive_other_families.ideation|qwen2.5-coder:14b.runs",
+   "analysis_route_v1/results_route_v1.json:.descriptive_other_families.ideation|qwen2.5-coder:7b.runs"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "14",
+  "n_sources": 291,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "12,000",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "11,996",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "377",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "634",
+  "n_sources": 33,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "342",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "-35",
+  "n_sources": 109,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_by_family.grounded_qa",
+   "analysis_loss_v3/results_v3.json:.heldout_mae_diff_abs_minus_sq.mean"
+  ]
+ },
+ {
+  "line": 12,
+  "value": "95",
+  "n_sources": 739,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 21,
+  "value": "12,000",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 27,
+  "value": "11,996",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 51,
+  "value": "3,000",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.descriptive_other_families.ideation|qwen2.5-coder:14b.runs",
+   "analysis_route_v1/results_route_v1.json:.descriptive_other_families.ideation|qwen2.5-coder:7b.runs"
+  ]
+ },
+ {
+  "line": 51,
+  "value": "12,000",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 51,
+  "value": "70",
+  "n_sources": 786,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 61,
+  "value": "200",
+  "n_sources": 59,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 61,
+  "value": "800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.1.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 61,
+  "value": "800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.1.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 61,
+  "value": "1,570",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 62,
+  "value": "500",
+  "n_sources": 30,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 62,
+  "value": "2,000",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.family.classification.medae"
+  ]
+ },
+ {
+  "line": 62,
+  "value": "2,000",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.family.classification.medae"
+  ]
+ },
+ {
+  "line": 62,
+  "value": "2,298",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 63,
+  "value": "500",
+  "n_sources": 30,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 63,
+  "value": "2,000",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.family.classification.medae"
+  ]
+ },
+ {
+  "line": 63,
+  "value": "2,000",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.family.classification.medae"
+  ]
+ },
+ {
+  "line": 63,
+  "value": "460",
+  "n_sources": 22,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 64,
+  "value": "400",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 64,
+  "value": "1,600",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 64,
+  "value": "1,600",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 64,
+  "value": "471",
+  "n_sources": 25,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 65,
+  "value": "400",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 65,
+  "value": "1,600",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 65,
+  "value": "1,600",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 65,
+  "value": "202",
+  "n_sources": 59,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 66,
+  "value": "400",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 66,
+  "value": "1,600",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 66,
+  "value": "1,598",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 66,
+  "value": "5,325",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.family.classification.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.m1.family.classification.mae"
+  ]
+ },
+ {
+  "line": 67,
+  "value": "400",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 67,
+  "value": "1,600",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 67,
+  "value": "1,598",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 67,
+  "value": "1,791",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 68,
+  "value": "200",
+  "n_sources": 59,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 68,
+  "value": "800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.1.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 68,
+  "value": "800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.1.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 68,
+  "value": "191",
+  "n_sources": 60,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 70,
+  "value": "3,000",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.descriptive_other_families.ideation|qwen2.5-coder:14b.runs",
+   "analysis_route_v1/results_route_v1.json:.descriptive_other_families.ideation|qwen2.5-coder:7b.runs"
+  ]
+ },
+ {
+  "line": 70,
+  "value": "12,000",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 70,
+  "value": "11,996",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 70,
+  "value": "598.5",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.8.fifo.critical_mean"
+  ]
+ },
+ {
+  "line": 73,
+  "value": "10,196",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.forecast.batch_p99",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.gpus_8.forecast.batch_p99"
+  ]
+ },
+ {
+  "line": 77,
+  "value": "14",
+  "n_sources": 291,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 77,
+  "value": "16,384",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 77,
+  "value": "1,024",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 77,
+  "value": "440",
+  "n_sources": 24,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.critical_p95"
+  ]
+ },
+ {
+  "line": 77,
+  "value": "441",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.critical_p95"
+  ]
+ },
+ {
+  "line": 84,
+  "value": "868",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 94,
+  "value": "8,400",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 94,
+  "value": "8,396",
+  "n_sources": 18,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.overall.n",
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.overall.n"
+  ]
+ },
+ {
+  "line": 95,
+  "value": "1,800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 95,
+  "value": "1,800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 96,
+  "value": "1,800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 96,
+  "value": "1,800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 98,
+  "value": "12,000",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 98,
+  "value": "11,996",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 103,
+  "value": "4,198",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.batch_p95",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.9.forecast.batch_p95"
+  ]
+ },
+ {
+  "line": 108,
+  "value": "0.9",
+  "n_sources": 362,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 108,
+  "value": "400",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 108,
+  "value": "0.05",
+  "n_sources": 34,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 108,
+  "value": "31",
+  "n_sources": 402,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.cap_cov"
+  ]
+ },
+ {
+  "line": 108,
+  "value": "20",
+  "n_sources": 325,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 111,
+  "value": "0.9",
+  "n_sources": 362,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 111,
+  "value": "2,100",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.batch_p95",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.4.forecast_aged.batch_mean"
+  ]
+ },
+ {
+  "line": 111,
+  "value": "1.656",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.conformal.factor",
+   "analysis_tail_v1/results_eval.json:.conformal.factor"
+  ]
+ },
+ {
+  "line": 111,
+  "value": "90",
+  "n_sources": 772,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 114,
+  "value": "1,800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 114,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 114,
+  "value": "90",
+  "n_sources": 772,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 114,
+  "value": "95",
+  "n_sources": 739,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "10,196",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.forecast.batch_p99",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.gpus_8.forecast.batch_p99"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "598.5",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.8.fifo.critical_mean"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "132",
+  "n_sources": 532,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "-50,239",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 120,
+  "value": "1,814",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "9,090",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.family.classification.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.m2.family.classification.mae"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "1,106",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 120,
+  "value": "21.2",
+  "n_sources": 25,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.math.always_7b.pass_rate",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.math.oracle.share_7b"
+  ]
+ },
+ {
+  "line": 130,
+  "value": "634",
+  "n_sources": 33,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 130,
+  "value": "480",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 130,
+  "value": "399",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.all_mean"
+  ]
+ },
+ {
+  "line": 130,
+  "value": "571",
+  "n_sources": 27,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 130,
+  "value": "46",
+  "n_sources": 750,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "471.7",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.forecast.all_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.gpus_8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "395.6",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.full.mae",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mae"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "-1,609",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout_mae_diff_abs_minus_sq.ci[1]",
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.tail.bias"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "-1,218",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.tail_bias",
+   "analysis_text_v2/results_v2_cv.json:.all.F2.m1_tail.bias"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "2,774",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_p95",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.fifo.batch_p95"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "2,665",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.full.mean_budget",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mean_budget"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "1,107",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "734",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.mae_by_family.summarization",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "377.2",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae",
+   "analysis_text_v2/results_v2_heldout.json:.mae"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "303",
+  "n_sources": 28,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_ci[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "466",
+  "n_sources": 27,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_ci[1]",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "479.9",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.critical_p95",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.critical_p95"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "-1,136",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.tail_bias",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.family.summarization.bias"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "316",
+  "n_sources": 28,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_family.summarization",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "818",
+  "n_sources": 19,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_family.coding"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "970",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.n_features",
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_family.tabular"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "177",
+  "n_sources": 65,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_model.qwen2.5-coder:14b"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "14",
+  "n_sources": 291,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 132,
+  "value": "577",
+  "n_sources": 28,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_model.qwen2.5-coder:7b",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 143,
+  "value": "658.6",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.oracle.critical_p95",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.priority.all_mean"
+  ]
+ },
+ {
+  "line": 143,
+  "value": "2,061.6",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.overall.rmse",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.overall.rmse"
+  ]
+ },
+ {
+  "line": 143,
+  "value": "-132.9",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.overall.bias",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.overall.bias"
+  ]
+ },
+ {
+  "line": 143,
+  "value": "2,676.8",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.tail.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.tail.mae"
+  ]
+ },
+ {
+  "line": 143,
+  "value": "-2,676.5",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.tail.bias",
+   "analysis_tail_v1/results_eval.json:.cv_training.b0.tail.bias"
+  ]
+ },
+ {
+  "line": 144,
+  "value": "471.7",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.forecast.all_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.gpus_8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 144,
+  "value": "1,827.8",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.overall.rmse",
+   "analysis_tail_v1/results_eval.json:.cv_training.m1.overall.rmse"
+  ]
+ },
+ {
+  "line": 144,
+  "value": "-126.1",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.overall.bias",
+   "analysis_tail_v1/results_eval.json:.cv_training.m1.overall.bias"
+  ]
+ },
+ {
+  "line": 144,
+  "value": "2,066.0",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.tail.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.m1.tail.mae"
+  ]
+ },
+ {
+  "line": 144,
+  "value": "-1,608.6",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.tail.bias",
+   "analysis_tail_v1/results_eval.json:.cv_training.m1.tail.bias"
+  ]
+ },
+ {
+  "line": 145,
+  "value": "820.4",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.overall.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.m2.overall.mae"
+  ]
+ },
+ {
+  "line": 145,
+  "value": "2,170.7",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.overall.rmse",
+   "analysis_tail_v1/results_eval.json:.cv_training.m2.overall.rmse"
+  ]
+ },
+ {
+  "line": 145,
+  "value": "538.4",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.critical_p95"
+  ]
+ },
+ {
+  "line": 145,
+  "value": "2,150.2",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.tail.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.m2.tail.mae"
+  ]
+ },
+ {
+  "line": 145,
+  "value": "-116.7",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.tail.bias",
+   "analysis_tail_v1/results_eval.json:.cv_training.m2.tail.bias"
+  ]
+ },
+ {
+  "line": 146,
+  "value": "395.6",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.full.mae",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mae"
+  ]
+ },
+ {
+  "line": 146,
+  "value": "1,734.1",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.rmse",
+   "analysis_text_v2/results_v2_cv.json:.all.F2.m1.rmse"
+  ]
+ },
+ {
+  "line": 146,
+  "value": "-100.2",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].bias",
+   "analysis_featsel_v4/results_v4.json:.full.bias"
+  ]
+ },
+ {
+  "line": 146,
+  "value": "1,835.9",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.tail_mae",
+   "analysis_text_v2/results_v2_cv.json:.all.F2.m1_tail.mae"
+  ]
+ },
+ {
+  "line": 146,
+  "value": "-1,218.0",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.tail_bias",
+   "analysis_text_v2/results_v2_cv.json:.all.F2.m1_tail.bias"
+  ]
+ },
+ {
+  "line": 147,
+  "value": "349.2",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 147,
+  "value": "1,756.9",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.rmse"
+  ]
+ },
+ {
+  "line": 147,
+  "value": "-164.2",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.bias"
+  ]
+ },
+ {
+  "line": 147,
+  "value": "1,644.1",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.tail_mae"
+  ]
+ },
+ {
+  "line": 147,
+  "value": "-1,539.7",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.tail_bias"
+  ]
+ },
+ {
+  "line": 149,
+  "value": "634.2",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.overall.mae"
+  ]
+ },
+ {
+  "line": 149,
+  "value": "1,533.6",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.4.priority.all_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.critical_share_0.4.priority.all_mean"
+  ]
+ },
+ {
+  "line": 149,
+  "value": "-184.6",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.overall.bias"
+  ]
+ },
+ {
+  "line": 149,
+  "value": "2,693.8",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.tail.bias",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.tail.mae"
+  ]
+ },
+ {
+  "line": 149,
+  "value": "-2,693.8",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.tail.bias",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.tail.mae"
+  ]
+ },
+ {
+  "line": 150,
+  "value": "479.9",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.critical_p95",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.critical_p95"
+  ]
+ },
+ {
+  "line": 150,
+  "value": "1,303.1",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.batch_mean"
+  ]
+ },
+ {
+  "line": 150,
+  "value": "-131.1",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.overall.bias"
+  ]
+ },
+ {
+  "line": 150,
+  "value": "2,032.2",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.tail.mae"
+  ]
+ },
+ {
+  "line": 150,
+  "value": "-1,781.8",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.tail.bias"
+  ]
+ },
+ {
+  "line": 151,
+  "value": "816.5",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.family.coding.mae",
+   "analysis_tail_v1/results_eval.json:.cv_training.m1.family.coding.mae"
+  ]
+ },
+ {
+  "line": 151,
+  "value": "1,657.1",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.oracle.batch_p95",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.gpus_8.oracle.batch_p95"
+  ]
+ },
+ {
+  "line": 151,
+  "value": "596.3",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.8.fifo.critical_mean"
+  ]
+ },
+ {
+  "line": 151,
+  "value": "1,502.3",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.batch_p95",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.7.fifo.batch_p95"
+  ]
+ },
+ {
+  "line": 151,
+  "value": "-89.1",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m2.tail.bias"
+  ]
+ },
+ {
+  "line": 152,
+  "value": "377.2",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae",
+   "analysis_text_v2/results_v2_heldout.json:.mae"
+  ]
+ },
+ {
+  "line": 152,
+  "value": "1,231.3",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.rmse",
+   "analysis_text_v2/results_v2_heldout.json:.rmse"
+  ]
+ },
+ {
+  "line": 152,
+  "value": "-99.3",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.bias",
+   "analysis_text_v2/results_v2_heldout.json:.bias"
+  ]
+ },
+ {
+  "line": 152,
+  "value": "1,619.7",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.tail_mae",
+   "analysis_text_v2/results_v2_heldout.json:.tail_mae"
+  ]
+ },
+ {
+  "line": 152,
+  "value": "-1,136.3",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.tail_bias",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.family.summarization.bias"
+  ]
+ },
+ {
+  "line": 153,
+  "value": "341.7",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae"
+  ]
+ },
+ {
+  "line": 153,
+  "value": "1,233.9",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.rmse"
+  ]
+ },
+ {
+  "line": 153,
+  "value": "-158.0",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.bias"
+  ]
+ },
+ {
+  "line": 153,
+  "value": "1,494.3",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.tail_mae"
+  ]
+ },
+ {
+  "line": 153,
+  "value": "-1,417.6",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.tail_bias"
+  ]
+ },
+ {
+  "line": 156,
+  "value": "8,396",
+  "n_sources": 18,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.overall.n",
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.overall.n"
+  ]
+ },
+ {
+  "line": 156,
+  "value": "2,100",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.batch_p95",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.4.forecast_aged.batch_mean"
+  ]
+ },
+ {
+  "line": 156,
+  "value": "842",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.tail_n"
+  ]
+ },
+ {
+  "line": 156,
+  "value": "1,800",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 156,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 156,
+  "value": "180",
+  "n_sources": 68,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1.tail_n"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "395.6",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.full.mae",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mae"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "349.2",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "377.2",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae",
+   "analysis_text_v2/results_v2_heldout.json:.mae"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "341.7",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "271",
+  "n_sources": 40,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_ci[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "428",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.mae",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_ci[1]"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "-35",
+  "n_sources": 109,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_by_family.grounded_qa",
+   "analysis_loss_v3/results_v3.json:.heldout_mae_diff_abs_minus_sq.mean"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "-55",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout_mae_diff_abs_minus_sq.ci[0]",
+   "analysis_route_v1/results_route_v1.json:.delta"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "-16",
+  "n_sources": 156,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "14",
+  "n_sources": 291,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "177",
+  "n_sources": 65,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_model.qwen2.5-coder:14b"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "148",
+  "n_sources": 159,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.extraction",
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.grounded_qa"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "577",
+  "n_sources": 28,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_model.qwen2.5-coder:7b",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "535",
+  "n_sources": 24,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_by_model.qwen2.5-coder:7b",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "316",
+  "n_sources": 28,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae_by_family.summarization",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "146",
+  "n_sources": 198,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.classification",
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.extraction"
+  ]
+ },
+ {
+  "line": 161,
+  "value": "49.6",
+  "n_sources": 65,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "396",
+  "n_sources": 14,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].mae",
+   "analysis_featsel_v4/results_v4.json:.full.mae"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "642",
+  "n_sources": 33,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "439",
+  "n_sources": 18,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.mae",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "428",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.mae",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_ci[1]"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "405",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "402",
+  "n_sources": 12,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].mae",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.mae"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "11",
+  "n_sources": 284,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "417",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].mae",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 164,
+  "value": "5.5",
+  "n_sources": 27,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 175,
+  "value": "18",
+  "n_sources": 309,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 175,
+  "value": "395.6",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.full.mae",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mae"
+  ]
+ },
+ {
+  "line": 175,
+  "value": "1,836",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.forward[4].tail_mae"
+  ]
+ },
+ {
+  "line": 175,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 175,
+  "value": "2,665",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.full.mean_budget",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mean_budget"
+  ]
+ },
+ {
+  "line": 176,
+  "value": "17",
+  "n_sources": 308,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 176,
+  "value": "642.2",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.priority.critical_p95"
+  ]
+ },
+ {
+  "line": 176,
+  "value": "2,564",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.tail_mae",
+   "analysis_sched_v1/results_sched_v1.json:.pool.p95_seconds"
+  ]
+ },
+ {
+  "line": 176,
+  "value": "0.901",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.group_cov",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.group_cov"
+  ]
+ },
+ {
+  "line": 176,
+  "value": "4,003",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.mean_budget",
+   "analysis_loss_v3/results_v3.json:.cv.m1.mae_by_family.extraction"
+  ]
+ },
+ {
+  "line": 177,
+  "value": "10",
+  "n_sources": 277,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 177,
+  "value": "439.2",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 177,
+  "value": "2,003",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.tail_mae",
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae"
+  ]
+ },
+ {
+  "line": 177,
+  "value": "0.904",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.group_cov",
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.cap_cov"
+  ]
+ },
+ {
+  "line": 177,
+  "value": "2,749",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_p95"
+  ]
+ },
+ {
+  "line": 178,
+  "value": "16",
+  "n_sources": 317,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 178,
+  "value": "427.7",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.mae"
+  ]
+ },
+ {
+  "line": 178,
+  "value": "1,880",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.tail_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.batch_p95"
+  ]
+ },
+ {
+  "line": 178,
+  "value": "0.901",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.group_cov",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.group_cov"
+  ]
+ },
+ {
+  "line": 178,
+  "value": "2,875",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.mean_budget",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.seconds"
+  ]
+ },
+ {
+  "line": 179,
+  "value": "13",
+  "n_sources": 298,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 179,
+  "value": "404.9",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.mae",
+   "audit_development_studies/development_studies.json:.assessment40.family.tabular"
+  ]
+ },
+ {
+  "line": 179,
+  "value": "1,858",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.tail_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_p95"
+  ]
+ },
+ {
+  "line": 179,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 179,
+  "value": "2,721",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.fifo.batch_p95"
+  ]
+ },
+ {
+  "line": 180,
+  "value": "16",
+  "n_sources": 317,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 180,
+  "value": "402.4",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].mae",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.mae"
+  ]
+ },
+ {
+  "line": 180,
+  "value": "1,862",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].tail_mae",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.tail_mae"
+  ]
+ },
+ {
+  "line": 180,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 180,
+  "value": "2,697",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].mean_budget",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.mean_budget"
+  ]
+ },
+ {
+  "line": 182,
+  "value": "679.6",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].mae"
+  ]
+ },
+ {
+  "line": 182,
+  "value": "2,607",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].tail_mae",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_u2.family.math.mean_shortfall"
+  ]
+ },
+ {
+  "line": 182,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 182,
+  "value": "4,383",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].mean_budget"
+  ]
+ },
+ {
+  "line": 183,
+  "value": "490.3",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].mae"
+  ]
+ },
+ {
+  "line": 183,
+  "value": "2,008",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].tail_mae",
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae"
+  ]
+ },
+ {
+  "line": 183,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 183,
+  "value": "3,075",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.seconds"
+  ]
+ },
+ {
+  "line": 184,
+  "value": "11",
+  "n_sources": 284,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 184,
+  "value": "417.4",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].mae",
+   "analysis_route_v1/results_route_v1_firstrun.json:.heldout_by_family.coding.router.gpu_seconds"
+  ]
+ },
+ {
+  "line": 184,
+  "value": "1,905",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].tail_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.batch_p95"
+  ]
+ },
+ {
+  "line": 184,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 184,
+  "value": "2,689",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.fifo.critical_p95"
+  ]
+ },
+ {
+  "line": 190,
+  "value": "94.2",
+  "n_sources": 254,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 192,
+  "value": "94.2",
+  "n_sources": 254,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 195,
+  "value": "479",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.p0_mae",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 195,
+  "value": "346",
+  "n_sources": 27,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.p1_mae",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_14b.gpu_seconds"
+  ]
+ },
+ {
+  "line": 195,
+  "value": "253",
+  "n_sources": 40,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.p1_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 195,
+  "value": "1,517",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.p0_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.batch_p95"
+  ]
+ },
+ {
+  "line": 195,
+  "value": "90",
+  "n_sources": 772,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 200,
+  "value": "900",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_by_family.tabular"
+  ]
+ },
+ {
+  "line": 200,
+  "value": "92.2",
+  "n_sources": 272,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 202,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 202,
+  "value": "0.70",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_7b.pass_rate"
+  ]
+ },
+ {
+  "line": 202,
+  "value": "0.90",
+  "n_sources": 59,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 202,
+  "value": "20",
+  "n_sources": 325,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "947",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.pool.mean_seconds"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "855",
+  "n_sources": 14,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "25",
+  "n_sources": 337,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "15",
+  "n_sources": 311,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "440.2",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.batch_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.8.oracle.batch_mean"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "506.6",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 206,
+  "value": "-13",
+  "n_sources": 147,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.excl_7b_math.2.cap_cov"
+  ]
+ },
+ {
+  "line": 208,
+  "value": "25",
+  "n_sources": 337,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 208,
+  "value": "78",
+  "n_sources": 779,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 210,
+  "value": "8155",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_m2.tail_by_termination.completed.mean_shortfall"
+  ]
+ },
+ {
+  "line": 210,
+  "value": "189",
+  "n_sources": 57,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 210,
+  "value": "439",
+  "n_sources": 18,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.mae",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 210,
+  "value": "22,512",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 210,
+  "value": "38,386",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 210,
+  "value": "1,142",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.batch_p95"
+  ]
+ },
+ {
+  "line": 210,
+  "value": "118",
+  "n_sources": 618,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 210,
+  "value": "1,024",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 212,
+  "value": "900",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_by_family.tabular"
+  ]
+ },
+ {
+  "line": 212,
+  "value": "20",
+  "n_sources": 325,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 214,
+  "value": "13.7",
+  "n_sources": 54,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.router.share_7b"
+  ]
+ },
+ {
+  "line": 214,
+  "value": "3.9",
+  "n_sources": 48,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 214,
+  "value": "-3.13",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 225,
+  "value": "6,742",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.n"
+  ]
+ },
+ {
+  "line": 225,
+  "value": "1,693",
+  "n_sources": 12,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.groups"
+  ]
+ },
+ {
+  "line": 225,
+  "value": "479",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.p0_mae",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 225,
+  "value": "346",
+  "n_sources": 27,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.p1_mae",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_14b.gpu_seconds"
+  ]
+ },
+ {
+  "line": 225,
+  "value": "0.900",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov"
+  ]
+ },
+ {
+  "line": 225,
+  "value": "0.977",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.classification",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.cov_by_family.classification"
+  ]
+ },
+ {
+  "line": 226,
+  "value": "2,376",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.2.n",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.4.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 226,
+  "value": "773",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.2.groups"
+  ]
+ },
+ {
+  "line": 226,
+  "value": "1,043",
+  "n_sources": 10,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.2.p0_mae"
+  ]
+ },
+ {
+  "line": 226,
+  "value": "411",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.2.p1_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 226,
+  "value": "0.899",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.2.budget_group_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 226,
+  "value": "0.966",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.2.cap_auc"
+  ]
+ },
+ {
+  "line": 227,
+  "value": "928",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.n"
+  ]
+ },
+ {
+  "line": 227,
+  "value": "452",
+  "n_sources": 23,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.groups",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 227,
+  "value": "1,765",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].n_features",
+   "analysis_featsel_v4/results_v4.json:.full.n_features"
+  ]
+ },
+ {
+  "line": 227,
+  "value": "463",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.p1_mae",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 227,
+  "value": "0.903",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.budget_group_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 227,
+  "value": "0.925",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.cap_auc",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 228,
+  "value": "916",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.n"
+  ]
+ },
+ {
+  "line": 228,
+  "value": "449",
+  "n_sources": 16,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.groups",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 228,
+  "value": "1,517",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.p0_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.batch_p95"
+  ]
+ },
+ {
+  "line": 228,
+  "value": "253",
+  "n_sources": 40,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.p1_mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 228,
+  "value": "0.893",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.budget_group_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 228,
+  "value": "0.883",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.cov_by_family.coding",
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.cap_auc"
+  ]
+ },
+ {
+  "line": 229,
+  "value": "912",
+  "n_sources": 20,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.1.cap_n"
+  ]
+ },
+ {
+  "line": 229,
+  "value": "448",
+  "n_sources": 16,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.5.groups",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]"
+  ]
+ },
+ {
+  "line": 229,
+  "value": "1,119",
+  "n_sources": 10,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_prefix_v3/results_v3_cv.json:.all.5.p0_mae"
+  ]
+ },
+ {
+  "line": 229,
+  "value": "104",
+  "n_sources": 680,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 229,
+  "value": "0.902",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.group_cov",
+   "analysis_prefix_v3/results_v3_cv.json:.all.5.budget_group_cov"
+  ]
+ },
+ {
+  "line": 235,
+  "value": "90",
+  "n_sources": 772,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 238,
+  "value": "3.5",
+  "n_sources": 49,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 243,
+  "value": "0.942",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_u1.overall.run_cov"
+  ]
+ },
+ {
+  "line": 243,
+  "value": "0.898",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.group_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 243,
+  "value": "2,860",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.seconds",
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.ideation.medae"
+  ]
+ },
+ {
+  "line": 243,
+  "value": "108.8",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_u1.overall.mean_shortfall",
+   "prototype/artifacts/model_card.json:.shipped_budget.family_factor.extraction"
+  ]
+ },
+ {
+  "line": 243,
+  "value": "0.867",
+  "n_sources": 12,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.tail_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 244,
+  "value": "0.922",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_u2.overall.run_cov"
+  ]
+ },
+ {
+  "line": 244,
+  "value": "0.882",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.group_cov_ci[0]",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 244,
+  "value": "2,803",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_p95",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.fifo.batch_p95"
+  ]
+ },
+ {
+  "line": 244,
+  "value": "84.8",
+  "n_sources": 215,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cap_cov",
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.coding"
+  ]
+ },
+ {
+  "line": 244,
+  "value": "0.744",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_u2.tail.run_cov"
+  ]
+ },
+ {
+  "line": 245,
+  "value": "0.9",
+  "n_sources": 362,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 245,
+  "value": "0.861",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.cov_by_family.ideation",
+   "analysis_prefix_v3/results_v3_cv.json:.excl_7b_math.4.p1_under"
+  ]
+ },
+ {
+  "line": 245,
+  "value": "0.791",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_m2.overall.group_cov"
+  ]
+ },
+ {
+  "line": 245,
+  "value": "2,455",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.4.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.critical_share_0.4.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 245,
+  "value": "110.1",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_m2.overall.mean_shortfall",
+   "prototype/artifacts/model_card.json:.shipped_budget.family_factor.extraction"
+  ]
+ },
+ {
+  "line": 245,
+  "value": "0.567",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.vs_always_14b.cost_router.pass_diff",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_m2.tail.run_cov"
+  ]
+ },
+ {
+  "line": 246,
+  "value": "0.946",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[4].run_cov",
+   "analysis_featsel_v4/results_v4.json:.full.run_cov"
+  ]
+ },
+ {
+  "line": 246,
+  "value": "0.902",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.group_cov",
+   "analysis_prefix_v3/results_v3_cv.json:.all.5.budget_group_cov"
+  ]
+ },
+ {
+  "line": 246,
+  "value": "2,756",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_p95"
+  ]
+ },
+ {
+  "line": 246,
+  "value": "0.867",
+  "n_sources": 12,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.tail_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 247,
+  "value": "0.944",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.TASK.run_cov",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.run_cov"
+  ]
+ },
+ {
+  "line": 247,
+  "value": "0.898",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.group_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 247,
+  "value": "2,730",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_p95"
+  ]
+ },
+ {
+  "line": 247,
+  "value": "0.856",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.tail_cov",
+   "analysis_route_v1/results_route_v1.json:.vs_always_14b.cost_router.token_change"
+  ]
+ },
+ {
+  "line": 255,
+  "value": "90",
+  "n_sources": 772,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 267,
+  "value": "40",
+  "n_sources": 610,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[2].group_cov"
+  ]
+ },
+ {
+  "line": 267,
+  "value": "50,172",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.mae_by_model.qwen2.5-coder:7b",
+   "audit_development_studies/development_studies.json:.assessment40.largest_run.actual"
+  ]
+ },
+ {
+  "line": 267,
+  "value": "8,219",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_m2.tail_by_termination.completed.mean_shortfall",
+   "audit_development_studies/development_studies.json:.assessment40.largest_run.predicted"
+  ]
+ },
+ {
+  "line": 267,
+  "value": "687",
+  "n_sources": 23,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.critical_p95",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast_aged.critical_p95"
+  ]
+ },
+ {
+  "line": 267,
+  "value": "165",
+  "n_sources": 70,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 267,
+  "value": "97.5",
+  "n_sources": 223,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[1].run_cov"
+  ]
+ },
+ {
+  "line": 273,
+  "value": "3.5",
+  "n_sources": 49,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "40",
+  "n_sources": 610,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[2].group_cov"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "40",
+  "n_sources": 610,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[2].group_cov"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "160",
+  "n_sources": 61,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "687.4",
+  "n_sources": 1,
+  "example_sources": [
+   "audit_development_studies/development_studies.json:.assessment40.mae"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "-482.1",
+  "n_sources": 1,
+  "example_sources": [
+   "audit_development_studies/development_studies.json:.assessment40.bias"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "0.975",
+  "n_sources": 9,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.cov_by_family.classification",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.cov_by_family.classification"
+  ]
+ },
+ {
+  "line": 278,
+  "value": "0.950",
+  "n_sources": 12,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.run_cov",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "51",
+  "n_sources": 851,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "51",
+  "n_sources": 851,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "102",
+  "n_sources": 686,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "141.9",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.priority.critical_mean",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.8.priority.critical_mean"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "-56.9",
+  "n_sources": 1,
+  "example_sources": [
+   "audit_development_studies/development_studies.json:.provisional51.bias"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "0.980",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.max_load.critical_p95<=10s.forecast",
+   "analysis_sched_v1/results_sched_v1.json:.max_load.critical_p95<=10s.forecast_aged"
+  ]
+ },
+ {
+  "line": 279,
+  "value": "0.961",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.budget_u1.termination.completed.run_cov",
+   "audit_development_studies/development_studies.json:.provisional51.budget_group_cov"
+  ]
+ },
+ {
+  "line": 285,
+  "value": "32",
+  "n_sources": 407,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cap_cov",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 285,
+  "value": "-434",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 285,
+  "value": "95",
+  "n_sources": 739,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 288,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 288,
+  "value": "440",
+  "n_sources": 24,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.critical_p95"
+  ]
+ },
+ {
+  "line": 288,
+  "value": "359",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.all_mean"
+  ]
+ },
+ {
+  "line": 288,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 288,
+  "value": "1.6",
+  "n_sources": 51,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.factor",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.factor"
+  ]
+ },
+ {
+  "line": 290,
+  "value": "786,544",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 290,
+  "value": "1,043,505",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 290,
+  "value": "-25",
+  "n_sources": 123,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.cv_training.router.share_7b"
+  ]
+ },
+ {
+  "line": 293,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 296,
+  "value": "3.5",
+  "n_sources": 49,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 302,
+  "value": "60",
+  "n_sources": 861,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 302,
+  "value": "323",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 302,
+  "value": "658",
+  "n_sources": 32,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 303,
+  "value": "30",
+  "n_sources": 398,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 303,
+  "value": "3,061",
+  "n_sources": 6,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.seconds",
+   "analysis_tail_v1/results_cv.json:.cv_training.u3_quantile_budget.family.coding.mean_budget"
+  ]
+ },
+ {
+  "line": 303,
+  "value": "3,229",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.batch_p99",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.7.fifo.batch_p99"
+  ]
+ },
+ {
+  "line": 303,
+  "value": "20",
+  "n_sources": 325,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 304,
+  "value": "60",
+  "n_sources": 861,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 304,
+  "value": "539",
+  "n_sources": 24,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 304,
+  "value": "566",
+  "n_sources": 18,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.critical_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.forecast.batch_mean"
+  ]
+ },
+ {
+  "line": 305,
+  "value": "75",
+  "n_sources": 789,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 305,
+  "value": "522",
+  "n_sources": 25,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 305,
+  "value": "554",
+  "n_sources": 18,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.mae_by_family.summarization",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[0]"
+  ]
+ },
+ {
+  "line": 306,
+  "value": "30",
+  "n_sources": 398,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 306,
+  "value": "953",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.LEN.n_features",
+   "analysis_sched_v1/results_sched_v1.json:.pool.mean_seconds"
+  ]
+ },
+ {
+  "line": 306,
+  "value": "228",
+  "n_sources": 49,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.excl_7b_math.3.n",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.all_mean"
+  ]
+ },
+ {
+  "line": 307,
+  "value": "75",
+  "n_sources": 789,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 307,
+  "value": "4,796",
+  "n_sources": 7,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.mae_by_family.classification",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast_aged.batch_p99"
+  ]
+ },
+ {
+  "line": 307,
+  "value": "1,574",
+  "n_sources": 27,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 307,
+  "value": "75",
+  "n_sources": 789,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 307,
+  "value": "33",
+  "n_sources": 411,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cap_cov",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 308,
+  "value": "60",
+  "n_sources": 861,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 308,
+  "value": "5,262",
+  "n_sources": 2,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.3.mean_budget",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.family.grounded_qa.medae"
+  ]
+ },
+ {
+  "line": 308,
+  "value": "5,276",
+  "n_sources": 1,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.m1.family.grounded_qa.medae"
+  ]
+ },
+ {
+  "line": 309,
+  "value": "60",
+  "n_sources": 861,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 309,
+  "value": "2,614",
+  "n_sources": 4,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.excl_7b_math.1.mean_budget",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.fifo.critical_p95"
+  ]
+ },
+ {
+  "line": 309,
+  "value": "2,222",
+  "n_sources": 3,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.u3_quantile_budget.termination.completed.mean_shortfall",
+   "analysis_tail_v1/results_eval.json:.cv_training.u3_quantile_budget.termination.completed.mean_shortfall"
+  ]
+ },
+ {
+  "line": 309,
+  "value": "13",
+  "n_sources": 298,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.STRUCT.n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 311,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 311,
+  "value": "1,043,505",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 311,
+  "value": "786,544",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 311,
+  "value": "95",
+  "n_sources": 739,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 311,
+  "value": "75",
+  "n_sources": 789,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 318,
+  "value": "1.5",
+  "n_sources": 48,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 322,
+  "value": "11",
+  "n_sources": 284,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under"
+  ]
+ },
+ {
+  "line": 324,
+  "value": "77",
+  "n_sources": 777,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 326,
+  "value": "22,512",
+  "n_sources": 0,
+  "example_sources": []
+ },
+ {
+  "line": 326,
+  "value": "1,142",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[2].n_features",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.oracle.batch_p95"
+  ]
+ },
+ {
+  "line": 328,
+  "value": "25",
+  "n_sources": 337,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 328,
+  "value": "12",
+  "n_sources": 293,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 355,
+  "value": "0.92",
+  "n_sources": 26,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.cov_by_family.math",
+   "analysis_loss_v3/results_v3.json:.heldout.m1.cov_by_family.coding"
+  ]
+ },
+ {
+  "line": 355,
+  "value": "0.62",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_prefix_v3/results_v3_cv.json:.all.4.p1_under",
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b"
+  ]
+ },
+ {
+  "line": 357,
+  "value": "2026",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.family.classification.bias"
+  ]
+ },
+ {
+  "line": 364,
+  "value": "0.06",
+  "n_sources": 31,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 364,
+  "value": "0.17",
+  "n_sources": 36,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 364,
+  "value": "0.66",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:14b[1]"
+  ]
+ },
+ {
+  "line": 370,
+  "value": "2026",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.family.classification.bias"
+  ]
+ },
+ {
+  "line": 371,
+  "value": "2026",
+  "n_sources": 8,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_cv.json:.cv_training.m2.family.classification.bias"
+  ]
+ },
+ {
+  "line": 371,
+  "value": "14",
+  "n_sources": 291,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 371,
+  "value": "48",
+  "n_sources": 800,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 372,
+  "value": "2027",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.termination.request_limit.mae"
+  ]
+ },
+ {
+  "line": 372,
+  "value": "4,200",
+  "n_sources": 12,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.9.forecast.batch_p95",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.by_load.0.9.forecast.batch_p95"
+  ]
+ },
+ {
+  "line": 372,
+  "value": "11.5",
+  "n_sources": 50,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.router.share_7b"
+  ]
+ },
+ {
+  "line": 373,
+  "value": "2027",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.termination.request_limit.mae"
+  ]
+ },
+ {
+  "line": 373,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 374,
+  "value": "2027",
+  "n_sources": 11,
+  "example_sources": [
+   "analysis_tail_v1/results_cv.json:.cv_training.b0.family.classification.medae",
+   "analysis_tail_v1/results_cv.json:.cv_training.m1.termination.request_limit.mae"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "11,996",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "12,000",
+  "n_sources": 13,
+  "example_sources": [
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.coding.n",
+   "analysis_tail_v1/results_eval.json:.eval_calibration_partition.b0.family.ideation.n"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "256",
+  "n_sources": 40,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "10,196",
+  "n_sources": 5,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.gpus_8.forecast.batch_p99",
+   "analysis_sched_v1/results_sched_v1_firstrun.json:.sensitivity.gpus_8.forecast.batch_p99"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "900",
+  "n_sources": 21,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features",
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae_by_family.tabular"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "359",
+  "n_sources": 17,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.all_mean"
+  ]
+ },
+ {
+  "line": 381,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 387,
+  "value": "0.70",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout_by_family.coding.always_7b.pass_rate"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "16",
+  "n_sources": 317,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[3].n_features",
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.SIZE.n_features"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "101",
+  "n_sources": 692,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "26",
+  "n_sources": 340,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "14",
+  "n_sources": 291,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.cv.m1.share_under",
+   "analysis_loss_v3/results_v3.json:.cv.m1abs.share_under"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "394",
+  "n_sources": 10,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.oracle.all_mean"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "450",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.time_fit.qwen2.5-coder:7b[0]",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.forecast.critical_p95"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "850",
+  "n_sources": 19,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "850",
+  "n_sources": 19,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].n_features",
+   "analysis_featsel_v4/results_v4.json:.forward[1].n_features"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "1,700",
+  "n_sources": 10,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.leave_one_out.MODEL.n_features",
+   "analysis_sched_v1/results_sched_v1.json:.sensitivity.critical_share_0.1.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 391,
+  "value": "3.5",
+  "n_sources": 49,
+  "example_sources": [
+   "analysis_route_v1/results_route_v1.json:.cv_training.cost_router.share_7b",
+   "analysis_route_v1/results_route_v1.json:.heldout.always_14b.share_7b"
+  ]
+ },
+ {
+  "line": 405,
+  "value": "377",
+  "n_sources": 15,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.priority.batch_mean"
+  ]
+ },
+ {
+  "line": 405,
+  "value": "634",
+  "n_sources": 33,
+  "example_sources": [
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.all_mean",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.8.fifo.batch_mean"
+  ]
+ },
+ {
+  "line": 405,
+  "value": "342",
+  "n_sources": 29,
+  "example_sources": [
+   "analysis_loss_v3/results_v3.json:.heldout.m1abs.mae",
+   "analysis_sched_v1/results_sched_v1.json:.by_load.0.7.fifo.all_mean"
+  ]
+ },
+ {
+  "line": 405,
+  "value": "90",
+  "n_sources": 772,
+  "example_sources": [
+   "analysis_featsel_v4/results_v4.json:.forward[0].group_cov",
+   "analysis_featsel_v4/results_v4.json:.forward[0].run_cov"
+  ]
+ }
+]

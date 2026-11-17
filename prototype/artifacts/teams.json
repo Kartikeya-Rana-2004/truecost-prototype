@@ -1,0 +1,42 @@
+{
+ "_note": "Demo team keys for the X-TrueCost-Key header. Local labels, not secrets. Quotas are tokens per calendar month (UTC).",
+ "teams": {
+  "research": {
+   "monthly_token_quota": 250000
+  },
+  "support": {
+   "monthly_token_quota": 60000
+  },
+  "platform": {},
+  "interns": {
+   "monthly_token_quota": 5000
+  }
+ },
+ "keys": {
+  "tc-demo-research-notebook": {
+   "team": "research",
+   "app": "notebook",
+   "priority": "batch"
+  },
+  "tc-demo-research-evals": {
+   "team": "research",
+   "app": "evals",
+   "priority": "batch"
+  },
+  "tc-demo-support-chat": {
+   "team": "support",
+   "app": "chat-assist",
+   "priority": "critical"
+  },
+  "tc-demo-platform-ci": {
+   "team": "platform",
+   "app": "ci-bot",
+   "priority": "critical"
+  },
+  "tc-demo-interns-sandbox": {
+   "team": "interns",
+   "app": "sandbox",
+   "priority": "batch"
+  }
+ }
+}

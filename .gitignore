@@ -1,0 +1,22 @@
+# Private: every run typed into the app, including task text. Never commit.
+runs.sqlite
+runs.sqlite-*
+loop_ledger*.jsonl
+local_correction*.json
+# Environments, builds, caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+# Versions retrained locally by the app (the shipped one is committed)
+prototype/artifacts/versions/*
+!prototype/artifacts/versions/v20261111-143706-medianloss/
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/compile.log
+.DS_Store

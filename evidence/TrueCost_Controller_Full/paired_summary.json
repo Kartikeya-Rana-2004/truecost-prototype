@@ -1,0 +1,49 @@
+{
+  "counts": {
+    "complete": 64,
+    "complete_pairs": 32,
+    "failed": 0,
+    "groups_with_complete_pairs": 8,
+    "incomplete_pairs": 0,
+    "pending": 0,
+    "planned_pairs": 32,
+    "planned_runs": 64
+  },
+  "exploratory_group_bootstrap_95_percent": [
+    -1164.125,
+    439.0
+  ],
+  "group_mean_token_changes": {
+    "122c3f24a75dcb7e64427c2dc8b222c4d76fc09a2c2350524220248d2f4ab896": -661.5,
+    "1879ef371248c23403a8a9bd75d9708cd14d4ca0e94171c303270aef020392f0": 22.5,
+    "4ac6a337b334d6428fabd8099f14b8e70b2734b0190f10c53c5d70af6143eadf": 1953.0,
+    "71923e00dcbd8a9de60dd0b42d13be7d74a53887d8757895ce17542b65dc5658": -1753.0,
+    "859a8a3eb694d2351a281248954a564979bf22236c6a15f1f47ae91fbdddf7c1": -1376.0,
+    "ada4370a18f870eb4d08281ad8304f56c36deb946b6f2fb66bd028492603eb7a": 22.5,
+    "b62f34de8870fd33809f46b759ffe0a7016e096b44b04b25621026e7b05a0a86": 5.5,
+    "b93ec3b4f8da96f0a60f9175914f1afd9e962c00877d883c37094deedbc88eb7": -1684.5
+  },
+  "quality_counts_completed_runs": {
+    "calculator-field-compat-v1": {
+      "false": 24,
+      "true": 4
+    },
+    "original-v1": {
+      "false": 24,
+      "true": 4
+    }
+  },
+  "scope": "targeted development; descriptive, not final validation",
+  "termination_counts_completed_runs": {
+    "calculator-field-compat-v1": {
+      "completed": 24,
+      "request_limit": 8
+    },
+    "original-v1": {
+      "completed": 18,
+      "request_limit": 14
+    }
+  },
+  "token_change_compatible_minus_original_group_mean": -433.9375,
+  "warning": "Complete-pair estimates can be biased by missing or failed runs. Quality counts exclude missing or non-binary diagnostics. Upstream evidence audit is required."
+}

@@ -1,0 +1,443 @@
+% TrueCost -- full paper rebuilt from verified artifacts (2026-11-08); loss-choice results added 2026-11-12 (analysis_loss_v3).
+% Every number traces to Capstone_Files/{evidence*,analysis_*,audit_development_studies}.
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{TrueCost: Pre-Execution Feature Selection, Forecasting and Calibrated Budgets for Token Usage in Bounded LLM Agent Workflows}
+
+\author{\IEEEauthorblockN{Prabhat Mattaparthi, Kartikeya Hitesh Rana, Rohan Samuel Sampath,\\
+Pururaj Singh and Bala Pavan Kumar Sri Abhilash Katigiri}
+\IEEEauthorblockA{Group 1, DS 440 Capstone\\
+Applied Data Science, The Pennsylvania State University}}
+
+\maketitle
+
+\begin{abstract}
+LLM-agent workflows can consume many more tokens than their initial prompt because a controller may issue several model requests and re-send accumulated context. TrueCost asks whether cumulative token usage can be forecast before a bounded agent workflow starts, and whether a calibrated upper budget can provide useful coverage. On Penn State's ROAR cluster, we ran a purposively selected campaign of 3{,}000 task groups across eight task families with two quantized Qwen2.5-Coder models (7B and 14B). The campaign planned 12{,}000 attempts, and 11{,}996 produced complete token telemetry. At temperature zero the two seeds produced identical token totals in every visible task--model pair, so seeds are not independent replicates. A gradient-boosted model on a log target, using only pre-execution metadata and task-text descriptors, reached a mean absolute error of 377 tokens on 450 held-out task groups, versus 634 for a per-family median baseline. Fitting the same model with an absolute-error loss, which targets the conditional median, lowered held-out error to 342 tokens (paired difference $-35$, 95\% CI $[-55, -16]$), at the cost of a larger underestimate of the highest-usage decile (about 1{,}420 tokens on average, against 1{,}140). A split-conformal multiplicative budget covered 94.6\% of held-out runs and 90.2\% of groups against a 90\% group target. Coverage was lower for runs that hit the request cap (79\%), most of which came from a tool-schema mismatch. Forecasts updated after each observed request sharply reduced remaining-token error. In two smaller prospective development cohorts, budgets recorded before execution covered 97.5\% and 98.0\% of runs. We release the forecaster as an installable local application that issues the forecast before a run starts. The application updates the forecast during the run and can optionally stop a run once its updated estimate passes the budget (in a replay, one runaway run fell from 22{,}512 to 1{,}142 tokens). It also includes a gated local correction layer, which passed its check on 25 local runs (leave-one-task-out MAE 440 against 507) but is left off by default. On a repaired controller, the 7B model used 25\% fewer tokens on the 450 calibration tasks (786{,}544 against 1{,}043{,}505), but it still looped on other families. Results describe these workloads and this controller only, and tokens are reported as usage, not money or energy.
+\end{abstract}
+
+% ------------------------------------------------------------------
+\section{Introduction}
+Language-model agents differ from single model calls because they interact with an environment over several steps. A software or analysis agent may read context, call a tool, revise its plan and resend the growing conversation until a stopping rule fires~\cite{yang2024sweagent,jimenez2024swebench}. Each step reprocesses earlier context, so the cumulative tokens an attempt consumes can far exceed the size of its initial prompt. A short task can become expensive if the agent loops.
+
+Observability platforms such as Langfuse record token usage and cost while or after a workflow runs~\cite{langfuse2026}. TrueCost addresses an earlier decision point: what can be estimated \emph{before} an attempt starts, from information that is actually available then? A useful pre-execution estimate has two parts: a point forecast for planning, and an upper budget whose coverage has been checked empirically. Because point forecasts of skewed usage underestimate expensive runs, the budget, not the point estimate, is what a planner should treat as a ceiling.
+
+The project began as a causal cost-attribution study. A data audit showed that the inherited trajectory tables lacked a trustworthy token target. Course feedback then redirected the work toward feature selection for pre-execution prediction. We therefore built our own measured dataset: a 12{,}000-attempt campaign on Penn State's ROAR cluster with a bounded six-request controller, two local Qwen2.5-Coder models and eight task families.
+
+This paper asks four questions. (RQ1) How accurately can pre-execution features forecast cumulative token use on held-out task groups? (RQ2) Which feature groups carry that signal, and does a compact subset retain it? (RQ3) Can a calibrated upper budget reach its target coverage, and where does coverage fail? (RQ4) How much does observing the first requests of an attempt improve the forecast of remaining usage?
+
+Our contributions are:
+\begin{itemize}
+\item an audited campaign of 11{,}996 complete token measurements, with request-level ledgers that reconcile exactly with the analysis export;
+\item a leakage-controlled, group-held-out evaluation of point forecasts and split-conformal budgets, reporting tail and per-segment coverage alongside overall results;
+\item a grouped feature-selection analysis showing that model identity and task-text length carry most of the signal;
+\item staged remaining-token forecasts that sharply cut error after one observed request; and
+\item a diagnosis of a controller tool-schema artifact that produced most request-cap runs, a caution for any agent cost dataset, and a same-hardware re-measurement of the repaired controller; and
+\item an installable prototype with a stop-at-budget guard, team quotas admitted on the calibrated budget, and a fail-closed retraining loop and local correction. We also report its data-management safeguards and a release plan.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Related Work}
+\textbf{Agents and benchmarks.} SWE-bench introduced repository-level software-engineering tasks drawn from real GitHub issues~\cite{jimenez2024swebench}, and SWE-agent showed that the agent--computer interface strongly shapes how an agent behaves~\cite{yang2024sweagent}. Our campaign uses simpler, bounded tasks from established benchmarks: HumanEval~\cite{chen2021humaneval}, MBPP~\cite{austin2021mbpp}, GSM8K~\cite{cobbe2021gsm8k}, Dolly~\cite{conover2023dolly}, GovReport~\cite{huang2021govreport} and TabFact~\cite{chen2020tabfact}. This keeps execution reproducible on local hardware. Our controller finding echoes SWE-agent's point that interface details shape agent behavior; here, a single tool-argument name changed usage.
+
+\textbf{Usage measurement and spending controls.} Tracing tools such as Langfuse and LangSmith record token usage and cost per trace and per project after calls are made~\cite{langfuse2026,langsmith2026}. Provider spend limits act on monthly organization or project totals~\cite{openai2026limits}. We use the same kind of server-reported counters as outcomes but study forecasting before execution, which complements monitoring rather than replacing it.
+
+\textbf{Length prediction and cost-aware serving.} Serving systems predict the output length of single requests to batch or schedule them~\cite{zheng2023rlp,fu2024ltr}. Model cascades and routers trade cost against quality by choosing which model answers~\cite{chen2023frugalgpt,ong2024routellm}. These methods act on one request or one model choice. TrueCost forecasts the total of a multi-request agent attempt, including re-sent context, and attaches a calibrated budget to it.
+
+\textbf{Feature selection and honest evaluation.} Feature selection serves accuracy, efficiency and interpretability~\cite{guyon2003selection}. Selection is part of model fitting, and repeated tuning against the same evaluation data biases performance estimates~\cite{cawley2010overfitting}. We therefore select features using only grouped cross-validation on the training partition, keep all runs of a task group in one fold, and evaluate on held-out groups only for analyses whose plans were fixed in advance.
+
+\textbf{Uncertainty.} Split conformal prediction gives distribution-free marginal coverage under exchangeability~\cite{lei2018conformal,angelopoulos2021conformal}. Mondrian (category-conditional) variants calibrate within strata~\cite{vovk2005algorithmic}. We use conformal calibration at the task-group level to build multiplicative token budgets, and we report how coverage varies across families, the tail and capped runs, since marginal guarantees do not extend to them.
+
+% ------------------------------------------------------------------
+\section{Methods}
+
+\subsection{Task collection and campaign design}
+Tasks came from pinned snapshots of HumanEval~\cite{chen2021humaneval}, MBPP~\cite{austin2021mbpp}, GSM8K~\cite{cobbe2021gsm8k}, Dolly~\cite{conover2023dolly}, GovReport~\cite{huang2021govreport} and TabFact~\cite{chen2020tabfact} and were grouped into eight families (Table~\ref{tab:design}). Selection was purposive and stratified by family quota, not a random sample of production workloads. Each of the 3{,}000 task groups was assigned to two model sizes and two seeds, for 12{,}000 planned attempts. Groups were assigned deterministically to training (70\%, 2{,}100 groups), calibration (15\%, 450) and confirmation (15\%, 450) partitions, and all configurations of a group stay in the same partition. The frozen research manifest has SHA-256 \texttt{ee380785\ldots}. The audited export files match their recorded hashes.
+
+\begin{table}[t]
+\caption{Campaign design and telemetry completeness by task family}
+\label{tab:design}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Family & Groups & Planned & Complete & Median tokens$^\dagger$ \\
+\midrule
+Coding & 200 & 800 & 800 & 1,570 \\
+Math & 500 & 2,000 & 2,000 & 2,298 \\
+Grounded QA & 500 & 2,000 & 2,000 & 460 \\
+Extraction & 400 & 1,600 & 1,600 & 471 \\
+Classification & 400 & 1,600 & 1,600 & 202 \\
+Summarization & 400 & 1,600 & 1,598 & 5,325 \\
+Tabular & 400 & 1,600 & 1,598 & 1,791 \\
+Ideation & 200 & 800 & 800 & 191 \\
+\midrule
+Total & 3,000 & 12,000 & 11,996 & 598.5 \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize $^\dagger$Median total tokens per attempt over the 10,196 visible (training + calibration) attempts.
+\end{table}
+
+\subsection{Execution}
+Both models (Qwen2.5-Coder 7B and 14B~\cite{hui2024qwen25coder}, Q4\_K\_M) were served through Ollama on ROAR GPU nodes. The controller allowed at most six model requests per attempt, a 16{,}384-token context and 1{,}024 generated tokens per request, at temperature zero with seeds 440 and 441. Request evidence records these settings. For attempt $i$, total usage is
+\begin{equation}
+T_i=\sum_{j}\left(\mathrm{in}_{ij}+\mathrm{out}_{ij}\right),
+\end{equation}
+summed over its model requests $j$ using server-reported counters. Later requests re-send earlier context, so $T_i$ includes repeated processing of conversation history. Counters measure reported tokens, not energy, monetary cost or latency.
+
+\subsection{Audit and missing data}
+Planned assignments were joined to execution records on stable run identifiers. Each complete record was checked for per-request counters, ledger arithmetic and duplicate identities. Telemetry completeness was recorded separately from termination and task quality. Four attempts had incomplete telemetry (Table~\ref{tab:accounting}). All four are 7B training attempts on two tasks (\texttt{govreport:868}, summarization, and a TabFact table, tabular), at both seeds. They were kept as failures, and their totals were not imputed.
+
+\begin{table}[t]
+\caption{Telemetry accounting by partition}
+\label{tab:accounting}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Partition & Planned & Complete & Incomplete \\
+\midrule
+Training & 8,400 & 8,396 & 4 \\
+Calibration & 1,800 & 1,800 & 0 \\
+Confirmation & 1,800 & 1,800 & 0 \\
+\midrule
+Total & 12,000 & 11,996 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Seeds are not replicates.} The two seeds produced identical totals for every task--model pair, in training (4{,}198 pairs) and calibration. The data therefore hold one outcome per task and model. We report group counts as the effective sample sizes and do not treat the two seeds as independent observations.
+
+\subsection{Pre-execution features and models}
+Features were restricted to information available before the first request: task family, source dataset, model, input-size band and the token length of the initial prompt. A second feature set (F2) adds thirteen descriptors of the task text, such as instruction and context lengths, line, number, question, table-separator and code-marker counts, and digit fraction. Request counts, termination, later-request inputs, outputs and quality were excluded. One logged field, the number of source-bearing input tokens, varies between models on the same task because it depends on what the model chose to read. It is therefore a post-execution quantity and was excluded.
+
+We compared three models. B0 is the median total for each family--model cell. M1 is a histogram gradient-boosted regressor fit to $\log(1+T)$. M2 is the same learner with a quantile loss at $\tau=0.9$. A later variant, M1-abs, fits M1 with an absolute-error loss on $\log(1+T)$, so it estimates the conditional median, which is the minimiser of MAE (Section~\ref{sec:loss}). All use fixed hyperparameters (400 iterations, learning rate 0.05, 31 leaves, minimum leaf size 20) with no tuning. The analysis plan was written and hashed before any model was fit.
+
+\subsection{Upper budget}
+For an upper budget we used split-conformal calibration~\cite{lei2018conformal,angelopoulos2021conformal} on the log scale. Five-fold group cross-validation on the training partition gives out-of-fold predictions $\hat T_i$. Each training group $g$ gets the score $s_g=\max_{i\in g}\left[\log T_i-\log\hat T_i\right]$, and $\hat q$ is the $\lceil (n+1)(0.9)\rceil$-th smallest of the $n=2{,}100$ scores. The budget is $U_i=\hat T_i\,e^{\hat q}$ (U1, $e^{\hat q}=1.656$). A Mondrian variant~\cite{vovk2005algorithmic} (U2) computes $\hat q$ separately by family, with factors from $\times1.22$ (classification) to $\times2.38$ (coding). Under exchangeability of task groups, U1 targets 90\% marginal group-level coverage. It does not guarantee coverage within any family or tail.
+
+\subsection{Evaluation}
+Development used five-fold \emph{GroupKFold} by task group on the training partition. Final models were refit on all training data and evaluated once on the calibration partition (1{,}800 runs, 450 groups). Earlier V1 model selection had used this partition, so it is a held-out development check, not an untouched test. Confirmation outcomes were not exported and were not used. We report MAE, RMSE, signed bias (prediction $-$ actual), the share of runs underestimated, run- and group-level budget coverage, and the high-usage tail (runs at or above the 90th percentile of actual totals in the evaluated set). 95\% confidence intervals use 2{,}000 group-bootstrap resamples. For feature selection we grouped the F2 features into five blocks: model identity; task family and source; size (size band, initial prompt tokens); text length (eight length and count descriptors); and text structure (digit fraction and counts of numbers, questions, table separators and code markers). We then ran leave-one-block-out and greedy forward block selection, stopping when the next block lowered CV MAE by less than 1\%. Selection used training CV only.
+
+% ------------------------------------------------------------------
+\section{Results}
+
+\subsection{Usage distribution}
+Across the 10{,}196 visible attempts, median usage was 598.5 tokens (range 132--50{,}239, mean 1{,}814). 9{,}090 attempts terminated as completed and 1{,}106 reached the six-request cap. Usage varies by more than an order of magnitude across families (Fig.~\ref{fig:dist}). The 7B model hit the request cap in 21.2\% of attempts, against 0.5\% for 14B. All 850 visible 7B math attempts hit the cap, which is 77\% of all capped attempts. Request evidence attributes this to a tool-schema mismatch (Section~\ref{sec:lim}), so much of the cap-driven tail is a controller artifact, not intrinsic task difficulty. ``Completed'' denotes controller termination, not answer correctness. The per-request ledgers of all 10{,}196 visible attempts reconcile exactly with the audited export in request count, token totals and request indices.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_tokens_by_family.pdf}
+\caption{Total tokens per attempt by family and model (visible partitions, one outcome per task--model pair).}
+\label{fig:dist}
+\end{figure}
+
+\subsection{Point forecasts}
+Table~\ref{tab:point} reports grouped CV and held-out results. M1 reduced held-out MAE from 634 (B0) to 480 tokens [399, 571], but 46\% of runs were still underestimated. In the top decile (actual $\geq$5{,}500 tokens, $n=180$), M1 underestimated by 1{,}782 tokens on average. Those tail runs were mostly summarization (116) and math (48), mostly 7B (122), and 64 of them hit the request cap. Held-out MAE was 279 for 14B and 681 for 7B. M2 almost removed tail bias ($-89$) but raised overall error by 70\% (MAE 817 against 480), so it is a poor point estimate.
+
+\textbf{Task-text features.} Thirteen descriptors computed from the instruction, context and public tests (lengths, line, number, question, table-separator and code-marker counts, digit fraction) are available for the training tasks. With the same folds, adding them lowered CV MAE from 471.7 to 395.6 and tail bias from $-1{,}609$ to $-1{,}218$. Cross-conformal group coverage was unchanged at 0.900, and the mean budget fell from 2{,}774 to 2{,}665. The largest gain was in summarization (MAE 1{,}107 to 734). On the held-out calibration partition (F2, addendum plan frozen before evaluation), MAE was 377.2 [303, 466] versus 479.9 for F1, with tail bias $-1{,}136$ (Table~\ref{tab:point}). Summarization improved most (MAE 316), while coding (818) and tabular (970) remained hard. MAE was 177 for 14B and 577 for 7B.
+
+\begin{table}[t]
+\caption{Point-forecast error (tokens). Bias = prediction $-$ actual}
+\label{tab:point}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Set & Model & MAE & RMSE & Bias & Tail MAE & Tail bias \\
+\midrule
+CV$^a$ & B0 & 658.6 & 2,061.6 & $-$132.9 & 2,676.8 & $-$2,676.5 \\
+ & M1 & 471.7 & 1,827.8 & $-$126.1 & 2,066.0 & $-$1,608.6 \\
+ & M2 & 820.4 & 2,170.7 & 538.4 & 2,150.2 & $-$116.7 \\
+ & M1+text & 395.6 & 1,734.1 & $-$100.2 & 1,835.9 & $-$1,218.0 \\
+ & M1-abs+text & 349.2 & 1,756.9 & $-$164.2 & 1,644.1 & $-$1,539.7 \\
+\midrule
+Held-out$^b$ & B0 & 634.2 & 1,533.6 & $-$184.6 & 2,693.8 & $-$2,693.8 \\
+ & M1 & 479.9 & 1,303.1 & $-$131.1 & 2,032.2 & $-$1,781.8 \\
+ & M2 & 816.5 & 1,657.1 & 596.3 & 1,502.3 & $-$89.1 \\
+ & M1+text & 377.2 & 1,231.3 & $-$99.3 & 1,619.7 & $-$1,136.3 \\
+ & M1-abs+text & 341.7 & 1,233.9 & $-$158.0 & 1,494.3 & $-$1,417.6 \\
+\bottomrule
+\end{tabular}\\[2pt]
+\footnotesize $^a$Training partition, 8,396 runs / 2,100 groups; tail $n=842$. $^b$Calibration partition, 1,800 runs / 450 groups; tail $n=180$.
+\end{table}
+
+
+\subsection{Loss choice}\label{sec:loss}
+M1 minimises squared error on the log scale, which estimates the conditional mean of $\log(1+T)$, while MAE is minimised by the conditional median. Because a few runs loop to the request cap, the two differ. We compared M1 and M1-abs with the F2 features, the same folds and fixed hyperparameters; tuning the learning rate, iterations, leaf size and leaf count did not improve on the defaults in grouped CV on the training partition. M1-abs lowered CV MAE from 395.6 to 349.2 and held-out MAE from 377.2 to 341.7 [271, 428], a paired group-bootstrap difference of $-35$ tokens [$-55$, $-16$] (Table~\ref{tab:point}). Held-out MAE fell for both models (14B 177 to 148, 7B 577 to 535) and most for summarization (316 to 146). The median model is more often low: it underestimated 49.6\% of held-out runs (46.0\% for M1), its bias was $-158$, and its top-decile bias grew from $-1{,}136$ to $-1{,}418$, although top-decile MAE fell from 1{,}620 to 1{,}494. RMSE was unchanged (1{,}234 against 1{,}231). The conformal budget absorbs most of this shift: with a factor of 1.606 it covered 94.4\% of runs and 89.8\% of groups [87.7, 92.0], with a smaller mean budget (2{,}730 against 2{,}756) but lower coverage of capped runs (0.76 against 0.79) and of ideation (0.78). The candidate was chosen in training CV, but the calibration partition had already been used to check it once in the prototype, so this too is a development result.
+
+\subsection{Feature-group selection}
+Table~\ref{tab:featsel} reports grouped CV results for each feature block on the training partition. Model identity was the most informative block: removing it raised MAE from 396 to 642. Text length came next, with MAE 439 without it. Task family and source mattered less (428 without them), and structural text cues and size bands added little (405 and 402). Forward selection added text length, then model identity, then task metadata. Those 11 features reached MAE 417, within 5.5\% of the full 18-feature set. Structure and size each improved MAE by less than 4\%. Cross-conformal group coverage stayed at 0.90 for every subset, because calibration adjusts the budget width to the model's error. Better features therefore buy \emph{tighter} budgets, not more coverage: the mean budget was 2{,}665 tokens for the full set and 4{,}003 without model identity.
+
+\begin{table}[t]
+\caption{Feature-group selection (training, grouped CV, M1 log target)}
+\label{tab:featsel}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Feature set & $p$ & MAE & Tail MAE & Grp cov. & Mean $U$ \\
+\midrule
+Full F2 & 18 & 395.6 & 1,836 & 0.900 & 2,665 \\
+$-$ model & 17 & 642.2 & 2,564 & 0.901 & 4,003 \\
+$-$ text length & 10 & 439.2 & 2,003 & 0.904 & 2,749 \\
+$-$ task & 16 & 427.7 & 1,880 & 0.901 & 2,875 \\
+$-$ structure & 13 & 404.9 & 1,858 & 0.900 & 2,721 \\
+$-$ size & 16 & 402.4 & 1,862 & 0.900 & 2,697 \\
+\midrule
+Length only & 8 & 679.6 & 2,607 & 0.900 & 4,383 \\
++ model & 9 & 490.3 & 2,008 & 0.900 & 3,075 \\
++ task (compact) & 11 & 417.4 & 1,905 & 0.900 & 2,689 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Upper-budget coverage}
+U1 covered 94.2\% of held-out runs [92.7, 95.8] and 89.8\% of groups [87.6, 92.0], matching the 90\% group target (Table~\ref{tab:budget}). Its mean budget was 2{,}860 tokens, against a mean actual of 1{,}858. Coverage was uneven across segments (Fig.~\ref{fig:cov}). It was 0.78 for runs that hit the request cap, 0.87 in the top decile, and about 0.82--0.83 for ideation and tabular. U2 evened out coverage across families (0.87--0.95) but covered only 74\% of the tail. The uncalibrated quantile model undercovered (86\% of runs, 79\% of groups), which shows that calibration is necessary. The largest shortfall exceeded 21{,}000 tokens, so even a calibrated budget cannot bound a runaway loop.
+
+\textbf{Risk-banded budgets (negative).} The prototype's budget, the larger of the global and family factors, over-covers groups (94.2\% for M1-abs). We tested whether loop risk could tighten it. Runs were split into four bands by the pre-run cap probability (cut points 0.05, 0.2 and 0.6). Each band's log residuals were scaled by that band's conformal quantile, and a single conformal step over group-maximum scaled scores then set the final factor, so that a group counts as covered only if all its runs are. The design was chosen in grouped CV on training alone (CV group coverage 0.900, mean budget $-12.1\%$); band-by-family variants were cheaper but fell below 0.90 in CV. Scored once on the calibration partition, it covered 94.1\% of runs but only \textbf{89.1\%} of groups. Its mean budget was 2{,}695 against 3{,}032, and it covered 76.3\% of capped runs (against 80.4\%) and 78.3\% of ideation runs. It fails the 0.90 group gate and was not adopted. The banded rule drops the per-family floor, and its lowest coverage was in a small family (ideation), which suggests that the current rule's extra coverage is the price of protecting small families.
+
+\subsection{Staged forecasts from observed prefixes}\label{sec:staged}
+Pre-execution forecasts cannot see a loop starting, so we also forecast \emph{remaining} tokens after request $k$ for runs that had not yet terminated. These forecasts use the pre-execution features plus prefix-only quantities: cumulative tokens, the latest input and output counts, and input growth. Requests after $k$ were never used, and folds were grouped as before (training partition, CV). After the first request, remaining-token MAE fell from 479 (static forecast minus tokens used) to 346. After the fourth request it was 253, against 1{,}517 for the static forecast (Table~\ref{tab:stage}). Per-stage conformal budgets held about 90\% group coverage at every stage. After a single request, a classifier identified runs that would hit the cap with AUC 0.977. Most surviving runs at $k\geq3$ are 7B math loops caused by the schema mismatch. Excluding them, the remaining naturally looping runs (about 110 groups) were underestimated 74--86\% of the time, and stage budgets covered only 0.56--0.61 of them. Loops that the controller does not cause remain the open problem.
+
+\subsection{End-to-end prototype}
+An earlier development dashboard submitted bounded attempts as Slurm jobs on ROAR and stored each prediction before execution.
+
+The final prototype runs locally (Flask, with Ollama serving the same two quantized models). A user picks a library task or types one; instruction, context, tests and reference are optional. Before the first model request it shows the point forecast, the upper budget and a pre-run probability that the attempt will hit the request cap, then runs the six-request controller live (or replays recorded ROAR responses) and reports measured usage against the forecast. Three components extend the study models. (i) Initial prompt lengths are counted with the campaign's tokenizer, which reproduced the recorded initial and prompt-plus-context counts for all 900 library task--model pairs. (ii) For typed tasks, a TF-IDF and logistic-regression classifier infers the task family (92.2\% accuracy on held-out tasks), and family guesses below 0.70 confidence are flagged. (iii) A pre-run cap-risk classifier on the F2 features reached AUC 0.978 on the held-out partition. The prototype recomputes the F2 descriptors in its own code, counting public tests only when the model is shown them, which gives held-out MAE 370.5 (M1) and 342.5 (M1-abs) instead of 377.2 and 341.7. Its shipped budget uses the larger of the global and per-family factors; with factors from training out-of-fold residuals, that rule covered 97.1\% of held-out runs and 94.2\% of groups for M1-abs.
+
+\textbf{Training loop and local correction.} Every finished run is stored with the features and forecast made before it started. A run becomes eligible as training data only if it is a live V1 run on a campaign model, its task is outside the 450 calibration tasks, its family was given or detected with at least 0.70 confidence, and it was not stopped early. A retraining loop refits the models on campaign plus eligible local runs. It promotes a candidate only if held-out MAE does not rise, run and group coverage stay at or above 0.90, and cap-risk AUC does not fall; once 20 local runs exist, the candidate must also beat the active model on a held-out fifth of the local task groups. The M1-abs model passed this gate and is the prototype's active model. Retraining cannot adapt quickly to a user's own tasks, so the prototype adds a lighter \emph{local correction}. The campaign model stays frozen, and a per-family multiplicative factor $c_f$ rescales its point forecast. The factor is the mean log residual of local runs in family $f$, shrunk toward the global mean, which is itself shrunk toward zero:
+\begin{equation}
+\log c_f=\frac{n_f\,\bar r_f+k\,\bar r}{n_f+k},\qquad \bar r=\frac{\sum_i r_i}{n+k},
+\end{equation}
+with $r_i=\log T_i-\log\hat T_i$ and $k=5$. The correction is judged by leave-one-task-out error on the local runs. It needs at least 5 runs on 3 tasks and is switched on only if it beats the uncorrected forecast; otherwise it stays off. The budget is never set below the campaign budget, so the correction cannot lower coverage. On 8 eligible runs the first fit failed this check (MAE 947 against 855). Refitted on the active model with 25 eligible runs on 15 tasks, it passed (MAE 440.2 against 506.6, $-13\%$). Its factors were 0.879 overall and 0.83--0.85 for the four families with at least two runs. The model's point forecasts were therefore about 12\% high on these user-written tasks. Because of the budget floor, factors below 1 leave budgets unchanged, so in this fit the correction changes the point forecast and, for the one family with a factor above 1 (tabular, one run), raises the budget slightly. We left it off for the class demonstration so that the rehearsed forecasts stay fixed. Twenty-five runs are a mechanism test, not an accuracy estimate for new users.
+
+\textbf{Where the local error is.} With the active model's forecasts on the same 25 runs, the 9 that reached the request cap carried 78\% of the absolute error, and the 8 completed 14B runs had MAE 96. The forecasts recorded when each run started had MAE 573. After the first request, the active model's updated projection (exact for runs that ended after one request) had MAE 361; for capped runs the error fell from 1{,}120 to 548. Some recorded forecasts came from earlier model versions, so this, too, is descriptive.
+
+\textbf{Stop at budget.} After each request the prototype updates the projected upper total. With an optional guard switched on, it sends no further model request once that projection exceeds the run's budget, and the run ends as \emph{stopped at budget}. The guard acts between requests, so the first reply is always spent. For the held-out ideation task \texttt{dolly:8155} on 7B (forecast 189, budget 439), the recorded run used 22{,}512 tokens over six requests. After request 1 the projection was 38{,}386, and the guarded replay stopped there at 1{,}142 tokens (118 input and 1{,}024 output). Stopped runs are excluded from training because their totals are truncated.
+
+\textbf{Operations views.} Three further tools use the forecasts. In a discrete-event simulation that replays the measured ROAR durations of 900 calibration attempts on four GPUs (20\% critical jobs, no preemption), we found the highest load that met both latency targets: 0.62 for first-come-first-served, 0.84 for priority scheduling and 0.92 for priority plus shortest-forecast-first. The cost of shortest-first was a longer batch tail (p99 241\,s against 87\,s at load 0.90). A 7B/14B router on the 165 held-out tasks whose answers can be checked found no gain: 7B passed less often (0.42 against 0.60) and used about twice the GPU time because it looped. A router informed by TrueCost's time forecast sent only 1.2\% of tasks to 7B. Finally, runs can carry a team key. A run is admitted only if the team's month-to-date tokens plus the run's calibrated budget fit under its quota, so quotas are enforced before tokens are spent.
+
+\textbf{Packaging.} The application ships as a Python wheel (13.7\,MB, Python 3.9--3.13) with install scripts for Windows, macOS and Linux. On first start it copies the bundled models to a per-user data folder. A clean install on macOS reproduced the development copy's forecasts and replays and completed a live run. The Windows and Linux installers have not yet been run on those systems.
+
+\begin{table}[t]
+\caption{Staged remaining-token forecasts (training, grouped CV)}
+\label{tab:stage}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$k$ & Runs & Groups & Static MAE & Staged MAE & Grp cov. & Cap AUC \\
+\midrule
+1 & 6,742 & 1,693 & 479 & 346 & 0.900 & 0.977 \\
+2 & 2,376 & 773 & 1,043 & 411 & 0.899 & 0.966 \\
+3 & 928 & 452 & 1,765 & 463 & 0.903 & 0.925 \\
+4 & 916 & 449 & 1,517 & 253 & 0.893 & 0.883 \\
+5 & 912 & 448 & 1,119 & 104 & 0.902 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Held-out upper-budget coverage (run, group, tail), mean budget and mean shortfall in tokens; target 90\% group coverage}
+\label{tab:budget}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Budget & Run & Group & Mean $U$ & Short. & Tail \\
+\midrule
+U1 (global) & 0.942 & 0.898 & 2,860 & 108.8 & 0.867 \\
+U2 (per family) & 0.922 & 0.882 & 2,803 & 84.8 & 0.744 \\
+U3 (raw $\tau{=}0.9$) & 0.861 & 0.791 & 2,455 & 110.1 & 0.567 \\
+U1+text ($\times$1.567) & 0.946 & 0.902 & 2,756 & -- & 0.867 \\
+U1+text-abs ($\times$1.606) & 0.944 & 0.898 & 2,730 & -- & 0.856 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_budget_coverage.pdf}
+\caption{Held-out run coverage by segment for the conformal budget built on the metadata model (U1) and on the model with task text (U1+text). Where only a diamond shows, the two coincide. The dashed line is the 90\% target.}
+\label{fig:cov}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_pred_vs_actual.pdf}
+\caption{Pre-execution prediction (metadata + task text) versus actual usage on the held-out partition. Points above the dashed line exceed the budget.}
+\label{fig:scatter}
+\end{figure}
+
+\subsection{Prospective development cohorts}
+Two later cohorts saved each prediction and upper budget before execution, using frozen V1-family predictors and the unchanged six-request controller (Table~\ref{tab:prosp}). In the 40-group assessment, one 7B summarization loop (50{,}172 tokens against a prediction of 8{,}219) dominated the error. Without that group, MAE fell from 687 to 165. The recorded budgets covered 97.5\% and 98.0\% of runs. Both cohorts are small, were drawn from pools reviewed during development, and are not independent final tests.
+
+\begin{table}[t]
+\caption{Prospective development cohorts (predictions saved before execution)}
+\label{tab:prosp}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Cohort & Groups & Runs & MAE & Bias & Run cov. & Grp cov. \\
+\midrule
+40-group & 40 & 160 & 687.4 & $-$482.1 & 0.975 & 0.950 \\
+51-task & 51 & 102 & 141.9 & $-$56.9 & 0.980 & 0.961 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controller changes (development only)}
+In a paired study of 32 task--model--seed pairs (8 groups), a calculator-schema compatibility fix changed usage by $-434$ tokens per group on average (bootstrap 95\% CI $[-1{,}164, +439]$). Request-cap terminations fell from 14 to 8, and binary quality was unchanged (4/28 in each arm). In repeats targeted at nine tasks where V1 had failed, an explicit-expression schema cut their combined usage from 35{,}969 to 7{,}697 tokens. Request-cap terminations fell from 7 to 1, and two tasks became correct. Because these tasks were selected for failure, this shows the mechanism, not an average effect. A math-check prompt added a median of 68 tokens with identical quality on 10 paired GSM8K tasks.
+
+\subsection{Repaired controller on the calibration tasks}\label{sec:fixed}
+To measure the repair at scale, we re-ran all 450 calibration tasks with both controllers on the same hardware (one NVIDIA P100 per job on ROAR, temperature 0, seed 440). The repaired controller states the exact JSON keys in its prompt and lets the calculator accept \texttt{expression\_string}. Running V1 again on the P100s also measures hardware drift against the original campaign. For 7B, 359 of 450 V1 totals were identical to the campaign, and the summed usage differed by 1.6\% (1{,}043{,}505 against 1{,}060{,}495). The comparison below is therefore within one hardware type.
+
+For 7B, the repaired controller used 786{,}544 tokens against 1{,}043{,}505 ($-25\%$), and request-cap runs fell from 95 to 75 (Table~\ref{tab:fixed}). The saving came almost entirely from math, where capped runs fell from 75 to 33 and mean usage from 4{,}796 to 1{,}574, and from ideation, where one V1 runaway disappeared. Loops did not disappear: capped runs rose in coding (9 to 20), tabular (8 to 13) and classification (2 to 9). On the 165 tasks with an automatic answer check (coding, math, tabular), the repaired controller passed 45 against 56 for V1. Coding fell from 21 to 10, tabular from 35 to 31, and math rose from 0 to 4 under the strict numeric grader. The repair therefore removes the math artifact but is not a uniform improvement, and its forecasts remain uncalibrated in the prototype. For 14B, many requests on the P100 first exceeded the collector's 480-second timeout. A re-run with an 1{,}800-second timeout completed 442 of 450 tasks for the repaired controller and 402 for V1 before the cluster allocation ran out. On the 394 tasks finished by both, the repaired controller used 435{,}476 tokens against 440{,}733 ($-1.2\%$; task-bootstrap 95\% CI of the summed difference $[-18{,}218, 8{,}377]$), so we see no clear 14B saving. Request-cap runs rose from 1 to 7 (grounded QA 3, extraction 2, math 2), and the repaired controller passed 61 against 56 of 138 checked tasks, mostly in tabular (36 against 32). The 48 tasks V1 did not finish are concentrated in summarization (16), math (11) and tabular (10), the long and looping tasks, so this paired comparison is biased toward short tasks and is reported as partial.
+
+\begin{table}[t]
+\caption{V1 vs repaired controller, 7B, 450 calibration tasks on P100 GPUs}
+\label{tab:fixed}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Mean tokens} & \multicolumn{2}{c}{Capped runs} \\
+Family & $n$ & V1 & Repaired & V1 & Repaired \\
+\midrule
+Classification & 60 & 323 & 658 & 2 & 9 \\
+Coding & 30 & 3,061 & 3,229 & 9 & 20 \\
+Extraction & 60 & 539 & 566 & 0 & 0 \\
+Grounded QA & 75 & 522 & 554 & 0 & 0 \\
+Ideation & 30 & 953 & 228 & 1 & 0 \\
+Math & 75 & 4,796 & 1,574 & 75 & 33 \\
+Summarization & 60 & 5,262 & 5,276 & 0 & 0 \\
+Tabular & 60 & 2,614 & 2,222 & 8 & 13 \\
+\midrule
+Total tokens & 450 & 1,043,505 & 786,544 & 95 & 75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Discussion}
+\textbf{Budgets, not points.} Every point model underestimated about half of all runs and most of the expensive decile. A calibrated multiplicative budget reached its target coverage on held-out groups at about 1.5 times mean usage. For planning, the budget is the appropriate quantity, and its coverage should be reported per segment, since tabular, ideation and capped runs fell short of the marginal target.
+
+\textbf{Which point to report.} The loss decides what the point forecast means. A median model gives the lowest MAE and is the better ``typical cost'' for a dashboard, but it is low more often and further below the expensive runs. For planning that must not run out, the calibrated budget, not the point, should carry that risk; the budget built on the median model kept its group coverage with a slightly smaller mean budget.
+
+\textbf{What carries the signal.} Which model runs the task, and how much text it must read, explain most of the predictable variation. This matches the mechanism: larger contexts are resent on every request, and the 7B model looped more. The compact 11-feature set is a reasonable deployment choice when task-structure parsing is unavailable.
+
+\textbf{Controller design matters.} A single tool-argument mismatch made every 7B math attempt run to the request cap. That one artifact produced 77\% of capped attempts and a large share of the high-usage tail. Datasets that teach cost prediction can encode controller bugs as if they were task difficulty. Auditing request evidence, not only totals, is what exposed it here. In targeted repeats, fixing the schema removed most of these loops.
+
+\textbf{Observe, then update, then stop.} Forecasts that use the first observed requests cut remaining-token error sharply and flagged eventual capped runs with high accuracy. The prototype acts on this: in a replay, the stop-at-budget guard turned a 22{,}512-token runaway into a 1{,}142-token stop. Loops not caused by the controller remain hard to forecast before execution, so stopping is the practical bound. Other loss functions, tuning, bagging, extra text features, stacking a cap probability and the risk-banded budget did not beat the shipped model in our tests.
+
+\textbf{Adapt cautiously.} The local correction shows how a deployment can adapt to its own tasks without retraining: on 25 user-written runs the frozen model was about 12\% high, and a shrunk correction reduced leave-one-task-out error by 13\%. Its gate failed at 8 runs and passed at 25, which is the intended fail-closed behavior. Because it cannot lower budgets, the correction cannot lower coverage.
+
+\textbf{Repairs need their own measurement.} Fixing the tool schema cut 7B usage by a quarter, but new loops appeared in coding, tabular and classification, and fewer checked answers passed. A controller change shifts the usage distribution the forecaster was calibrated on. The repaired controller therefore needs its own training and calibration data before its budgets can be trusted.
+
+% ------------------------------------------------------------------
+\section{Product Positioning and Release Plan}\label{sec:product}
+\textbf{Gap.} Table~\ref{tab:gap} compares TrueCost with the tools a team would otherwise use. Tracing platforms measure usage after requests are made~\cite{langfuse2026,langsmith2026}. Provider spend limits stop traffic once a monthly organization or project total is reached~\cite{openai2026limits}. Length predictors for serving work on single requests~\cite{zheng2023rlp,fu2024ltr}, and routers choose a model~\cite{chen2023frugalgpt,ong2024routellm}. None of these gives, before an agent starts, a calibrated ceiling on the total of a multi-request attempt. Such a ceiling is what quota admission, GPU scheduling and early stopping need. The novelty is not the regressor but the combination we validated: pre-execution features, a group-level conformal budget with measured coverage, staged updates, and enforcement on the calibrated budget.
+
+\begin{table}[t]
+\caption{What existing tools provide, compared with TrueCost}
+\label{tab:gap}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Capability & Tracing & Spend & Length & TrueCost \\
+ & & limits & pred. & \\
+\midrule
+Usage after the run & \checkmark & & & \checkmark \\
+Forecast before the run & & & 1 request & agent total \\
+Calibrated budget & & & & \checkmark \\
+Update during the run & & & & \checkmark \\
+Stop before overspend & & monthly & & per run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Users and value.} The first users are teams that run agents on their own GPUs, such as a university cluster or an internal platform group. They pay in GPU time and queue delay, not per token. For them the measured value is capacity: in our simulation, forecast-aware scheduling served a load of 0.92 per GPU against 0.62 for first-come-first-served, which would mean about a third less GPU capacity for the same traffic if the four-GPU result holds at other sizes. Budget-based quotas let a platform refuse a run before it spends a team's allowance. These are simulated and prototype results. A pilot with real traffic is what would show market value.
+
+\textbf{Release plan.} Table~\ref{tab:release} lists the milestones. Milestones M0 and M1 were completed in November 2026. The later ones depend on ROAR time and are targets, not commitments.
+
+\begin{table}[t]
+\caption{Release milestones}
+\label{tab:release}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.06\columnwidth}p{0.17\columnwidth}p{0.66\columnwidth}}
+\toprule
+& Target & Milestone and exit criterion \\
+\midrule
+M0 & Done & Campaign, audited models, prototype with guard, quotas, loop and correction. \\
+M1 & Done & Installable package v0.1.0; clean install verified on macOS. \\
+M2 & Dec 2026 & Class demonstration (Dec~1); install tested on Windows and Linux. \\
+M3 & Dec 2026 & Finish the 14B repaired-controller comparison (48 V1 and 8 repaired tasks left; needs new allocation). \\
+M4 & Jan 2027 & Repaired-controller training run (4{,}200 attempts, about 11.5 GPU-hours); retrain and calibrate; ship only if it passes the same gate. \\
+M5 & Feb 2027 & Confirmatory test on the 450 untouched confirmation groups, analysis plan frozen first. \\
+M6 & Spring 2027 & Pilot behind an OpenAI-compatible gateway with one team, measuring coverage on real tasks. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Data Audit and Data Management}\label{sec:data}
+\textbf{Completed audits.} (i) \emph{Telemetry}: 11{,}996 of 12{,}000 planned attempts are complete, and the 4 failures are documented and not imputed (Table~\ref{tab:accounting}). (ii) \emph{Integrity}: the frozen manifest and export files match their recorded SHA-256 hashes, and all 10{,}196 visible per-request ledgers reconcile exactly with the export. (iii) \emph{Replication}: seeds produced identical totals, so groups, not runs, are the sample size. (iv) \emph{Measurement}: the bundled tokenizer reproduces the recorded initial and prompt-plus-context counts on all 900 library task--model pairs. (v) \emph{Hardware}: V1 re-run on P100s matched the campaign total exactly for 359 of 450 7B tasks. (vi) \emph{Labels}: request evidence exposed the math tool-schema artifact and the strict math grader. (vii) \emph{Reporting}: every number in this paper was matched to a saved result file or recomputed from the saved data (audited export, ROAR re-run files and local run database). Corrections were applied, and one claim without a saved record was removed.
+
+\textbf{Leakage and evaluation hygiene.} Features use only pre-execution information, and source-bearing input counts are excluded because they depend on the model's behaviour. All runs of a task group stay in one fold and one partition. Design choices, including the risk-banded budget, were made in training CV before the calibration partition was scored once. The confirmation partition has never been exported.
+
+\textbf{Personal data.} The campaign uses public benchmark tasks and contains no personal data. The prototype differs: it stores every run, including the task text a user types, in a local database. The application sends it nowhere; a user can only export it to their own machine. It was excluded from every ROAR transfer, and the package build refuses to include it (or the loop ledger and local corrections fitted on it) and fails if any appear. The installation guide tells users that typed text is stored and how to delete it. Locally captured runs are used for training only on the user's own machine and only under the eligibility rules above. Team keys in the demonstration are labels, not secrets, and the server binds to the local machine only. The code-test runner limits run time and, on macOS and Linux, the size of files it writes, but it is not a sandbox, which the guide also states.
+
+\textbf{Responsible use.} The main ethical risk is misleading precision. A forecast can look exact outside its validated scope, so the prototype labels such requests (other models, prompts or sources outside a family's training range, and automatically detected families, with guesses below 0.70 confidence marked as uncertain) and marks repaired-controller budgets as not validated. Quotas are enforced on the calibrated budget rather than on the point forecast. That rule can refuse a run that would have fitted, a conservative error that we chose deliberately and display to the user. Pretraining exposure to public benchmarks cannot be ruled out, and we make no claims about task-solving ability.
+
+% ------------------------------------------------------------------
+\section{Limitations}\label{sec:lim}
+The task families, two model sizes and the six-request, 16K-context controller do not represent all agents, tools or deployments. Seeds did not create independent replicates, so effective sample sizes are counts of groups and task--model pairs. The held-out partition had already informed earlier model selection, including a one-time check of the median-loss model, so a genuinely new cohort is required for confirmatory claims. The prototype's local runs (101 stored, 26 eligible for training at submission) are too few to measure accuracy on user-written tasks. The scheduling result is a simulation with one attempt per GPU and no preemption. The 14B repaired-controller comparison is partial (394 of 450 paired tasks, missing mostly long tasks). Marginal conformal coverage does not imply coverage per family, per model or in the tail, and the evidence shows lower coverage for request-cap runs. Staged forecasts are cross-validated on training groups only. Request evidence shows two V1 artifacts in the math family. First, the 7B model called the \texttt{calculate} tool with an \texttt{expression\_string} field that the controller rejected. Every visible 7B math attempt (850 of 850) hit the six-request cap, which inflates 7B math usage and the high-usage tail. Second, \texttt{numeric\_exact} grading rejected full-sentence answers. A read-only lenient regrade against the GSM8K references (1{,}700 visible attempts, every task mapped to its source question) raised pass rates from 3.5\% to 42--46\% for 14B and from 0\% to 17--20\% for 7B. The range spans last-number versus any-number matching. Math usage therefore reflects this controller's tool schema, and the regraded accuracies are diagnostics, not benchmark results. Point forecasts should not be used as spending ceilings.
+
+% ------------------------------------------------------------------
+\section{Future Work: TrueCost in Agentic Workflows}\label{sec:future}
+This study forecast a bounded six-request controller on fixed task families. The next step is to run TrueCost inside real agentic workflows, such as coding agents that edit a repository~\cite{yang2024sweagent,jimenez2024swebench}, research agents that call search and tools, and multi-agent pipelines. These differ from the campaign in three ways: they have no fixed request cap, they call tools and subagents whose outputs enter the context, and they increasingly run with a human on the loop, who supervises and steps in only to approve, redirect or stop.
+
+\textbf{Integration.} The prototype runs its own controller and calls the model directly, so it sees every request. We plan to move that logic into an OpenAI-compatible gateway or SDK hook placed in front of existing agent frameworks (milestone M6). It would issue a forecast and budget when a task is submitted, update the forecast after every model call, and record a per-call ledger. That ledger would hold input, output, cached and tool-output tokens separately, together with which agent or subagent made the call. No change to the agent itself would be required.
+
+\textbf{Models for open-ended agents.} The repaired controller changed 7B usage by a quarter (Section~\ref{sec:fixed}), so each agent and controller version needs its own calibration. Pre-execution features would add agent-specific signals, such as the tools enabled, the repository or document size and the agent's first plan. Because open-ended runs have a long tail, the staged forecasts (Section~\ref{sec:staged}) would become the main estimate, and budgets would be calibrated per agent and per stage, with coverage reported for long and looping runs.
+
+\textbf{Human-on-the-loop control.} When a person supervises, the stop-at-budget guard becomes an escalation: at the calibrated budget the agent pauses and asks the supervisor to continue, redirect or stop. Human messages would be logged as events, and forecasts would update after them as they do after model calls. The evaluation would measure budget coverage per agent, how many runaway runs the escalation catches, how many escalations were unnecessary, the tokens saved and the human minutes spent. A comparison on the same tasks of approval at every step, escalation at the budget and no oversight would show whether calibrated budgets let people supervise more agent work with less attention. Human messages are personal data and would be stored locally under the rules in Section~\ref{sec:data}.
+
+% ------------------------------------------------------------------
+\section{Conclusion}
+TrueCost shows that pre-execution features can forecast the token usage of a bounded agent workflow with useful accuracy. On held-out task groups, MAE was 377 tokens against 634 for a median baseline, 342 with a median-loss fit, and a split-conformal budget reached about its 90\% group-coverage target (90.2\% and 89.8\%). Model identity and task-text length carry most of the signal, and a compact feature set comes close to the full one. Point forecasts remain unsafe as ceilings, coverage is weakest for looping runs, and much of the looping in this campaign came from a controller schema bug, not from the tasks. The released prototype turns these results into controls: a budget before the run, updates during it, an optional stop at the budget, quotas enforced on the calibrated budget and a fail-closed local correction. Repairing the controller cut 7B usage by a quarter but introduced new loops elsewhere, so it needs its own calibration. A confirmatory test on the untouched confirmation partition, a pilot on real traffic and running TrueCost inside open-ended, human-on-the-loop agentic workflows (Section~\ref{sec:future}) are the next steps.
+
+\begin{thebibliography}{99}
+\bibitem{yang2024sweagent} J.~Yang, C.~E. Jimenez, A.~Wettig, K.~Lieret, S.~Yao, K.~Narasimhan, and O.~Press, ``SWE-agent: Agent-computer interfaces enable automated software engineering,'' in \emph{Advances in Neural Information Processing Systems}, vol.~37, 2024.
+\bibitem{jimenez2024swebench} C.~E. Jimenez, J.~Yang, A.~Wettig, S.~Yao, K.~Pei, O.~Press, and K.~Narasimhan, ``SWE-bench: Can language models resolve real-world GitHub issues?'' in \emph{Proc. ICLR}, 2024.
+\bibitem{langfuse2026} Langfuse, ``Model usage and cost tracking,'' documentation, 2026. [Online]. Available: https://langfuse.com/docs/observability/features/token-and-cost-tracking
+\bibitem{chen2021humaneval} M.~Chen \emph{et al.}, ``Evaluating large language models trained on code,'' arXiv:2107.03374, 2021.
+\bibitem{austin2021mbpp} J.~Austin \emph{et al.}, ``Program synthesis with large language models,'' arXiv:2108.07732, 2021.
+\bibitem{cobbe2021gsm8k} K.~Cobbe \emph{et al.}, ``Training verifiers to solve math word problems,'' arXiv:2110.14168, 2021.
+\bibitem{conover2023dolly} M.~Conover \emph{et al.}, ``Free Dolly: Introducing the world's first truly open instruction-tuned LLM,'' Databricks blog, 2023.
+\bibitem{huang2021govreport} L.~Huang, S.~Cao, N.~Parulian, H.~Ji, and L.~Wang, ``Efficient attentions for long document summarization,'' in \emph{Proc. NAACL-HLT}, 2021, pp.~1419--1436.
+\bibitem{chen2020tabfact} W.~Chen \emph{et al.}, ``TabFact: A large-scale dataset for table-based fact verification,'' in \emph{Proc. ICLR}, 2020.
+\bibitem{hui2024qwen25coder} B.~Hui \emph{et al.}, ``Qwen2.5-Coder technical report,'' arXiv:2409.12186, 2024.
+\bibitem{guyon2003selection} I.~Guyon and A.~Elisseeff, ``An introduction to variable and feature selection,'' \emph{J. Mach. Learn. Res.}, vol.~3, pp.~1157--1182, 2003.
+\bibitem{cawley2010overfitting} G.~C. Cawley and N.~L.~C. Talbot, ``On over-fitting in model selection and subsequent selection bias in performance evaluation,'' \emph{J. Mach. Learn. Res.}, vol.~11, pp.~2079--2107, 2010.
+\bibitem{lei2018conformal} J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman, ``Distribution-free predictive inference for regression,'' \emph{J. Amer. Statist. Assoc.}, vol.~113, no.~523, pp.~1094--1111, 2018.
+\bibitem{angelopoulos2021conformal} A.~N. Angelopoulos and S.~Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021.
+\bibitem{langsmith2026} LangChain, ``Cost tracking,'' LangSmith documentation, 2026. [Online]. Available: https://docs.langchain.com/langsmith/cost-tracking
+\bibitem{openai2026limits} OpenAI, ``Spend limits,'' API documentation, 2026. [Online]. Available: https://developers.openai.com/api/docs/guides/spend-limits
+\bibitem{zheng2023rlp} Z.~Zheng, X.~Ren, F.~Xue, Y.~Luo, X.~Jiang, and Y.~You, ``Response length perception and sequence scheduling: An LLM-empowered LLM inference pipeline,'' in \emph{Advances in Neural Information Processing Systems}, vol.~36, 2023.
+\bibitem{fu2024ltr} Y.~Fu, S.~Zhu, R.~Su, A.~Qiao, I.~Stoica, and H.~Zhang, ``Efficient LLM scheduling by learning to rank,'' in \emph{Advances in Neural Information Processing Systems}, vol.~37, 2024.
+\bibitem{chen2023frugalgpt} L.~Chen, M.~Zaharia, and J.~Zou, ``FrugalGPT: How to use large language models while reducing cost and improving performance,'' arXiv:2305.05176, 2023.
+\bibitem{ong2024routellm} I.~Ong \emph{et al.}, ``RouteLLM: Learning to route LLMs from preference data,'' in \emph{Proc. ICLR}, 2025.
+\bibitem{vovk2005algorithmic} V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random World}. New York, NY, USA: Springer, 2005.
+\end{thebibliography}
+
+\end{document}

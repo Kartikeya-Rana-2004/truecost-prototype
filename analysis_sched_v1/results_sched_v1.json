@@ -1,0 +1,330 @@
+{
+ "plan_sha256": "c29050f1e2d2a2a14edecfde9cdd7037973c4546b1da8e779b3da25daf55ec7b",
+ "model_version": "v20261111-143706-medianloss",
+ "time_fit": {
+  "qwen2.5-coder:14b": [
+   5.108033808599532,
+   0.0026235593764233913
+  ],
+  "qwen2.5-coder:7b": [
+   4.62900143144908,
+   0.0028611566732162823
+  ]
+ },
+ "pool": {
+  "n": 900,
+  "mean_seconds": 9.28,
+  "p95_seconds": 25.2,
+  "forecast_seconds_spearman": 0.803
+ },
+ "by_load": {
+  "0.7": {
+   "fifo": {
+    "critical_p95": 14.7,
+    "critical_mean": 3.0,
+    "batch_p95": 15.0,
+    "batch_p99": 32.4,
+    "batch_mean": 3.0,
+    "all_mean": 3.0,
+    "utilisation": 0.69
+   },
+   "priority": {
+    "critical_p95": 4.8,
+    "critical_mean": 1.0,
+    "batch_p95": 18.1,
+    "batch_p99": 39.6,
+    "batch_mean": 3.5,
+    "all_mean": 3.0,
+    "utilisation": 0.69
+   },
+   "forecast": {
+    "critical_p95": 5.0,
+    "critical_mean": 1.0,
+    "batch_p95": 12.8,
+    "batch_p99": 37.6,
+    "batch_mean": 2.8,
+    "all_mean": 2.4,
+    "utilisation": 0.69
+   },
+   "forecast_aged": {
+    "critical_p95": 5.0,
+    "critical_mean": 1.0,
+    "batch_p95": 14.0,
+    "batch_p99": 47.7,
+    "batch_mean": 2.9,
+    "all_mean": 2.5,
+    "utilisation": 0.69
+   },
+   "oracle": {
+    "critical_p95": 4.8,
+    "critical_mean": 1.0,
+    "batch_p95": 11.8,
+    "batch_p99": 30.0,
+    "batch_mean": 2.4,
+    "all_mean": 2.1,
+    "utilisation": 0.69
+   }
+  },
+  "0.8": {
+   "fifo": {
+    "critical_p95": 27.8,
+    "critical_mean": 6.0,
+    "batch_p95": 29.3,
+    "batch_p99": 50.6,
+    "batch_mean": 6.2,
+    "all_mean": 6.2,
+    "utilisation": 0.788
+   },
+   "priority": {
+    "critical_p95": 5.8,
+    "critical_mean": 1.4,
+    "batch_p95": 35.4,
+    "batch_p99": 63.4,
+    "batch_mean": 7.4,
+    "all_mean": 6.2,
+    "utilisation": 0.788
+   },
+   "forecast": {
+    "critical_p95": 5.5,
+    "critical_mean": 1.3,
+    "batch_p95": 20.8,
+    "batch_p99": 73.6,
+    "batch_mean": 5.4,
+    "all_mean": 4.5,
+    "utilisation": 0.788
+   },
+   "forecast_aged": {
+    "critical_p95": 5.5,
+    "critical_mean": 1.3,
+    "batch_p95": 35.0,
+    "batch_p99": 72.2,
+    "batch_mean": 5.9,
+    "all_mean": 5.0,
+    "utilisation": 0.788
+   },
+   "oracle": {
+    "critical_p95": 5.4,
+    "critical_mean": 1.3,
+    "batch_p95": 19.2,
+    "batch_p99": 51.1,
+    "batch_mean": 4.4,
+    "all_mean": 3.7,
+    "utilisation": 0.788
+   }
+  },
+  "0.9": {
+   "fifo": {
+    "critical_p95": 58.2,
+    "critical_mean": 15.2,
+    "batch_p95": 60.2,
+    "batch_p99": 87.4,
+    "batch_mean": 15.7,
+    "all_mean": 15.6,
+    "utilisation": 0.885
+   },
+   "priority": {
+    "critical_p95": 6.4,
+    "critical_mean": 1.9,
+    "batch_p95": 75.4,
+    "batch_p99": 104.9,
+    "batch_mean": 18.9,
+    "all_mean": 15.4,
+    "utilisation": 0.885
+   },
+   "forecast": {
+    "critical_p95": 6.7,
+    "critical_mean": 1.9,
+    "batch_p95": 41.9,
+    "batch_p99": 241.3,
+    "batch_mean": 13.0,
+    "all_mean": 10.7,
+    "utilisation": 0.886
+   },
+   "forecast_aged": {
+    "critical_p95": 6.7,
+    "critical_mean": 1.8,
+    "batch_p95": 81.0,
+    "batch_p99": 105.4,
+    "batch_mean": 15.7,
+    "all_mean": 12.8,
+    "utilisation": 0.885
+   },
+   "oracle": {
+    "critical_p95": 6.6,
+    "critical_mean": 1.8,
+    "batch_p95": 33.8,
+    "batch_p99": 104.2,
+    "batch_mean": 8.8,
+    "all_mean": 7.4,
+    "utilisation": 0.885
+   }
+  }
+ },
+ "max_load": {
+  "critical_p95<=10s": {
+   "fifo": 0.62,
+   "priority": 0.98,
+   "forecast": 0.98,
+   "forecast_aged": 0.98,
+   "oracle": 0.98
+  },
+  "critical_p95<=30s": {
+   "fifo": 0.78,
+   "priority": 0.98,
+   "forecast": 0.98,
+   "forecast_aged": 0.98,
+   "oracle": 0.98
+  },
+  "batch_p95<=60s": {
+   "fifo": 0.88,
+   "priority": 0.84,
+   "forecast": 0.92,
+   "forecast_aged": 0.84,
+   "oracle": 0.96
+  }
+ },
+ "sensitivity": {
+  "critical_share_0.1": {
+   "fifo": {
+    "critical_p95": 57.5,
+    "critical_mean": 15.1,
+    "batch_p95": 60.1,
+    "batch_p99": 87.6,
+    "batch_mean": 15.6,
+    "all_mean": 15.6,
+    "utilisation": 0.885
+   },
+   "priority": {
+    "critical_p95": 6.1,
+    "critical_mean": 1.8,
+    "batch_p95": 65.8,
+    "batch_p99": 94.4,
+    "batch_mean": 17.0,
+    "all_mean": 15.5,
+    "utilisation": 0.885
+   },
+   "forecast": {
+    "critical_p95": 6.2,
+    "critical_mean": 1.8,
+    "batch_p95": 35.9,
+    "batch_p99": 207.7,
+    "batch_mean": 11.5,
+    "all_mean": 10.6,
+    "utilisation": 0.886
+   },
+   "forecast_aged": {
+    "critical_p95": 6.1,
+    "critical_mean": 1.8,
+    "batch_p95": 74.3,
+    "batch_p99": 97.6,
+    "batch_mean": 13.7,
+    "all_mean": 12.5,
+    "utilisation": 0.885
+   },
+   "oracle": {
+    "critical_p95": 6.5,
+    "critical_mean": 1.8,
+    "batch_p95": 29.8,
+    "batch_p99": 92.2,
+    "batch_mean": 7.8,
+    "all_mean": 7.2,
+    "utilisation": 0.885
+   }
+  },
+  "critical_share_0.4": {
+   "fifo": {
+    "critical_p95": 59.0,
+    "critical_mean": 15.4,
+    "batch_p95": 60.4,
+    "batch_p99": 86.6,
+    "batch_mean": 15.7,
+    "all_mean": 15.6,
+    "utilisation": 0.885
+   },
+   "priority": {
+    "critical_p95": 8.1,
+    "critical_mean": 2.4,
+    "batch_p95": 97.2,
+    "batch_p99": 134.9,
+    "batch_mean": 24.1,
+    "all_mean": 15.3,
+    "utilisation": 0.885
+   },
+   "forecast": {
+    "critical_p95": 8.3,
+    "critical_mean": 2.3,
+    "batch_p95": 61.6,
+    "batch_p99": 278.8,
+    "batch_mean": 16.9,
+    "all_mean": 10.9,
+    "utilisation": 0.886
+   },
+   "forecast_aged": {
+    "critical_p95": 8.1,
+    "critical_mean": 2.2,
+    "batch_p95": 99.9,
+    "batch_p99": 133.8,
+    "batch_mean": 21.0,
+    "all_mean": 13.4,
+    "utilisation": 0.885
+   },
+   "oracle": {
+    "critical_p95": 8.0,
+    "critical_mean": 2.2,
+    "batch_p95": 49.1,
+    "batch_p99": 135.1,
+    "batch_mean": 12.2,
+    "all_mean": 8.1,
+    "utilisation": 0.885
+   }
+  },
+  "gpus_8": {
+   "fifo": {
+    "critical_p95": 26.6,
+    "critical_mean": 6.5,
+    "batch_p95": 27.6,
+    "batch_p99": 40.6,
+    "batch_mean": 6.7,
+    "all_mean": 6.7,
+    "utilisation": 0.883
+   },
+   "priority": {
+    "critical_p95": 3.1,
+    "critical_mean": 0.8,
+    "batch_p95": 34.8,
+    "batch_p99": 48.3,
+    "batch_mean": 8.1,
+    "all_mean": 6.6,
+    "utilisation": 0.883
+   },
+   "forecast": {
+    "critical_p95": 3.2,
+    "critical_mean": 0.8,
+    "batch_p95": 19.2,
+    "batch_p99": 101.9,
+    "batch_mean": 5.6,
+    "all_mean": 4.7,
+    "utilisation": 0.884
+   },
+   "forecast_aged": {
+    "critical_p95": 3.2,
+    "critical_mean": 0.8,
+    "batch_p95": 36.6,
+    "batch_p99": 66.2,
+    "batch_mean": 6.1,
+    "all_mean": 5.0,
+    "utilisation": 0.884
+   },
+   "oracle": {
+    "critical_p95": 3.1,
+    "critical_mean": 0.8,
+    "batch_p95": 16.6,
+    "batch_p99": 46.0,
+    "batch_mean": 3.9,
+    "all_mean": 3.3,
+    "utilisation": 0.883
+   }
+  }
+ },
+ "seconds": 31
+}

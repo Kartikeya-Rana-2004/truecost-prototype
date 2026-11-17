@@ -1,0 +1,43 @@
+{
+  "heldout_accuracy": 0.9222,
+  "heldout_accuracy_text_only": 0.9222,
+  "heldout_accuracy_structure": 0.9222,
+  "use_structure": true,
+  "structure": {
+    "classification": [
+      0.003546,
+      0.113475
+    ],
+    "coding": [
+      0.007042,
+      0.492958
+    ],
+    "extraction": [
+      0.996454,
+      0.102837
+    ],
+    "grounded_qa": [
+      0.997159,
+      0.085227
+    ],
+    "ideation": [
+      0.007042,
+      0.183099
+    ],
+    "math": [
+      0.002841,
+      0.977273
+    ],
+    "summarization": [
+      0.996454,
+      0.007092
+    ],
+    "tabular": [
+      0.996454,
+      0.787234
+    ]
+  },
+  "training_tasks": 2100,
+  "calibration_tasks": 450,
+  "sklearn": "1.6.1"
+}

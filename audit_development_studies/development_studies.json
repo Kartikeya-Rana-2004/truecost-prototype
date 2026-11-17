@@ -1,0 +1,174 @@
+{
+  "assessment40": {
+    "runs": 160,
+    "complete": 160,
+    "groups": 40,
+    "status": {
+      "completed": 144,
+      "step_limit": 16
+    },
+    "family": {
+      "summarization": 64,
+      "grounded_qa": 28,
+      "extraction": 24,
+      "math": 24,
+      "classification": 8,
+      "coding": 8,
+      "tabular": 4
+    },
+    "prediction_before_completion": true,
+    "mae": 687.4073935143595,
+    "medae": 58.401942628569884,
+    "bias": -482.1414912572935,
+    "rmse": 4702.950862653114,
+    "mae_by_model": {
+      "qwen2.5-coder:14b": 139.4,
+      "qwen2.5-coder:7b": 1235.4
+    },
+    "budget_run_cov": 0.975,
+    "budget_group_cov": 0.95,
+    "uncovered_runs": [
+      {
+        "task_id": "govreport:787",
+        "model": "qwen2.5-coder:7b",
+        "seed": 440,
+        "total_tokens": 50172,
+        "upper_budget": 9526
+      },
+      {
+        "task_id": "govreport:787",
+        "model": "qwen2.5-coder:7b",
+        "seed": 441,
+        "total_tokens": 50172,
+        "upper_budget": 9526
+      },
+      {
+        "task_id": "dolly:9743",
+        "model": "qwen2.5-coder:14b",
+        "seed": 440,
+        "total_tokens": 459,
+        "upper_budget": 451
+      },
+      {
+        "task_id": "dolly:9743",
+        "model": "qwen2.5-coder:14b",
+        "seed": 441,
+        "total_tokens": 459,
+        "upper_budget": 451
+      }
+    ],
+    "mean_budget": 4342.4625,
+    "mean_actual": 3663.275,
+    "largest_run": {
+      "task": "govreport:787",
+      "model": "qwen2.5-coder:7b",
+      "actual": 50172,
+      "predicted": 8219.317091428124
+    },
+    "mae_excluding_largest_group": 164.91562182776758,
+    "seed_identical_share": 1.0
+  },
+  "provisional51": {
+    "runs": 102,
+    "complete": 102,
+    "groups": 51,
+    "status": {
+      "completed": 95,
+      "step_limit": 7
+    },
+    "family": {
+      "summarization": 34,
+      "grounded_qa": 28,
+      "extraction": 20,
+      "math": 12,
+      "coding": 4,
+      "classification": 2,
+      "tabular": 2
+    },
+    "prediction_before_completion": true,
+    "mae": 141.92571094351464,
+    "medae": 55.82273798511201,
+    "bias": -56.868379858798995,
+    "rmse": 264.62238168896624,
+    "mae_by_model": {
+      "qwen2.5-coder:14b": 114.0,
+      "qwen2.5-coder:7b": 169.9
+    },
+    "budget_run_cov": 0.9803921568627451,
+    "budget_group_cov": 0.9607843137254902,
+    "uncovered_runs": [
+      {
+        "task_id": "dolly:13270",
+        "model": "qwen2.5-coder:7b",
+        "seed": 440,
+        "total_tokens": 506,
+        "upper_budget": 481
+      },
+      {
+        "task_id": "dolly:14488",
+        "model": "qwen2.5-coder:7b",
+        "seed": 440,
+        "total_tokens": 508,
+        "upper_budget": 502
+      }
+    ],
+    "mean_budget": 3561.892156862745,
+    "mean_actual": 2656.205882352941,
+    "largest_run": {
+      "task": "govreport:405",
+      "model": "qwen2.5-coder:14b",
+      "actual": 8637,
+      "predicted": 8347.834147465039
+    },
+    "mae_excluding_largest_group": 141.61153619457184,
+    "seed_identical_share": null
+  },
+  "targeted_six-request-explicit-expression-experimental": {
+    "n": 9,
+    "v1_tokens_total": 35969,
+    "new_tokens_total": 7697,
+    "median_change": -3459.0,
+    "v1_quality_true": 0,
+    "new_quality_true": 2,
+    "v1_request_limit": 7,
+    "new_request_limit": 1,
+    "tasks": [
+      "gsm8k:80",
+      "tabfact:2-13105612-8.html.csv:1",
+      "gsm8k:73",
+      "gsm8k:205",
+      "gsm8k:37",
+      "gsm8k:2",
+      "gsm8k:189",
+      "dolly:5004",
+      "mbpp:558"
+    ]
+  },
+  "targeted_six-request-math-check-experimental": {
+    "n": 5,
+    "v1_tokens_total": 26999,
+    "new_tokens_total": 3335,
+    "median_change": -4449.0,
+    "v1_quality_true": 0,
+    "new_quality_true": 2,
+    "v1_request_limit": 5,
+    "new_request_limit": 0,
+    "tasks": [
+      "gsm8k:189",
+      "gsm8k:73",
+      "gsm8k:205",
+      "gsm8k:37",
+      "gsm8k:2"
+    ]
+  },
+  "natural_math_paired": {
+    "tasks": 10,
+    "schema_only_quality_true": 5,
+    "math_check_quality_true": 5,
+    "quality_identical_all": true,
+    "mean_token_change": 31.3,
+    "median_token_change": 68.0,
+    "min_change": -341.0,
+    "max_change": 102.0
+  }
+}

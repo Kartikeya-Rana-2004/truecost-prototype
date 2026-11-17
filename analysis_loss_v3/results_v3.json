@@ -1,0 +1,192 @@
+{
+  "plan_sha256": "0fc6e90b0c15a8059f7bc0e4d2f49bbbbc3998a21b8e775fb247bb58033b41b3",
+  "cv": {
+    "m1": {
+      "mae": 395.5988068276929,
+      "rmse": 1734.1187631656503,
+      "bias": -100.19121570673683,
+      "share_under": 0.4480705097665555,
+      "tail_n": 842,
+      "tail_mae": 1835.9206735515538,
+      "tail_bias": -1217.9587896882383,
+      "run_cov": 0.9461648404001906,
+      "group_cov": 0.9004761904761904,
+      "mean_budget": 2665.398344411019,
+      "tail_cov": 0.8764845605700713,
+      "cap_cov": 0.8114035087719298,
+      "mae_by_model": {
+        "qwen2.5-coder:14b": 231.4,
+        "qwen2.5-coder:7b": 559.9
+      },
+      "mae_by_family": {
+        "classification": 54.1,
+        "coding": 748.3,
+        "extraction": 39.9,
+        "grounded_qa": 34.2,
+        "ideation": 414.9,
+        "math": 636.9,
+        "summarization": 734.1,
+        "tabular": 719.6
+      },
+      "cov_by_family": {
+        "classification": 0.977,
+        "coding": 0.886,
+        "extraction": 0.995,
+        "grounded_qa": 0.993,
+        "ideation": 0.889,
+        "math": 0.916,
+        "summarization": 0.989,
+        "tabular": 0.862
+      }
+    },
+    "m1abs": {
+      "mae": 349.2176050736334,
+      "rmse": 1756.9074746479382,
+      "bias": -164.15966879833965,
+      "share_under": 0.4849928537398761,
+      "tail_n": 842,
+      "tail_mae": 1644.0532016605066,
+      "tail_bias": -1539.6501589942732,
+      "run_cov": 0.945926631729395,
+      "group_cov": 0.8995238095238095,
+      "mean_budget": 2641.1397834096974,
+      "tail_cov": 0.8693586698337292,
+      "cap_cov": 0.8004385964912281,
+      "mae_by_model": {
+        "qwen2.5-coder:14b": 196.5,
+        "qwen2.5-coder:7b": 502.1
+      },
+      "mae_by_family": {
+        "classification": 48.3,
+        "coding": 672.1,
+        "extraction": 38.2,
+        "grounded_qa": 33.7,
+        "ideation": 376.1,
+        "math": 579.9,
+        "summarization": 553.8,
+        "tabular": 688.8
+      },
+      "cov_by_family": {
+        "classification": 0.977,
+        "coding": 0.879,
+        "extraction": 0.995,
+        "grounded_qa": 0.991,
+        "ideation": 0.861,
+        "math": 0.913,
+        "summarization": 0.989,
+        "tabular": 0.884
+      }
+    }
+  },
+  "heldout": {
+    "m1": {
+      "mae": 377.2025111162031,
+      "rmse": 1231.3415171959123,
+      "bias": -99.26700295756186,
+      "share_under": 0.46,
+      "tail_n": 180,
+      "tail_mae": 1619.6634257998735,
+      "tail_bias": -1136.2974415256574,
+      "run_cov": 0.9455555555555556,
+      "group_cov": 0.9022222222222223,
+      "mean_budget": 2756.4965167272308,
+      "tail_cov": 0.8666666666666667,
+      "cap_cov": 0.7938144329896907,
+      "mae_by_model": {
+        "qwen2.5-coder:14b": 177.3,
+        "qwen2.5-coder:7b": 577.1
+      },
+      "mae_by_family": {
+        "classification": 79.9,
+        "coding": 818.3,
+        "extraction": 43.3,
+        "grounded_qa": 33.9,
+        "ideation": 457.7,
+        "math": 591.5,
+        "summarization": 316.2,
+        "tabular": 969.9
+      },
+      "cov_by_family": {
+        "classification": 0.975,
+        "coding": 0.917,
+        "extraction": 1.0,
+        "grounded_qa": 1.0,
+        "ideation": 0.85,
+        "math": 0.933,
+        "summarization": 1.0,
+        "tabular": 0.817
+      },
+      "factor": 1.5669829076050934,
+      "mae_ci": [
+        303.043,
+        465.653
+      ],
+      "run_cov_ci": [
+        0.93,
+        0.96
+      ],
+      "group_cov_ci": [
+        0.882,
+        0.923
+      ]
+    },
+    "m1abs": {
+      "mae": 341.7213368852584,
+      "rmse": 1233.8768338884981,
+      "bias": -157.96246805635857,
+      "share_under": 0.4955555555555556,
+      "tail_n": 180,
+      "tail_mae": 1494.306093706159,
+      "tail_bias": -1417.6279708866139,
+      "run_cov": 0.9444444444444444,
+      "group_cov": 0.8977777777777778,
+      "mean_budget": 2730.1741504977695,
+      "tail_cov": 0.8555555555555555,
+      "cap_cov": 0.7628865979381443,
+      "mae_by_model": {
+        "qwen2.5-coder:14b": 148.2,
+        "qwen2.5-coder:7b": 535.3
+      },
+      "mae_by_family": {
+        "classification": 68.3,
+        "coding": 797.4,
+        "extraction": 36.1,
+        "grounded_qa": 35.1,
+        "ideation": 446.5,
+        "math": 597.5,
+        "summarization": 146.2,
+        "tabular": 899.7
+      },
+      "cov_by_family": {
+        "classification": 0.975,
+        "coding": 0.883,
+        "extraction": 1.0,
+        "grounded_qa": 1.0,
+        "ideation": 0.783,
+        "math": 0.933,
+        "summarization": 1.0,
+        "tabular": 0.858
+      },
+      "factor": 1.6055925484139852,
+      "mae_ci": [
+        270.625,
+        428.474
+      ],
+      "run_cov_ci": [
+        0.929,
+        0.96
+      ],
+      "group_cov_ci": [
+        0.877,
+        0.92
+      ]
+    }
+  },
+  "heldout_mae_diff_abs_minus_sq": {
+    "mean": -35.41096747585313,
+    "ci": [
+      -55.438989746045266,
+      -15.688254735673237
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+ "plan_sha256": "54b90ed91cf45532b5294a5c7463bdcb5e1111c59852a7585821c7bd513a2476",
+ "families": [
+  "coding",
+  "math",
+  "tabular"
+ ],
+ "delta": 0.0,
+ "cv_training": {
+  "always_14b_pass": 0.5617685305591678,
+  "always_7b_pass": 0.3914174252275683,
+  "chosen": {
+   "n": 769,
+   "pass_rate": 0.5383615084525357,
+   "gpu_seconds": 9590.235475101508,
+   "tokens": 1281949,
+   "share_7b": 0.23667100130039012
+  }
+ },
+ "heldout": {
+  "always_14b": {
+   "n": 165,
+   "pass_rate": 0.6,
+   "gpu_seconds": 1631.1291220122948,
+   "tokens": 201594,
+   "share_7b": 0.0
+  },
+  "always_7b": {
+   "n": 165,
+   "pass_rate": 0.42424242424242425,
+   "gpu_seconds": 3188.230120394379,
+   "tokens": 625909,
+   "share_7b": 1.0
+  },
+  "router": {
+   "n": 165,
+   "pass_rate": 0.5757575757575758,
+   "gpu_seconds": 1922.562069002539,
+   "tokens": 282516,
+   "share_7b": 0.2
+  },
+  "oracle": {
+   "n": 165,
+   "pass_rate": 0.6727272727272727,
+   "gpu_seconds": 1928.7988199098036,
+   "tokens": 282659,
+   "share_7b": 0.42424242424242425
+  }
+ },
+ "heldout_by_family": {
+  "coding": {
+   "always_14b": {
+    "n": 30,
+    "pass_rate": 0.9333333333333333,
+    "gpu_seconds": 345.6635748455301,
+    "tokens": 41581,
+    "share_7b": 0.0
+   },
+   "always_7b": {
+    "n": 30,
+    "pass_rate": 0.7,
+    "gpu_seconds": 564.9265427868813,
+    "tokens": 93427,
+    "share_7b": 1.0
+   },
+   "router": {
+    "n": 30,
+    "pass_rate": 0.8666666666666667,
+    "gpu_seconds": 417.4466661643237,
+    "tokens": 54954,
+    "share_7b": 0.23333333333333334
+   },
+   "oracle": {
+    "n": 30,
+    "pass_rate": 0.9666666666666667,
+    "gpu_seconds": 410.31312959175557,
+    "tokens": 55541,
+    "share_7b": 0.7
+   }
+  },
+  "math": {
+   "always_14b": {
+    "n": 75,
+    "pass_rate": 0.44,
+    "gpu_seconds": 661.7557796183974,
+    "tokens": 58445,
+    "share_7b": 0.0
+   },
+   "always_7b": {
+    "n": 75,
+    "pass_rate": 0.17333333333333334,
+    "gpu_seconds": 1890.5137827694416,
+    "tokens": 366280,
+    "share_7b": 1.0
+   },
+   "router": {
+    "n": 75,
+    "pass_rate": 0.4266666666666667,
+    "gpu_seconds": 903.4529169164598,
+    "tokens": 120330,
+    "share_7b": 0.21333333333333335
+   },
+   "oracle": {
+    "n": 75,
+    "pass_rate": 0.49333333333333335,
+    "gpu_seconds": 869.6720638042316,
+    "tokens": 108524,
+    "share_7b": 0.17333333333333334
+   }
+  },
+  "tabular": {
+   "always_14b": {
+    "n": 60,
+    "pass_rate": 0.6333333333333333,
+    "gpu_seconds": 623.7097675483674,
+    "tokens": 101568,
+    "share_7b": 0.0
+   },
+   "always_7b": {
+    "n": 60,
+    "pass_rate": 0.6,
+    "gpu_seconds": 732.789794838056,
+    "tokens": 166202,
+    "share_7b": 1.0
+   },
+   "router": {
+    "n": 60,
+    "pass_rate": 0.6166666666666667,
+    "gpu_seconds": 601.6624859217554,
+    "tokens": 107232,
+    "share_7b": 0.16666666666666666
+   },
+   "oracle": {
+    "n": 60,
+    "pass_rate": 0.75,
+    "gpu_seconds": 648.8136265138164,
+    "tokens": 118594,
+    "share_7b": 0.6
+   }
+  }
+ },
+ "router_vs_14b": {
+  "pass_diff": -0.024242424242424176,
+  "pass_diff_ci": [
+   -0.0606,
+   0.0121
+  ],
+  "gpu_seconds_change": 0.17866945237953225,
+  "gpu_seconds_change_ci": [
+   0.0849,
+   0.2865
+  ],
+  "token_change": 0.4014107562725082
+ },
+ "descriptive_other_families": {
+  "classification|qwen2.5-coder:14b": {
+   "gpu_seconds": 228.781,
+   "tokens": 12770,
+   "f1": 60
+  },
+  "classification|qwen2.5-coder:7b": {
+   "gpu_seconds": 215.663,
+   "tokens": 19378,
+   "f1": 60
+  },
+  "extraction|qwen2.5-coder:14b": {
+   "gpu_seconds": 331.31,
+   "tokens": 32352,
+   "f1": 60
+  },
+  "extraction|qwen2.5-coder:7b": {
+   "gpu_seconds": 272.987,
+   "tokens": 32339,
+   "f1": 60
+  },
+  "grounded_qa|qwen2.5-coder:14b": {
+   "gpu_seconds": 412.301,
+   "tokens": 38931,
+   "f1": 75
+  },
+  "grounded_qa|qwen2.5-coder:7b": {
+   "gpu_seconds": 344.565,
+   "tokens": 38972,
+   "f1": 75
+  },
+  "ideation|qwen2.5-coder:14b": {
+   "gpu_seconds": 193.353,
+   "tokens": 9056,
+   "f1": 30
+  },
+  "ideation|qwen2.5-coder:7b": {
+   "gpu_seconds": 201.246,
+   "tokens": 28615,
+   "f1": 30
+  },
+  "summarization|qwen2.5-coder:14b": {
+   "gpu_seconds": 798.132,
+   "tokens": 317342,
+   "f1": 60
+  },
+  "summarization|qwen2.5-coder:7b": {
+   "gpu_seconds": 537.528,
+   "tokens": 315282,
+   "f1": 60
+  }
+ }
+}

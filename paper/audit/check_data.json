@@ -1,0 +1,157 @@
+{
+ "tasks.json task groups": {
+  "paper": 3000,
+  "data": 3000,
+  "ok": true
+ },
+ "visible attempts": {
+  "paper": 10196,
+  "data": 10196,
+  "ok": true
+ },
+ "training complete runs": {
+  "paper": 8396,
+  "data": "8396",
+  "ok": true
+ },
+ "calibration complete runs": {
+  "paper": 1800,
+  "data": "1800",
+  "ok": true
+ },
+ "median total tokens": {
+  "paper": 598.5,
+  "data": 598.5,
+  "ok": true
+ },
+ "min total tokens": {
+  "paper": 132,
+  "data": "132",
+  "ok": true
+ },
+ "max total tokens": {
+  "paper": 50239,
+  "data": "50239",
+  "ok": true
+ },
+ "mean total tokens": {
+  "paper": 1814,
+  "data": 1814,
+  "ok": true
+ },
+ "completed terminations": {
+  "paper": 9090,
+  "data": "9090",
+  "ok": true
+ },
+ "request_limit terminations": {
+  "paper": 1106,
+  "data": "1106",
+  "ok": true
+ },
+ "cap rate % qwen2.5-coder:7b": {
+  "paper": 21.2,
+  "data": 21.2,
+  "ok": true
+ },
+ "cap rate % qwen2.5-coder:14b": {
+  "paper": 0.5,
+  "data": 0.5,
+  "ok": true
+ },
+ "visible 7B math attempts": {
+  "paper": 850,
+  "data": 850,
+  "ok": true
+ },
+ "visible 7B math capped": {
+  "paper": 850,
+  "data": "850",
+  "ok": true
+ },
+ "7B math share of capped %": {
+  "paper": 77,
+  "data": 77,
+  "ok": true
+ },
+ "median tokens coding": {
+  "paper": 1570,
+  "data": 1569.5,
+  "ok": true
+ },
+ "median tokens math": {
+  "paper": 2298,
+  "data": 2298.0,
+  "ok": true
+ },
+ "median tokens grounded_qa": {
+  "paper": 460,
+  "data": 460.0,
+  "ok": true
+ },
+ "median tokens extraction": {
+  "paper": 471,
+  "data": 471.0,
+  "ok": true
+ },
+ "median tokens classification": {
+  "paper": 202,
+  "data": 202.0,
+  "ok": true
+ },
+ "median tokens summarization": {
+  "paper": 5325,
+  "data": 5325.0,
+  "ok": true
+ },
+ "median tokens tabular": {
+  "paper": 1791,
+  "data": 1791.0,
+  "ok": true
+ },
+ "median tokens ideation": {
+  "paper": 191,
+  "data": 190.5,
+  "ok": true
+ },
+ "training task-model pairs": {
+  "paper": 4198,
+  "data": 4198,
+  "ok": true
+ },
+ "held-out tail threshold": {
+  "paper": 5499,
+  "data": 5499.200000000001,
+  "ok": true
+ },
+ "held-out tail n": {
+  "paper": 180,
+  "data": 180,
+  "ok": true
+ },
+ "tail summarization": {
+  "paper": 116,
+  "data": "116",
+  "ok": true
+ },
+ "tail math": {
+  "paper": 48,
+  "data": "48",
+  "ok": true
+ },
+ "tail 7B": {
+  "paper": 122,
+  "data": "122",
+  "ok": true
+ },
+ "tail capped": {
+  "paper": 64,
+  "data": "64",
+  "ok": true
+ },
+ "mean actual held-out (about 1,800)": {
+  "paper": 1800,
+  "data": 1858,
+  "ok": false
+ }
+}
