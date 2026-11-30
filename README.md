@@ -9,6 +9,9 @@ prompt. Using only information available before a run starts, TrueCost predicts 
 upper budget whose coverage was checked on held-out tasks. During the run it updates the forecast after every
 request, and it can stop the run once the updated estimate passes the budget.
 
+**How every feature works:** [`FEATURES.md`](FEATURES.md) explains the forecast, the budget, the loop warning, stop at
+budget, quotas, scheduling, routing, the training loop and the local correction, with their measured results.
+
 This repository holds the working prototype, the trained models, the campaign data behind them, every analysis script
 used in the paper, and the paper itself ([`paper/TrueCost_Paper.pdf`](paper/TrueCost_Paper.pdf)).
 
@@ -110,6 +113,7 @@ with Python 3.9 and 3.13, and runs `reproduce.py` on Linux.
 | `analysis_*/`, `audit_development_studies/` | One folder per analysis in the paper: frozen plan, script, results |
 | `roar_calibration_p100/` | Raw results of the repaired-controller re-run (450 calibration tasks, both controllers) |
 | `figures/` | Figure script and outputs |
+| `FEATURES.md` | What each feature does, how it works and how well it was measured |
 | `paper/` | The IEEE paper (LaTeX source and PDF) and the number audit (`paper/audit/`) |
 
 ## Data and privacy
